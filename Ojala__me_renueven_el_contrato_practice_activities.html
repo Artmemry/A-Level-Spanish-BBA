@@ -1,875 +1,688 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Práctica: El Mundo Laboral Español</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        body {
-            background-color: #f5f5f5;
-            color: #333;
-            line-height: 1.6;
-            padding: 20px;
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            background-color: white;
-            border-radius: 10px;
-            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
-            padding: 30px;
-        }
-        
-        header {
-            text-align: center;
-            margin-bottom: 30px;
-            padding-bottom: 20px;
-            border-bottom: 2px solid #e0e0e0;
-        }
-        
-        h1 {
-            color: #2c3e50;
-            margin-bottom: 10px;
-        }
-        
-        h2 {
-            color: #3498db;
-            margin: 25px 0 15px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid #e0e0e0;
-        }
-        
-        h3 {
-            color: #2980b9;
-            margin: 20px 0 10px;
-        }
-        
-        .section {
-            margin-bottom: 40px;
-            padding: 20px;
-            background-color: #f9f9f9;
-            border-radius: 8px;
-        }
-        
-        .vocabulary-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 15px;
-            margin-top: 15px;
-        }
-        
-        .vocab-item {
-            background-color: white;
-            padding: 15px;
-            border-radius: 5px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            display: flex;
-            justify-content: space-between;
-        }
-        
-        .spanish {
-            font-weight: bold;
-            color: #2c3e50;
-        }
-        
-        .english {
-            color: #7f8c8d;
-        }
-        
-        .hidden {
-            color: #3498db;
-            font-style: italic;
-            cursor: pointer;
-            user-select: none;
-        }
-        
-        .vocab-controls {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 15px;
-        }
-        
-        .exercise {
-            background-color: white;
-            padding: 20px;
-            border-radius: 8px;
-            margin: 20px 0;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-        
-        .question {
-            margin-bottom: 15px;
-            font-weight: 500;
-        }
-        
-        input[type="text"] {
-            width: 100%;
-            padding: 10px;
-            margin: 5px 0 15px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-        }
-        
-        button {
-            background-color: #3498db;
-            color: white;
-            border: none;
-            padding: 10px 15px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 16px;
-            transition: background-color 0.3s;
-        }
-        
-        button:hover {
-            background-color: #2980b9;
-        }
-        
-        .secondary-btn {
-            background-color: #95a5a6;
-        }
-        
-        .secondary-btn:hover {
-            background-color: #7f8c8d;
-        }
-        
-        .result {
-            margin-top: 10px;
-            padding: 10px;
-            border-radius: 4px;
-            display: none;
-        }
-        
-        .correct {
-            background-color: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
-        }
-        
-        .incorrect {
-            background-color: #f8d7da;
-            color: #721c24;
-            border: 1px solid #f5c6cb;
-        }
-        
-        .flashcards {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-            margin-top: 20px;
-        }
-        
-        .card {
-            width: 200px;
-            height: 120px;
-            perspective: 1000px;
-            cursor: pointer;
-        }
-        
-        .card-inner {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            text-align: center;
-            transition: transform 0.6s;
-            transform-style: preserve-3d;
-        }
-        
-        .card.flipped .card-inner {
-            transform: rotateY(180deg);
-        }
-        
-        .card-front, .card-back {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            backface-visibility: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 8px;
-            padding: 10px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-        }
-        
-        .card-front {
-            background-color: #3498db;
-            color: white;
-            font-weight: bold;
-        }
-        
-        .card-back {
-            background-color: #f1c40f;
-            color: #333;
-            transform: rotateY(180deg);
-        }
-        
-        .exam-practice {
-            background-color: #e8f4f8;
-            padding: 20px;
-            border-radius: 8px;
-            margin-top: 30px;
-        }
-        
-        .statement {
-            background-color: white;
-            padding: 15px;
-            border-left: 4px solid #3498db;
-            margin: 15px 0;
-        }
-        
-        .notes-area {
-            width: 100%;
-            height: 150px;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            margin: 10px 0;
-        }
-        
-        .translation-exercise {
-            background-color: #fff9e6;
-            padding: 15px;
-            border-radius: 8px;
-            margin: 15px 0;
-        }
-        
-        .highlight {
-            background-color: #fff9e6;
-            padding: 2px 5px;
-            border-radius: 3px;
-        }
-        
-        .word-bank {
-            background-color: #e8f4f8;
-            padding: 15px;
-            border-radius: 8px;
-            margin: 15px 0;
-        }
-        
-        .word-bank h4 {
-            margin-bottom: 10px;
-            color: #2980b9;
-        }
-        
-        .word-bank-words {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-        
-        .word-bank-word {
-            background-color: white;
-            padding: 8px 12px;
-            border-radius: 4px;
-            border: 1px solid #3498db;
-            cursor: pointer;
-        }
-        
-        .word-bank-word:hover {
-            background-color: #3498db;
-            color: white;
-        }
-        
-        .comprehension-text {
-            background-color: #f9f9f9;
-            padding: 15px;
-            border-radius: 8px;
-            margin: 15px 0;
-            line-height: 1.8;
-        }
-        
-        @media (max-width: 768px) {
-            .vocabulary-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .flashcards {
-                justify-content: center;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jóvenes y trabajo: ¿se acabó la precariedad? · A-Level Spanish BBA</title>
+<meta name="description" content="Tema 1 · El mundo laboral. Comprensión B2 sobre el paro juvenil, la reforma laboral y la sobrecualificación, con léxico, ojalá + subjuntivo, traducción y redacción.">
+<style>
+:root{
+  --paper:#FBFAF6; --card:#FFFFFF; --ink:#1A2440; --ink-soft:#4A5570; --muted:#8A8F9E;
+  --rojo:#C60B1E; --oro:#B8860B; --azul:#2B4C9B; --azul-pale:#EDF1FA;
+  --verde:#2E7D52; --verde-pale:#EAF4EE; --rojo-pale:#FBEDEE; --ambar-pale:#FFF7E6;
+  --line:#E5E2D8; --line-strong:#CFCBBD; --radius:12px;
+  --shadow:0 1px 2px rgba(26,36,64,.06), 0 4px 16px rgba(26,36,64,.05);
+  --serif:Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55}
+:focus-visible{outline:2px solid var(--azul);outline-offset:2px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+header.site{border-bottom:3px solid var(--ink);background:var(--card);padding:0 20px}
+.site-inner{max-width:900px;margin:0 auto;padding:18px 0 14px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.4rem;letter-spacing:-.01em}
+.brand span{color:var(--rojo)}
+.brand-sub{font-family:var(--mono);font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.09em}
+.tag{margin-left:auto;font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;
+  background:var(--rojo);color:#fff;padding:4px 10px;border-radius:99px}
+main{max-width:900px;margin:0 auto;padding:24px 20px 120px}
+h1{font-family:var(--serif);font-size:1.75rem;line-height:1.2;margin:0 0 6px}
+h2{font-family:var(--serif);font-size:1.2rem;margin:0 0 4px}
+.lede{color:var(--ink-soft);margin:0 0 20px;max-width:62ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:16px}
+.section-label{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.11em;color:var(--rojo);
+  font-weight:700;margin:30px 0 10px;display:flex;align-items:center;gap:10px}
+.section-label::after{content:"";flex:1;height:1px;background:var(--line-strong)}
+.hint{font-size:.85rem;color:var(--muted);margin:4px 0 12px}
+
+/* texto */
+.lectura{background:var(--card);border:1px solid var(--line-strong);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:26px 28px;position:relative}
+.lectura::before{content:"";position:absolute;inset:8px;border:1px solid var(--line);border-radius:7px;pointer-events:none}
+.lectura p{font-family:var(--serif);font-size:1.09rem;line-height:1.75;margin:0 0 14px;position:relative}
+.lectura p:last-child{margin-bottom:0}
+.meta-lectura{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:14px}
+.gloss{border-bottom:1px dotted var(--rojo);cursor:help}
+
+/* botones */
+.btn{font-family:var(--sans);font-size:.92rem;font-weight:600;border-radius:9px;border:1.5px solid var(--ink);
+  background:var(--card);color:var(--ink);padding:9px 16px;cursor:pointer;transition:background .12s}
+.btn:hover{background:var(--azul-pale)}
+.btn.primary{background:var(--azul);border-color:var(--azul);color:#fff}
+.btn.primary:hover{background:#233F82}
+.btn.ghost{border-color:var(--line-strong);font-weight:500}
+.btn.small{padding:5px 11px;font-size:.83rem}
+.btn:disabled{opacity:.45;cursor:default}
+.btn-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+
+/* preguntas */
+.q{padding:14px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:none}
+.q-num{font-family:var(--mono);font-size:.72rem;color:var(--rojo);font-weight:700}
+.q-text{font-weight:600;margin:2px 0 8px}
+input.typed,textarea.typed{font-family:var(--sans);font-size:1rem;width:100%;border:1.5px solid var(--line-strong);
+  border-radius:9px;padding:10px 13px;background:var(--card);color:var(--ink)}
+textarea.typed{min-height:110px;line-height:1.6;resize:vertical}
+input.typed:focus,textarea.typed:focus{border-color:var(--azul)}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.opt{font-family:var(--sans);font-size:.9rem;border:1.5px solid var(--line-strong);border-radius:99px;
+  background:var(--card);color:var(--ink);padding:7px 15px;cursor:pointer}
+.opt:hover{border-color:var(--azul)}
+.opt.sel{border-color:var(--azul);background:var(--azul-pale);color:var(--azul);font-weight:600}
+.opt.good{border-color:var(--verde);background:var(--verde-pale);color:#1D5A3A}
+.opt.bad{border-color:var(--rojo);background:var(--rojo-pale);color:#8A1020}
+.fb{margin-top:9px;padding:10px 13px;border-radius:9px;font-size:.92rem;display:none}
+.fb.show{display:block}
+.fb.good{background:var(--verde-pale);border:1px solid var(--verde);color:#1D5A3A}
+.fb.bad{background:var(--rojo-pale);border:1px solid var(--rojo);color:#8A1020}
+.fb.info{background:var(--ambar-pale);border:1px solid var(--oro);color:#7A5B08}
+.fb b{font-weight:700}
+select.typed{font-family:var(--sans);font-size:1rem;border:1.5px solid var(--line-strong);border-radius:9px;
+  padding:9px 12px;background:var(--card);color:var(--ink);max-width:100%}
+
+/* léxico */
+.lex{display:grid;gap:10px}
+@media(min-width:640px){.lex{grid-template-columns:1fr 1fr}}
+.lex-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card)}
+.lex-row .def{flex:1;font-size:.93rem}
+.lex-row select{min-width:150px}
+
+/* progreso */
+.kpi-row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:14px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 15px;text-align:center}
+.kpi .n{font-family:var(--serif);font-size:1.7rem;font-weight:700;line-height:1}
+.kpi .l{font-family:var(--mono);font-size:.66rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-top:4px}
+.bar{height:7px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--verde);transition:width .3s}
+.bar i.warn{background:var(--oro)} .bar i.low{background:var(--rojo)}
+.wc{font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-top:6px}
+.wc.ok{color:var(--verde);font-weight:700}
+
+/* checklist */
+.check-list{list-style:none;padding:0;margin:10px 0 0}
+.check-list li{padding:6px 0;display:flex;gap:9px;align-items:flex-start;font-size:.93rem;border-bottom:1px solid var(--line)}
+.check-list li:last-child{border-bottom:none}
+.check-list input{margin-top:4px;accent-color:var(--azul);flex-shrink:0}
+
+/* teclado flotante */
+.accent-pad{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));
+  display:flex;gap:5px;flex-wrap:wrap;justify-content:center;background:var(--card);border:1.5px solid var(--ink);
+  border-radius:13px;box-shadow:0 6px 26px rgba(26,36,64,.2);padding:9px 11px;z-index:60;max-width:min(96vw,540px)}
+.accent-pad button{font-family:var(--serif);font-size:1.22rem;line-height:1;min-width:39px;padding:9px 6px;
+  border:1px solid var(--line-strong);border-radius:9px;background:var(--paper);color:var(--ink);cursor:pointer}
+.accent-pad button:hover{border-color:var(--azul);background:var(--azul-pale)}
+.accent-pad button:active{background:var(--azul);color:#fff}
+.accent-pad .cerrar{font-family:var(--sans);font-size:.9rem;min-width:34px;color:var(--muted)}
+body.pad-on{padding-bottom:120px}
+.hidden{display:none!important}
+footer.site{max-width:900px;margin:0 auto;padding:18px 20px 40px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+@media print{
+  .accent-pad,.btn,.no-print{display:none!important}
+  body{background:#fff} .card,.lectura{box-shadow:none;break-inside:avoid}
+}
+:root{--c-h:#2E8C93;--c-m:#D9653B}
+.lectura{margin-bottom:16px}
+.lectura h2{position:relative}
+.frase{cursor:pointer;border-radius:4px;transition:background .15s}
+.frase:hover{background:var(--azul-pale)}
+.frase.leyendo{background:#FFF1C2}
+.gloss{position:relative}
+.gloss.abierta::after{content:attr(data-g);position:absolute;left:0;top:1.6em;z-index:5;background:var(--ink);color:#fff;
+  font-family:var(--sans);font-size:.8rem;line-height:1.35;padding:6px 9px;border-radius:7px;width:max-content;max-width:240px;white-space:normal}
+.grafico .ax{font:12px var(--sans);fill:var(--ink-soft)}
+.grafico .pt{font:700 15px var(--sans);fill:var(--ink)}
+.grafico .grid{stroke:var(--line-strong);stroke-width:1}
+.grafico .grid.cero{stroke:var(--ink-soft)}
+.grafico .bh{fill:var(--c-h)} .grafico .bm{fill:var(--c-m)}
+.grafico rect:hover{opacity:.8}
+.leyenda{display:flex;gap:16px;font-size:.85rem;margin:8px 0 4px}
+.leyenda i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.fuente{font-size:.75rem;color:var(--muted);margin:6px 0 0}
+.banco{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.chip{border:1px dashed var(--line-strong);border-radius:99px;padding:3px 11px;font-size:.88rem;background:var(--paper)}
+.cloze{line-height:2.3}
+.linea{padding:8px 0;border-bottom:1px solid var(--line);line-height:2.1}
+.linea:last-child{border-bottom:none}
+input.hueco{font:inherit;width:9.5em;border:none;border-bottom:1.5px solid var(--ink-soft);background:transparent;color:var(--ink);padding:0 4px;margin:0 3px}
+input.hueco:focus{outline:none;border-bottom-color:var(--azul);background:var(--azul-pale)}
+input.hueco.good,select.good{border-color:var(--verde);background:var(--verde-pale)}
+input.hueco.bad,select.bad{border-color:var(--rojo);background:var(--rojo-pale)}
+select.sel{padding:4px 8px;margin:0 3px;font-size:.95rem}
+.linea .fb{line-height:1.45}
+.ejemplos{margin:6px 0 10px;padding-left:20px;font-family:var(--serif);font-size:1.03rem}
+.ejemplos li{margin:4px 0}
+.muted{color:var(--muted);font-family:var(--sans);font-size:.8rem}
+.andamio{margin:4px 0 10px;font-size:.9rem}
+.andamio summary{cursor:pointer;color:var(--azul);font-weight:600}
+.andamio p{margin:6px 0 0;color:var(--ink-soft)}
+.dominio .dom{display:grid;grid-template-columns:170px 1fr 48px;gap:10px;align-items:center;font-size:.88rem;margin:4px 0}
+.dominio .bar{margin-top:0}
+
+.ingles{font-family:var(--serif);font-size:1.05rem;line-height:1.7;background:var(--paper);border-left:3px solid var(--azul);padding:10px 14px;margin:0 0 10px}
+.glosario summary{cursor:pointer}
+.glosario .lex{margin-top:12px}
+.glosario .lex-row b{min-width:160px}
+</style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>Práctica: El Mundo Laboral Español</h1>
-            <p>Ejercicios interactivos basados en la lección "Ojalá me renueven el contrato"</p>
-        </header>
-        
-        <div class="section">
-            <h2>Vocabulario Clave</h2>
-            <div class="vocab-controls">
-                <button onclick="toggleLanguage('spanish')" class="secondary-btn">Ocultar/Mostrar Español</button>
-                <button onclick="toggleLanguage('english')" class="secondary-btn">Ocultar/Mostrar Inglés</button>
-                <button onclick="showAll()" class="secondary-btn">Mostrar Todo</button>
-            </div>
-            <div class="vocabulary-grid" id="vocabularyList">
-                <!-- Vocabulary will be populated by JavaScript -->
-            </div>
-            
-            <h3>Tarjetas de Memoria</h3>
-            <div class="flashcards" id="flashcardsContainer">
-                <!-- Flashcards will be populated by JavaScript -->
-            </div>
-        </div>
-        
-        <div class="section">
-            <h2>Ejercicio de Completar</h2>
-            <div class="exercise">
-                <p class="question">Completa el siguiente texto con las palabras adecuadas:</p>
-                
-                <div class="word-bank">
-                    <h4>Banco de Palabras:</h4>
-                    <div class="word-bank-words" id="wordBank">
-                        <!-- Word bank will be populated by JavaScript -->
-                    </div>
-                </div>
-                
-                <div class="comprehension-text">
-                    <p>El Programa de Garantía Juvenil es un proyecto a nivel <input type="text" id="q1"> que tiene como objetivo reducir el paro <input type="text" id="q2">. Consiste en que jóvenes del municipio que <input type="text" id="q3"> mayores de 16 años y menores de 29 puedan recibir ayuda para <input type="text" id="q4"> del desempleo.</p>
-                    <p>Es un <input type="text" id="q5"> que se ofrece en toda España. En Cataluña por ejemplo, el Gobierno de la Generalitat ofrece, en un <input type="text" id="q6"> de cuatro meses, una oferta de trabajo, prácticas o formación a aquellas personas jóvenes que <input type="text" id="q7"> los requisitos.</p>
-                    <p>Estos requisitos incluyen tener <input type="text" id="q8"> española y no haber trabajado en los 30 días anteriores de la fecha de solicitud. También no pueden haber recibido ni <input type="text" id="q9"> formativas ni educativas antes de la presentación de la solicitud.</p>
-                </div>
-                
-                <button onclick="checkFillInTheBlanks()">Comprobar Respuestas</button>
-                <div id="fillResult" class="result"></div>
-            </div>
-        </div>
-        
-        <div class="section">
-            <h2>Traducción de Términos</h2>
-            <div class="exercise">
-                <p class="question">Traduce las siguientes palabras y frases del español al inglés:</p>
-                <div id="translationExercises">
-                    <!-- Translation exercises will be populated by JavaScript -->
-                </div>
-                <button onclick="checkTranslations()">Comprobar Respuestas</button>
-                <div id="translationResult" class="result"></div>
-            </div>
-        </div>
-        
-        <div class="section">
-            <h2>Verdadero o Falso</h2>
-            <div class="exercise">
-                <p class="question">Lee el texto y luego indica si las siguientes afirmaciones son verdaderas (V) o falsas (F):</p>
-                
-                <div class="comprehension-text">
-                    <p><strong>Texto de comprensión:</strong></p>
-                    <p>Es cierto que España no ofrece un buen panorama laboral para los jóvenes. Hay demasiados titulados universitarios, la formación profesional no es de gran calidad y no se ajusta a las necesidades de las empresas, y las pymes (empresas predominantes en nuestro país) no se pueden permitir formar a sus empleados.</p>
-                    <p>En teoría los gobiernos se ocupan del problema, aunque a veces no de la mejor manera: con políticas basadas en subvenciones o con contratos precarios (temporales, a tiempo parcial, de prácticas, o hasta no remunerados).</p>
-                    <p>Los jóvenes tienen más oportunidades laborales en los servicios ligados al comercio, la hostelería y la restauración, o en la sanidad y la educación privada, aunque muchos universitarios ocupan puestos de trabajo por debajo de su formación.</p>
-                    <p>Los contratos temporales no favorecen el progreso dentro de la empresa ni permiten a los más jóvenes adquirir la experiencia necesaria. Para mejorar sus salidas laborales, los jóvenes necesitan complementar su formación académica con competencias tan importantes como saber desenvolverse en un entorno multicultural, dominar el inglés o manejar con soltura herramientas informáticas.</p>
-                </div>
-                
-                <div id="trueFalseExercises">
-                    <!-- True/False exercises will be populated by JavaScript -->
-                </div>
-                <button onclick="checkTrueFalse()">Comprobar Respuestas</button>
-                <div id="trueFalseResult" class="result"></div>
-            </div>
-        </div>
-        
-        <div class="section">
-            <h2>Emparejamiento</h2>
-            <div class="exercise">
-                <p class="question">Empareja cada pregunta con su respuesta correspondiente:</p>
-                <div id="matchingExercises">
-                    <!-- Matching exercises will be populated by JavaScript -->
-                </div>
-                <button onclick="checkMatching()">Comprobar Respuestas</button>
-                <div id="matchingResult" class="result"></div>
-            </div>
-        </div>
-        
-        <div class="exam-practice">
-            <h2>Práctica de Examen</h2>
-            <p>Prepara tu respuesta para uno de los siguientes temas de examen:</p>
-            
-            <div class="statement">
-                <h3>Opción A:</h3>
-                <p>"En España los jóvenes licenciados encuentran trabajo fácilmente."</p>
-                <p><strong>Debes considerar:</strong></p>
-                <ul>
-                    <li>Tu opinión sobre la facilidad de encontrar trabajo entre los licenciados españoles.</li>
-                    <li>Las causas del panorama laboral actual en España con referencia a los jóvenes.</li>
-                </ul>
-                <textarea class="notes-area" placeholder="Tus notas para la Opción A..."></textarea>
-            </div>
-            
-            <div class="statement">
-                <h3>Opción B:</h3>
-                <p>"En España las únicas ofertas de trabajo son contratos basura."</p>
-                <p><strong>Debes considerar:</strong></p>
-                <ul>
-                    <li>Tu opinión sobre los contratos ofrecidos a muchos españoles.</li>
-                    <li>Las diferentes oportunidades laborales para los obreros en España.</li>
-                </ul>
-                <textarea class="notes-area" placeholder="Tus notas para la Opción B..."></textarea>
-            </div>
-            
-            <div class="translation-exercise">
-                <h3>Traducción de Texto</h3>
-                <p>Traduce al español el siguiente texto:</p>
-                <p class="highlight">"Young people and work. Around 30% of young people in our country go to university. Statistics show that having a university degree is a pathway to obtaining higher positions in companies and better salaries. Those young people who don't go to university generally end up working in the agriculture, host management or building sectors."</p>
-                <textarea class="notes-area" placeholder="Tu traducción aquí..."></textarea>
-            </div>
-        </div>
+
+<header class="site">
+  <div class="site-inner">
+    <div>
+      <div class="brand">Pasaporte <span>·</span> A-Level Spanish</div>
+      <div class="brand-sub">Edexcel · BBA Sixth Form</div>
     </div>
+    <div class="tag">Tema 1 · El mundo laboral</div>
+  </div>
+</header>
 
-    <script>
-        // Vocabulary data
-        const vocabulary = [
-            { spanish: "un contrato basura", english: "a junk contract; a zero-hours contract; a poorly paid contract" },
-            { spanish: "estar en paro; estar desempleado/a", english: "to be unemployed; to be out of work" },
-            { spanish: "el paro; el desempleo", english: "unemployment" },
-            { spanish: "un/una nini", english: "a young person not in education, employment or training; a NEET" },
-            { spanish: "un titulado universitario; una titulada universitaria", english: "a university graduate; a person with a degree" },
-            { spanish: "las salidas laborales; las oportunidades laborales", english: "job opportunities; career prospects" },
-            { spanish: "un contrato temporal", english: "a temporary contract" },
-            { spanish: "un contrato a tiempo parcial", english: "a part-time contract" },
-            { spanish: "un contrato no remunerado", english: "an unpaid contract" },
-            { spanish: "una baja por maternidad", english: "maternity leave" },
-            { spanish: "están desesperados/as", english: "they are desperate" },
-            { spanish: "están encantados/as", english: "they are thrilled; they are delighted" },
-            { spanish: "la formación profesional; la formación académica", english: "vocational training; academic education" },
-            { spanish: "las pymes", english: "small and medium-sized enterprises; SMEs" },
-            { spanish: "las subvenciones", english: "subsidies; grants; financial aid" },
-            { spanish: "ajustarse a las necesidades", english: "to adapt to needs; to fit the requirements" },
-            { spanish: "la hostelería; la restauración", english: "catering and hotel management; restaurants" },
-            { spanish: "ocupar un puesto", english: "to occupy a position" },
-            { spanish: "por debajo de su formación", english: "below one's qualifications" },
-            { spanish: "sobrecalificado", english: "overqualified" },
-            { spanish: "adquirir experiencia; ganar experiencia", english: "to gain experience; to acquire experience" },
-            { spanish: "dominar el inglés", english: "to master English; to be fluent in English" },
-            { spanish: "desenvolverse", english: "to cope; to handle oneself" },
-            { spanish: "manejar con soltura", english: "to handle with ease; to be proficient" },
-            { spanish: "un contrato de prácticas", english: "a work placement contract; an internship contract" },
-            { spanish: "cubrir una baja", english: "to cover for someone on leave; to do cover" },
-            { spanish: "una vacante", english: "a vacancy; a job opening" },
-            { spanish: "conseguir el primer empleo", english: "to obtain the first job; to get one's first job" },
-            { spanish: "mandar el currículum", english: "to send your CV; to send your résumé" },
-            { spanish: "hacer contactos", english: "to network; to make contacts" },
-            { spanish: "la competencia feroz; la competitividad feroz", english: "fierce competition" },
-            { spanish: "un préstamo", english: "a loan" },
-            { spanish: "considerarse afortunado/a", english: "to consider oneself lucky; to consider oneself fortunate" },
-            { spanish: "mudarse a otros países", english: "to move to other countries; to relocate to other countries" },
-            { spanish: "la fuga de cerebros", english: "brain drain" },
-            { spanish: "el panorama laboral", english: "the employment landscape; the job market situation" },
-            { spanish: "trabajar para el sector público", english: "to work for the public sector" }
-        ];
+<main>
+  <h1>Jóvenes y trabajo: ¿se acabó la precariedad?</h1>
+  <p class="lede">Youth unemployment has halved since the crisis and the 2021 labour reform cut temporary contracts — but are young Spaniards really better off? Three short texts, then vocabulary, «ojalá» + subjunctive and writing. Click any sentence to hear it; hover or tap the dotted words for help.</p>
 
-        // Fill in the blanks answers
-        const fillAnswers = {
-            q1: "europeo",
-            q2: "juvenil",
-            q3: "sean",
-            q4: "salir",
-            q5: "programa",
-            q6: "plazo",
-            q7: "cumplan",
-            q8: "nacionalidad",
-            q9: "acciones"
-        };
+  <div class="card no-print">
+    <label for="nombre" style="font-weight:600;font-size:.9rem">Your name (it appears on your download)</label>
+    <input id="nombre" class="typed" style="margin-top:7px" placeholder="First name + initial, e.g. Lucía G." autocomplete="off">
+  </div>
 
-        // Word bank for fill in the blanks
-        const wordBankWords = [
-            "acciones", "sean", "plazo", "europeo", "nacionalidad", 
-            "iniciativa", "tengan", "programa", "cumplan", "ayuda", 
-            "juvenil", "salir"
-        ];
+  <div class="section-label">Los textos</div>
+  <div id="textos"></div>
 
-        // Translation exercises
-        const translationExercises = [
-            { spanish: "nini", answer: "NEET" },
-            { spanish: "el paro", answer: "unemployment" },
-            { spanish: "un contrato basura", answer: "a junk contract" },
-            { spanish: "una generación", answer: "a generation" },
-            { spanish: "becario/a", answer: "intern" },
-            { spanish: "curro", answer: "work/job" },
-            { spanish: "empresario", answer: "businessperson" },
-            { spanish: "puestos de trabajo", answer: "job positions" }
-        ];
+  <details class="card glosario">
+    <summary><b>Vocabulario clave</b> — the topic words of this page, Spanish → English</summary>
+    <div class="lex" id="glosario"></div>
+  </details>
 
-        // True/False exercises
-        const trueFalseExercises = [
-            { statement: "Hay muchas salidas laborales para los jóvenes españoles desempleados.", answer: false },
-            { statement: "Las empresas no tienen confianza en la calidad de la formación profesional.", answer: true },
-            { statement: "Los gobiernos se ocupan del problema de manera ineficaz.", answer: true },
-            { statement: "Casi no hay trabajo en los servicios relacionados con la salud de la gente.", answer: false },
-            { statement: "Los jóvenes con títulos universitarios tienen las mejores posibilidades para conseguir un empleo.", answer: false },
-            { statement: "Mediante un contrato temporal un joven puede ganar la experiencia necesaria para progresar profesionalmente.", answer: false },
-            { statement: "Para mejorar sus salidas laborales los jóvenes necesitan más experiencia de otras culturas.", answer: true },
-            { statement: "La formación que reciben los jóvenes les permite manejar mejor el español.", answer: false }
-        ];
+  <!-- ── A ── -->
+  <div class="section-label">A · True, false or not mentioned</div>
+  <p class="hint">"No se menciona" means the texts do not give that information, even if it might be true in real life.</p>
+  <div class="card" id="secA"></div>
 
-        // Matching exercises
-        const matchingExercises = {
-            questions: [
-                "¿Cuál es el mayor problema que tienen los jóvenes hoy en día?",
-                "¿Qué formación necesito para trabajar en un hotel?",
-                "¿Dónde está la sede de SEAT?",
-                "¿Cuánto le ofreció el empleo?",
-                "¿Cuántos jóvenes españoles no tienen empleo?",
-                "¿Por qué hoy me ofrecen un contrato?",
-                "¿Cuándo te entrevistaron para el puesto?",
-                "¿Cómo puedo mejorar mis salidas laborales?"
-            ],
-            answers: [
-                "Conseguir un puesto permanente.",
-                "La hostelería.",
-                "Cerca de Barcelona.",
-                "Por lo menos un 25%.",
-                "No tienes una formación adecuada.",
-                "El 26 de marzo.",
-                "Dominando el inglés.",
-                "El director de la empresa."
-            ],
-            correctPairs: {
-                0: 0, // Pregunta 1 -> Respuesta A
-                1: 1, // Pregunta 2 -> Respuesta B
-                2: 2, // Pregunta 3 -> Respuesta C
-                3: 7, // Pregunta 4 -> Respuesta H
-                4: 3, // Pregunta 5 -> Respuesta D
-                5: 4, // Pregunta 6 -> Respuesta E
-                6: 5, // Pregunta 7 -> Respuesta F
-                7: 6  // Pregunta 8 -> Respuesta G
-            }
-        };
+  <!-- ── B ── -->
+  <div class="section-label">B · Comprehension questions</div>
+  <p class="hint">Answer in Spanish, in your own words and in full sentences. Click <b>Comprobar</b> for feedback on the key ideas and a model answer.</p>
+  <div class="card" id="secB"></div>
 
-        // Initialize the page
-        document.addEventListener('DOMContentLoaded', function() {
-            populateVocabulary();
-            createFlashcards();
-            populateWordBank();
-            populateTranslationExercises();
-            populateTrueFalseExercises();
-            populateMatchingExercises();
-        });
+  <!-- ── C ── -->
+  <div class="section-label">C · Vocabulary in context</div>
+  <p class="hint">Complete each sentence with a word from the box, in the right form. Two words are not needed.</p>
+  <div class="card">
+    <div class="banco" id="bancoC"></div>
+    <div id="secC"></div>
+    <div class="btn-row"><button class="btn primary" id="btnC">Comprobar</button></div>
+    <div class="fb" id="fbC"></div>
+  </div>
 
-        // Populate vocabulary list
-        function populateVocabulary() {
-            const vocabularyList = document.getElementById('vocabularyList');
-            vocabulary.forEach(item => {
-                const vocabItem = document.createElement('div');
-                vocabItem.className = 'vocab-item';
-                vocabItem.innerHTML = `
-                    <span class="spanish">${item.spanish}</span>
-                    <span class="english">${item.english}</span>
-                `;
-                vocabularyList.appendChild(vocabItem);
-            });
-        }
+  <!-- ── D ── -->
+  <div class="section-label">D · Grammar: «ojalá» + subjunctive</div>
+  <div class="card">
+    <p class="q-text">Spot the pattern first. Three wishes a young worker might make:</p>
+    <ul class="ejemplos">
+      <li>Ojalá me <b>renueven</b> el contrato. <span class="muted">— it could still happen</span></li>
+      <li>Ojalá <b>tuviera</b> un contrato fijo. <span class="muted">— unlikely, or not true now</span></li>
+      <li>Ojalá <b>hubiera estudiado</b> una FP de informática. <span class="muted">— too late: it is about the past</span></li>
+    </ul>
+    <p class="hint">Which subjunctive tense goes with each kind of wish? Now choose the right form in each sentence.</p>
+    <div id="secD"></div>
+    <div class="btn-row"><button class="btn primary" id="btnD">Comprobar</button></div>
+    <div class="fb" id="fbD"></div>
+  </div>
 
-        // Create flashcards
-        function createFlashcards() {
-            const flashcardsContainer = document.getElementById('flashcardsContainer');
-            
-            // Use a subset of vocabulary for flashcards
-            const flashcardVocabulary = vocabulary.slice(0, 12);
-            
-            flashcardVocabulary.forEach(item => {
-                const card = document.createElement('div');
-                card.className = 'card';
-                card.innerHTML = `
-                    <div class="card-inner">
-                        <div class="card-front">
-                            ${item.spanish}
-                        </div>
-                        <div class="card-back">
-                            ${item.english}
-                        </div>
-                    </div>
-                `;
-                
-                card.addEventListener('click', function() {
-                    this.classList.toggle('flipped');
-                });
-                
-                flashcardsContainer.appendChild(card);
-            });
-        }
+  <!-- ── E ── -->
+  <div class="section-label">E · Translation into Spanish</div>
+  <div class="card">
+    <p class="q-text">Translate into Spanish.</p>
+    <p class="ingles">"Since the labour reform, fewer young people have temporary contracts. However, many of them still earn too little to leave home, and a third of graduates work in jobs below their level of training. I hope the next government finds a solution."</p>
+    <details class="andamio"><summary>Help</summary><p>desde la reforma laboral · ganar demasiado poco para… · un tercio de los titulados · por debajo de su formación · espero que + subjunctive</p></details>
+    <textarea class="typed" id="trad" placeholder="Escribe tu traducción…"></textarea>
+    <div class="btn-row"><button class="btn primary" id="btnT">Comprobar</button></div>
+    <div class="fb" id="fbT"></div>
+  </div>
 
-        // Populate word bank
-        function populateWordBank() {
-            const wordBankContainer = document.getElementById('wordBank');
-            
-            // Shuffle the words for the word bank
-            const shuffledWords = [...wordBankWords].sort(() => Math.random() - 0.5);
-            
-            shuffledWords.forEach(word => {
-                const wordElement = document.createElement('div');
-                wordElement.className = 'word-bank-word';
-                wordElement.textContent = word;
-                wordElement.addEventListener('click', function() {
-                    // Find the first empty input or let user decide where to place it
-                    const inputs = document.querySelectorAll('.comprehension-text input');
-                    for (let input of inputs) {
-                        if (!input.value) {
-                            input.value = word;
-                            break;
-                        }
-                    }
-                });
-                wordBankContainer.appendChild(wordElement);
-            });
-        }
+  <!-- ── F ── -->
+  <div class="section-label">F · Writing</div>
+  <div class="card">
+    <p class="q-text">«La reforma laboral ha acabado con la precariedad de los jóvenes.» ¿Hasta qué punto estás de acuerdo?</p>
+    <p class="hint">Write 90–120 words. Use at least one figure from the texts, two connectives and two subjunctives.</p>
+    <details class="andamio"><summary>Sentence starters</summary>
+      <p>Es verdad que… · Sin embargo, no creo que… · Los datos muestran que… · Por un lado… por otro lado… · Es preocupante que… · Para que los jóvenes…, haría falta… · Ojalá… · En conclusión…</p>
+    </details>
+    <textarea class="typed" id="ensayo" placeholder="Escribe aquí tu respuesta…"></textarea>
+    <div class="wc" id="wc">0 palabras</div>
+    <p class="hint" style="margin-top:8px"><b>Reto:</b> weigh the official figures (less temporality) against the critics' argument (fijos discontinuos, short indefinite contracts), and end with an «ojalá» + imperfect subjunctive.</p>
+    <div class="btn-row"><button class="btn primary" id="btnE">Revisar mi texto</button><button class="btn ghost" id="btnModelo">Ver un modelo</button></div>
+    <div class="fb" id="fbE"></div>
+    <div class="fb info" id="modelo"></div>
+  </div>
 
-        // Populate translation exercises
-        function populateTranslationExercises() {
-            const translationContainer = document.getElementById('translationExercises');
-            
-            translationExercises.forEach((exercise, index) => {
-                const exerciseDiv = document.createElement('div');
-                exerciseDiv.className = 'question';
-                exerciseDiv.innerHTML = `
-                    <p>${exercise.spanish}: <input type="text" id="translation${index}"></p>
-                `;
-                translationContainer.appendChild(exerciseDiv);
-            });
-        }
+  <!-- ── resultados ── -->
+  <div class="section-label">Results</div>
+  <div class="card">
+    <div class="kpi-row">
+      <div class="kpi"><div class="n" id="kA">–</div><div class="l">A · V/F/NM</div></div>
+      <div class="kpi"><div class="n" id="kB">–</div><div class="l">B · Comprensión</div></div>
+      <div class="kpi"><div class="n" id="kC">–</div><div class="l">C · Léxico</div></div>
+      <div class="kpi"><div class="n" id="kD">–</div><div class="l">D · Gramática</div></div>
+      <div class="kpi"><div class="n" id="kT">–</div><div class="l">E · Traducción</div></div>
+    </div>
+    <div id="dominio" class="dominio"></div>
+    <div class="btn-row">
+      <button class="btn primary" id="btnDescargar">⬇ Download my answers</button>
+      <button class="btn ghost" id="btnReiniciar">Start again</button>
+    </div>
+    <p class="hint" style="margin-top:10px">The file is saved on your device: a readable report with your answers, the corrections and your texts. Send it to your teacher by email or Teams if asked.</p>
+  </div>
+</main>
 
-        // Populate true/false exercises
-        function populateTrueFalseExercises() {
-            const trueFalseContainer = document.getElementById('trueFalseExercises');
-            
-            trueFalseExercises.forEach((exercise, index) => {
-                const exerciseDiv = document.createElement('div');
-                exerciseDiv.className = 'question';
-                exerciseDiv.innerHTML = `
-                    <p>${exercise.statement}</p>
-                    <input type="radio" id="true${index}" name="tf${index}" value="true">
-                    <label for="true${index}">Verdadero</label>
-                    <input type="radio" id="false${index}" name="tf${index}" value="false">
-                    <label for="false${index}">Falso</label>
-                `;
-                trueFalseContainer.appendChild(exerciseDiv);
-            });
-        }
+<footer class="site">
+  Tema 1 · El mundo laboral. Textos originales redactados para esta actividad (noviembre de 2026) con datos del INE (EPA), del INJUVE, de Eurostat y del BOE.
+</footer>
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s);};
+function el(tag,attrs){
+  var n=document.createElement(tag),k;
+  if(attrs)for(k in attrs){
+    if(k==="class")n.className=attrs[k];
+    else if(k==="html")n.innerHTML=attrs[k];
+    else if(k.indexOf("on")===0)n.addEventListener(k.slice(2),attrs[k]);
+    else n.setAttribute(k,attrs[k]);
+  }
+  for(var i=2;i<arguments.length;i++){var c=arguments[i];if(c==null)continue;
+    if(Array.isArray(c))c.forEach(function(x){if(x!=null)n.appendChild(x.nodeType?x:document.createTextNode(x));});
+    else n.appendChild(c.nodeType?c:document.createTextNode(c));}
+  return n;
+}
+function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[¡!¿?.,;:"'()«»]/g," ").replace(/\s+/g," ").trim();}
+function exact(s){return String(s||"").toLowerCase().replace(/\s+/g," ").trim();}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
 
-        // Populate matching exercises
-        function populateMatchingExercises() {
-            const matchingContainer = document.getElementById('matchingExercises');
-            
-            // Create two columns
-            const columnsDiv = document.createElement('div');
-            columnsDiv.style.display = 'flex';
-            columnsDiv.style.justifyContent = 'space-between';
-            columnsDiv.style.flexWrap = 'wrap';
-            
-            // Questions column
-            const questionsColumn = document.createElement('div');
-            questionsColumn.style.flex = '1';
-            questionsColumn.style.minWidth = '300px';
-            questionsColumn.style.marginRight = '20px';
-            
-            const questionsTitle = document.createElement('h3');
-            questionsTitle.textContent = 'Preguntas';
-            questionsColumn.appendChild(questionsTitle);
-            
-            matchingExercises.questions.forEach((question, index) => {
-                const questionDiv = document.createElement('div');
-                questionDiv.className = 'question';
-                questionDiv.innerHTML = `
-                    <p>${String.fromCharCode(65 + index)}. ${question}</p>
-                `;
-                questionsColumn.appendChild(questionDiv);
-            });
-            
-            // Answers column
-            const answersColumn = document.createElement('div');
-            answersColumn.style.flex = '1';
-            answersColumn.style.minWidth = '300px';
-            
-            const answersTitle = document.createElement('h3');
-            answersTitle.textContent = 'Respuestas';
-            answersColumn.appendChild(answersTitle);
-            
-            // Create dropdowns for matching
-            matchingExercises.questions.forEach((question, index) => {
-                const matchDiv = document.createElement('div');
-                matchDiv.className = 'question';
-                matchDiv.innerHTML = `
-                    <p>${String.fromCharCode(65 + index)}. 
-                    <select id="match${index}">
-                        <option value="">Selecciona una respuesta</option>
-                        ${matchingExercises.answers.map((answer, i) => 
-                            `<option value="${i}">${String.fromCharCode(65 + i)}. ${answer}</option>`
-                        ).join('')}
-                    </select>
-                    </p>
-                `;
-                answersColumn.appendChild(matchDiv);
-            });
-            
-            columnsDiv.appendChild(questionsColumn);
-            columnsDiv.appendChild(answersColumn);
-            matchingContainer.appendChild(columnsDiv);
-        }
+/* ═════════ los textos ═════════
+   [[palabra|glosa]] = palabra con ayuda. Una frase = un elemento. */
+var TEXTOS=[
+ {t:"1 · Del paro masivo a un paro todavía alto", f:[
+  "Hace poco más de una década, España sufrió una de las peores crisis de empleo juvenil de Europa: en 2013, más de la mitad de los menores de 25 años que buscaban trabajo no lo encontraban.",
+  "Desde entonces la situación ha mejorado mucho, y en 2026 la tasa de paro juvenil ronda el 23 %, menos de la mitad que en lo peor de la crisis.",
+  "Sin embargo, sigue siendo una de las más altas de la Unión Europea.",
+  "Las causas son conocidas: una economía muy dependiente del turismo y de la hostelería, donde gran parte del empleo es [[estacional|que solo existe en una temporada del año]], y un tejido de pequeñas empresas que contratan poco y forman menos.",
+  "Además, cerca de un millón de jóvenes de entre 16 y 29 años ni estudian ni trabajan: son los llamados «ninis».",
+  "Para ellos, el riesgo no es solo económico, porque cuanto más tiempo pasan fuera del sistema, más difícil les resulta volver."]},
+ {t:"2 · La reforma laboral: ¿menos precariedad o precariedad con otro nombre?", f:[
+  "Durante años, el contrato temporal fue la puerta de entrada al mercado laboral: muchos jóvenes [[encadenaban|firmaban uno detrás de otro]] contratos de semanas o meses sin poder planear su vida.",
+  "La reforma laboral aprobada a finales de 2021 cambió las reglas: limitó los contratos temporales y convirtió el contrato indefinido en la norma.",
+  "El efecto ha sido claro, porque entre los menores de 30 años la temporalidad ha bajado de más de la mitad de los asalariados a alrededor del 31 % a principios de 2026.",
+  "Aun así, los críticos sostienen que parte de esa estabilidad es solo aparente.",
+  "Ha crecido mucho el contrato [[fijo discontinuo|contrato indefinido en el que solo se trabaja, y se cobra, una parte del año]], y una parte de los nuevos contratos indefinidos termina al cabo de pocos meses.",
+  "El debate sigue abierto: ¿ha desaparecido la precariedad o simplemente ha cambiado de nombre?"]},
+ {t:"3 · Sobrecualificados y sin casa propia", f:[
+  "Otro problema es el [[desajuste|falta de correspondencia]] entre los estudios y el empleo.",
+  "España es el país de la UE con más trabajadores sobrecualificados: alrededor de un tercio de los titulados superiores ocupa un puesto que no exige su nivel de formación, a menudo en el comercio o la hostelería.",
+  "Al mismo tiempo, muchas empresas se quejan de que les faltan técnicos de formación profesional en sectores como la industria o la informática.",
+  "Los salarios tampoco ayudan: aunque el salario mínimo ha subido con fuerza y en 2026 alcanza los 1.221 euros en catorce pagas, el alquiler sube todavía más deprisa.",
+  "Por eso la edad media de [[emancipación|el momento en que un joven deja la casa de sus padres]] supera los 30 años, y muchos jóvenes siguen pensando en emigrar para progresar.",
+  "«Ojalá me renueven el contrato» ya no es la única preocupación: hoy la pregunta es si un contrato basta para vivir."]}
+];
 
-        // Toggle language visibility
-        function toggleLanguage(language) {
-            const vocabItems = document.querySelectorAll('.vocab-item');
-            vocabItems.forEach(item => {
-                const spanish = item.querySelector('.spanish');
-                const english = item.querySelector('.english');
-                
-                if (language === 'spanish') {
-                    if (spanish.classList.contains('hidden')) {
-                        spanish.classList.remove('hidden');
-                    } else {
-                        spanish.classList.add('hidden');
-                        spanish.textContent = '[Haga clic para mostrar]';
-                        spanish.addEventListener('click', function() {
-                            this.classList.remove('hidden');
-                            this.textContent = vocabulary[Array.from(vocabItems).indexOf(item)].spanish;
-                        });
-                    }
-                } else if (language === 'english') {
-                    if (english.classList.contains('hidden')) {
-                        english.classList.remove('hidden');
-                    } else {
-                        english.classList.add('hidden');
-                        english.textContent = '[Click to show]';
-                        english.addEventListener('click', function() {
-                            this.classList.remove('hidden');
-                            this.textContent = vocabulary[Array.from(vocabItems).indexOf(item)].english;
-                        });
-                    }
-                }
-            });
-        }
+var GLOSARIO=[
+ ["el paro juvenil","youth unemployment"],["la tasa de paro","the unemployment rate"],["un nini","a NEET (not in education, employment or training)"],
+ ["el empleo estacional","seasonal work"],["la hostelería","hospitality (hotels, bars, restaurants)"],["la reforma laboral","the labour reform"],
+ ["un contrato temporal","a temporary contract"],["un contrato indefinido","a permanent (open-ended) contract"],["un contrato fijo discontinuo","a permanent contract for seasonal work only"],
+ ["la temporalidad","the share of temporary contracts"],["encadenar contratos","to go from one short contract to the next"],["la precariedad","job insecurity"],
+ ["un asalariado","an employee"],["sobrecualificado/a","overqualified"],["el desajuste","the mismatch"],["la formación profesional (FP)","vocational training"],
+ ["el salario mínimo","the minimum wage"],["en catorce pagas","in fourteen payments a year"],["la emancipación","leaving the family home"],["la fuga de cerebros","brain drain"]
+];
 
-        // Show all vocabulary
-        function showAll() {
-            const vocabItems = document.querySelectorAll('.vocab-item');
-            vocabItems.forEach((item, index) => {
-                const spanish = item.querySelector('.spanish');
-                const english = item.querySelector('.english');
-                
-                spanish.classList.remove('hidden');
-                spanish.textContent = vocabulary[index].spanish;
-                
-                english.classList.remove('hidden');
-                english.textContent = vocabulary[index].english;
-            });
-        }
+/* ═════════ A ═════════ */
+var A=[
+ {t:"En 2013, más de la mitad de los jóvenes menores de 25 años que buscaban empleo estaban en paro.",r:"V",x:"Text 1: «más de la mitad de los menores de 25 años que buscaban trabajo no lo encontraban»."},
+ {t:"Hoy el paro juvenil en España está por debajo de la media europea.",r:"F",x:"Text 1: it is still «una de las más altas de la Unión Europea»."},
+ {t:"El empleo en el turismo y la hostelería suele depender de la temporada.",r:"V",x:"Text 1: much of the work there is «estacional»."},
+ {t:"La reforma laboral prohibió por completo los contratos temporales.",r:"F",x:"Text 2: it «limitó» temporary contracts and made the permanent contract the norm — it did not ban them."},
+ {t:"Según los críticos, algunos contratos indefinidos duran muy poco.",r:"V",x:"Text 2: «una parte de los nuevos contratos indefinidos termina al cabo de pocos meses»."},
+ {t:"Los sindicatos apoyaron la reforma laboral de 2021.",r:"NM",x:"The texts do not say what the trade unions thought."},
+ {t:"Faltan titulados universitarios en España.",r:"F",x:"Text 3: the problem is the opposite — many graduates are overqualified; what companies lack are vocational technicians."},
+ {t:"El alquiler ha subido más deprisa que el salario mínimo.",r:"V",x:"Text 3: «el alquiler sube todavía más deprisa»."}
+];
 
-        // Check fill in the blanks answers
-        function checkFillInTheBlanks() {
-            let correctCount = 0;
-            const totalQuestions = Object.keys(fillAnswers).length;
-            
-            for (const [key, value] of Object.entries(fillAnswers)) {
-                const userAnswer = document.getElementById(key).value.trim().toLowerCase();
-                if (userAnswer === value) {
-                    correctCount++;
-                }
-            }
-            
-            const resultDiv = document.getElementById('fillResult');
-            resultDiv.textContent = `Has acertado ${correctCount} de ${totalQuestions} respuestas.`;
-            resultDiv.className = correctCount === totalQuestions ? 'result correct' : 'result incorrect';
-            resultDiv.style.display = 'block';
-        }
+/* ═════════ B ═════════ */
+var B=[
+ {q:"¿Por qué el paro juvenil en España sigue siendo alto, según el primer texto? Da dos causas.",
+  k:[{n:"an economy dependent on tourism / hospitality, with seasonal jobs",re:/turism|hosteler|estacional|temporada/},{n:"small companies that hire and train little",re:/pequeñ|empresa|contrat|form/}],
+  m:"Porque la economía depende mucho del turismo y de la hostelería, donde gran parte del empleo es estacional, y porque hay muchas pequeñas empresas que contratan poco y forman todavía menos."},
+ {q:"¿Qué cambió la reforma laboral y qué efecto tuvo entre los menores de 30 años?",
+  k:[{n:"it limited temporary contracts / made permanent contracts the norm",re:/limit|indefinid|tempora|norma/},{n:"temporality fell to about 31 %",re:/31|baj|reduj|menos|mitad/}],
+  m:"Limitó los contratos temporales e hizo del contrato indefinido la norma; como resultado, la temporalidad de los menores de 30 años bajó de más de la mitad a alrededor del 31 %."},
+ {q:"¿Por qué dicen los críticos que parte de esa estabilidad es «solo aparente»?",
+  k:[{n:"the growth of fijos discontinuos (work only part of the year)",re:/discontinu|parte del año|temporada/},{n:"some permanent contracts end after a few months",re:/pocos meses|termina|dura|acaba|corto/}],
+  m:"Porque han crecido mucho los contratos fijos discontinuos, en los que solo se trabaja una parte del año, y porque algunos contratos indefinidos terminan al cabo de pocos meses."},
+ {q:"Explica por qué muchos jóvenes no se emancipan antes de los 30 años.",
+  k:[{n:"wages are low / not enough",re:/salari|sueldo|ganan|poco dinero|mínimo/},{n:"rents rise faster",re:/alquiler|vivienda|piso|caro/}],
+  m:"Porque, aunque el salario mínimo ha subido, el alquiler sube todavía más deprisa, de modo que muchos jóvenes no ganan lo suficiente para pagar una vivienda propia."}
+];
 
-        // Check translation exercises
-        function checkTranslations() {
-            let correctCount = 0;
-            const totalQuestions = translationExercises.length;
-            
-            translationExercises.forEach((exercise, index) => {
-                const userAnswer = document.getElementById(`translation${index}`).value.trim().toLowerCase();
-                const correctAnswer = exercise.answer.toLowerCase();
-                
-                // Check if the user's answer contains the key part of the correct answer
-                if (userAnswer.includes(correctAnswer) || correctAnswer.includes(userAnswer)) {
-                    correctCount++;
-                }
-            });
-            
-            const resultDiv = document.getElementById('translationResult');
-            resultDiv.textContent = `Has acertado ${correctCount} de ${totalQuestions} traducciones.`;
-            resultDiv.className = correctCount === totalQuestions ? 'result correct' : 'result incorrect';
-            resultDiv.style.display = 'block';
-        }
+/* ═════════ C ═════════ */
+var C=[
+ {a:"Muchos jóvenes ",b:" contratos de pocas semanas sin poder planear su futuro.",r:["encadenan","encadenaban"]},
+ {a:"En la costa, gran parte del empleo es ",b:": desaparece cuando termina el verano.",r:["estacional"]},
+ {a:"Un camarero con un máster está claramente ",b:" para su puesto.",r:["sobrecualificado"]},
+ {a:"Desde 2022, la ",b:" ha bajado mucho entre los asalariados jóvenes.",r:["temporalidad"]},
+ {a:"Con un contrato ",b:", el trabajador solo trabaja y cobra durante una parte del año.",r:["fijo discontinuo"]},
+ {a:"Existe un ",b:" entre lo que se estudia y lo que piden las empresas.",r:["desajuste"]},
+ {a:"La edad media de ",b:" en España supera los 30 años.",r:["emancipación","emancipacion"]},
+ {a:"Muchos titulados piensan en ",b:" a otros países para progresar.",r:["emigrar"]}
+];
+var BANCO_C=["temporalidad","emigrar","indefinido","desajuste","estacional","encadenan","paro","emancipación","sobrecualificado","fijo discontinuo"];
 
-        // Check true/false exercises
-        function checkTrueFalse() {
-            let correctCount = 0;
-            const totalQuestions = trueFalseExercises.length;
-            
-            trueFalseExercises.forEach((exercise, index) => {
-                const selectedOption = document.querySelector(`input[name="tf${index}"]:checked`);
-                if (selectedOption && selectedOption.value === exercise.answer.toString()) {
-                    correctCount++;
-                }
-            });
-            
-            const resultDiv = document.getElementById('trueFalseResult');
-            resultDiv.textContent = `Has acertado ${correctCount} de ${totalQuestions} preguntas.`;
-            resultDiv.className = correctCount === totalQuestions ? 'result correct' : 'result incorrect';
-            resultDiv.style.display = 'block';
-        }
+/* ═════════ D ═════════ */
+var D=[
+ {a:"Ojalá el jefe me ",o:["renueva","renueve","renovara"],r:1,b:" el contrato el mes que viene.",x:"A wish that can still come true → present subjunctive: ojalá me renueve."},
+ {a:"Ojalá ",o:["tengo","tuviera","hubiera tenido"],r:1,b:" un sueldo suficiente para alquilar un piso, pero no lo tengo.",x:"A wish contrary to the present situation → imperfect subjunctive: ojalá tuviera."},
+ {a:"Ojalá ",o:["estudié","estudiara","hubiera estudiado"],r:2,b:" una FP de informática cuando tenía dieciocho años.",x:"Regret about the past → pluperfect subjunctive: ojalá hubiera estudiado."},
+ {a:"Ojalá el Gobierno ",o:["baja","baje","bajó"],r:1,b:" los alquileres el año que viene.",x:"A possible future wish → present subjunctive: ojalá baje."},
+ {a:"Ojalá no ",o:["existieran","existen","existan"],r:0,b:" los contratos basura, pero siguen existiendo.",x:"Contrary to reality now → imperfect subjunctive: ojalá no existieran."},
+ {a:"Ojalá me ",o:["hubieran avisado","avisaron","avisen"],r:0,b:" antes de despedirme.",x:"The dismissal is over: regret about the past → ojalá me hubieran avisado."},
+ {a:"Espero que la empresa ",o:["contrata","contrate","contratara"],r:1,b:" a más jóvenes este verano.",x:"Esperar que works like a real-world ojalá: present subjunctive for a possible future → contrate."},
+ {a:"Ojalá ",o:["haya","hay","habría"],r:0,b:" más ofertas de trabajo en mi ciudad cuando termine la carrera.",x:"Possible future → present subjunctive: ojalá haya."}
+];
 
-        // Check matching exercises
-        function checkMatching() {
-            let correctCount = 0;
-            const totalQuestions = Object.keys(matchingExercises.correctPairs).length;
-            
-            for (let i = 0; i < totalQuestions; i++) {
-                const userSelection = document.getElementById(`match${i}`).value;
-                if (userSelection === matchingExercises.correctPairs[i].toString()) {
-                    correctCount++;
-                }
-            }
-            
-            const resultDiv = document.getElementById('matchingResult');
-            resultDiv.textContent = `Has acertado ${correctCount} de ${totalQuestions} emparejamientos.`;
-            resultDiv.className = correctCount === totalQuestions ? 'result correct' : 'result incorrect';
-            resultDiv.style.display = 'block';
-        }
-    </script>
-<script>window.BBA_KIT = {check:false};</script>
-    <script src="bba-kit-es.js" defer></script>
+/* ═════════ E · traducción ═════════ */
+var T={
+ claves:[
+  {n:"desde la reforma laboral",re:/desde la reforma laboral/},
+  {n:"menos jóvenes tienen contratos temporales",re:/menos j[oó]venes (tienen|cuentan con) (un |unos )?contratos? temporal/},
+  {n:"sin embargo / no obstante",re:/sin embargo|no obstante/},
+  {n:"(todavía / aún) ganan demasiado poco",re:/ganan (demasiado poco|muy poco|poco)/},
+  {n:"para irse / marcharse de casa / emanciparse",re:/para (irse|marcharse|salir|independizarse|emanciparse)/},
+  {n:"un tercio de los titulados",re:/un tercio de los (titulados|licenciados|graduados)/},
+  {n:"por debajo de su (nivel de) formación",re:/por debajo de su (nivel de )?formaci[oó]n/},
+  {n:"espero que + subjunctive (encuentre)",re:/espero que .*encuentre/}
+ ],
+ modelo:"Desde la reforma laboral, menos jóvenes tienen contratos temporales. Sin embargo, muchos de ellos todavía ganan demasiado poco para irse de casa, y un tercio de los titulados trabaja en puestos por debajo de su nivel de formación. Espero que el próximo gobierno encuentre una solución."
+};
+
+/* ═════════ F · redacción ═════════ */
+var MODELO="<b>Model (about 115 words):</b><br><i>Es verdad que la reforma laboral ha cambiado el mercado de trabajo: entre los menores de 30 años, la temporalidad ha bajado de más de la mitad a alrededor del 31 %. Además, el paro juvenil es hoy menos de la mitad que en 2013. Sin embargo, no creo que la precariedad haya desaparecido. Por un lado, han crecido los contratos fijos discontinuos, que solo garantizan trabajo una parte del año; por otro lado, el alquiler sube más deprisa que los sueldos. Es preocupante que un tercio de los titulados esté sobrecualificado. En conclusión, la reforma ha sido un paso importante, pero ojalá los jóvenes pudieran vivir de su sueldo.</i>";
+/* voz */
+var voz=null;
+function elegirVoz(){
+  if(!("speechSynthesis" in window))return;
+  var mejor=null,mejorP=-1;
+  speechSynthesis.getVoices().forEach(function(v){
+    if(!v.lang||v.lang.toLowerCase().indexOf("es")!==0)return;
+    var p=0,n=(v.name||"").toLowerCase();
+    if(v.lang.replace("_","-")==="es-ES")p+=40;
+    if(/natural|neural|premium|enhanced|siri/.test(n))p+=45;
+    if(/google/.test(n))p+=30;
+    if(v.localService===false)p+=20;
+    if(/espeak|compact/.test(n))p-=60;
+    if(p>mejorP){mejorP=p;mejor=v;}
+  });
+  voz=mejor;
+}
+if("speechSynthesis" in window){elegirVoz();speechSynthesis.onvoiceschanged=elegirVoz;}
+var cola=[];
+function hablar(spans){
+  if(!("speechSynthesis" in window)){alert("This browser cannot read aloud.");return;}
+  speechSynthesis.cancel();
+  document.querySelectorAll(".frase.leyendo").forEach(function(x){x.classList.remove("leyendo");});
+  cola=spans.slice();
+  (function sig(){
+    var s=cola.shift(); if(!s)return;
+    var u=new SpeechSynthesisUtterance(s.textContent);
+    if(voz)u.voice=voz; u.lang="es-ES"; u.rate=0.9;
+    s.classList.add("leyendo");
+    u.onend=function(){s.classList.remove("leyendo");setTimeout(sig,350);};
+    u.onerror=function(){s.classList.remove("leyendo");};
+    speechSynthesis.speak(u);
+  })();
+}
+TEXTOS.forEach(function(T,ti){
+  var caja=el("div",{class:"lectura"});
+  caja.appendChild(el("div",{class:"meta-lectura"},"Texto "+T.t.split(" · ")[0]+" · click a sentence to hear it"));
+  caja.appendChild(el("h2",{style:"margin-bottom:10px"},T.t.split(" · ")[1]));
+  var p=el("p"), spans=[];
+  T.f.forEach(function(fr){
+    var html=esc(fr).replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g,function(_,w,g){return '<span class="gloss" tabindex="0" title="'+g+'" data-g="'+g+'">'+w+'</span>';});
+    var s=el("span",{class:"frase",html:html,role:"button",tabindex:"0"});
+    s.addEventListener("click",function(ev){ if(ev.target.classList.contains("gloss"))return; hablar([s]); });
+    spans.push(s); p.appendChild(s); p.appendChild(document.createTextNode(" "));
+  });
+  caja.appendChild(p);
+  caja.appendChild(el("div",{class:"btn-row no-print"},
+    el("button",{class:"btn small ghost",type:"button",onclick:function(){hablar(spans);}},"🔊 Escuchar el texto"),
+    el("button",{class:"btn small ghost",type:"button",onclick:function(){if("speechSynthesis" in window)speechSynthesis.cancel();}},"■ Parar")));
+  $("#textos").appendChild(caja);
+});
+document.addEventListener("click",function(e){
+  var g=e.target.closest&&e.target.closest(".gloss");
+  document.querySelectorAll(".gloss.abierta").forEach(function(x){if(x!==g)x.classList.remove("abierta");});
+  if(g)g.classList.toggle("abierta");
+});
+GLOSARIO.forEach(function(g){$("#glosario").appendChild(el("div",{class:"lex-row"},el("b",null,g[0]),el("span",{class:"def"},g[1])));});
+
+var estado={A:{},B:{},C:null,D:null,T:null,pA:0,pB:0,ensayoInfo:"",tradInfo:""};
+function banco(id,lista){var b=$(id);lista.forEach(function(w){b.appendChild(el("span",{class:"chip"},w));});}
+
+/* A */
+(function(){var c=$("#secA");
+ A.forEach(function(it,i){
+  var box=el("div",{class:"q"}),fb=el("div",{class:"fb"}),bs=[];
+  box.appendChild(el("div",{class:"q-num"},"A"+(i+1)));
+  box.appendChild(el("div",{class:"q-text"},it.t));
+  var ops=el("div",{class:"opts"});
+  [["V","Verdadero"],["F","Falso"],["NM","No se menciona"]].forEach(function(o){
+    var b=el("button",{class:"opt",type:"button"},o[1]);
+    b.addEventListener("click",function(){
+      if(estado.A[i]!=null)return; estado.A[i]=o[0]; bs.forEach(function(x){x.disabled=true;});
+      var good=o[0]===it.r; b.classList.add(good?"good":"bad");
+      if(!good)bs.forEach(function(x,j){if(["V","F","NM"][j]===it.r)x.classList.add("good");});
+      fb.className="fb show "+(good?"good":"bad"); fb.innerHTML=(good?"<b>Correct.</b> ":"<b>Not quite.</b> ")+esc(it.x);
+      actualizar();
+    });
+    bs.push(b); ops.appendChild(b);
+  });
+  box.appendChild(ops); box.appendChild(fb); c.appendChild(box);
+ });})();
+
+/* B */
+(function(){var c=$("#secB");
+ B.forEach(function(it,i){
+  var box=el("div",{class:"q"}),ta=el("textarea",{class:"typed",rows:"3",id:"b"+i,placeholder:"Responde en español…"}),fb=el("div",{class:"fb"});
+  it._inp=ta;
+  box.appendChild(el("div",{class:"q-num"},"B"+(i+1)+" · 2 points"));
+  box.appendChild(el("div",{class:"q-text"},it.q));
+  box.appendChild(ta);
+  box.appendChild(el("div",{class:"btn-row"},el("button",{class:"btn small",type:"button",onclick:function(){
+    var v=ta.value.toLowerCase(), pts=0, lineas=[];
+    if(v.trim().split(/\s+/).length<5){fb.className="fb show bad";fb.innerHTML="<b>Write a full answer first</b> — at least one complete sentence.";return;}
+    it.k.forEach(function(k){var ok=k.re.test(v); if(ok)pts++; lineas.push((ok?"✓ ":"✗ ")+esc(k.n));});
+    estado.B[i]=pts;
+    fb.className="fb show "+(pts===2?"good":"info");
+    fb.innerHTML="<b>"+pts+"/2 key ideas found.</b><br>"+lineas.join("<br>")+"<br><br><b>Model answer:</b> <i>"+esc(it.m)+"</i>";
+    actualizar();
+  }},"Comprobar")));
+  box.appendChild(fb); c.appendChild(box);
+ });})();
+
+/* C */
+banco("#bancoC",BANCO_C);
+(function(){var c=$("#secC");
+ C.forEach(function(it,i){c.appendChild(el("div",{class:"linea"},el("span",{class:"q-num"},"C"+(i+1)+" "),it.a,el("input",{class:"hueco",id:"c"+i,autocomplete:"off","aria-label":"C"+(i+1)}),it.b));});})();
+$("#btnC").addEventListener("click",function(){
+  var ok=0,fall=[];
+  C.forEach(function(it,i){var inp=$("#c"+i),v=exact(inp.value),good=it.r.indexOf(v)>=0;
+    inp.classList.remove("good","bad"); inp.classList.add(good?"good":"bad"); if(good)ok++; else fall.push("C"+(i+1)+": "+it.r[0]);});
+  estado.C=ok; var fb=$("#fbC");
+  fb.className="fb show "+(ok===C.length?"good":"info");
+  fb.innerHTML=ok===C.length?"<b>All correct.</b>":"<b>"+ok+" of "+C.length+" correct.</b> Answers: "+esc(fall.join(" · "))+".";
+  actualizar();
+});
+
+/* D */
+(function(){var c=$("#secD");
+ D.forEach(function(it,i){var s=el("select",{class:"typed sel",id:"d"+i,"aria-label":"D"+(i+1)},el("option",{value:""},"…"),it.o.map(function(o,j){return el("option",{value:String(j)},o);}));
+  c.appendChild(el("div",{class:"linea"},el("span",{class:"q-num"},"D"+(i+1)+" "),it.a,s,it.b,el("div",{class:"fb",id:"fd"+i})));});})();
+$("#btnD").addEventListener("click",function(){
+  var ok=0;
+  D.forEach(function(it,i){var s=$("#d"+i),f=$("#fd"+i),v=s.value;
+    if(v===""){f.className="fb";return;}
+    var good=+v===it.r; if(good)ok++;
+    s.classList.remove("good","bad"); s.classList.add(good?"good":"bad");
+    f.className="fb show "+(good?"good":"bad"); f.innerHTML=(good?"✓ ":"✗ <b>"+esc(it.o[it.r])+"</b> — ")+esc(it.x);});
+  estado.D=ok; var fb=$("#fbD");
+  fb.className="fb show "+(ok===D.length?"good":"info");
+  fb.innerHTML="<b>"+ok+" of "+D.length+" correct.</b> The rule: <i>ojalá</i> + present subjunctive for a wish that can still come true; + imperfect subjunctive for a wish against the present reality; + pluperfect subjunctive for regret about the past.";
+  actualizar();
+});
+
+/* E · traducción */
+$("#btnT").addEventListener("click",function(){
+  var v=$("#trad").value.toLowerCase().replace(/\s+/g," "), fb=$("#fbT"), ok=0, L=[];
+  if(v.trim().split(" ").length<15){fb.className="fb show bad";fb.innerHTML="<b>Translate the whole passage first.</b>";return;}
+  T.claves.forEach(function(k){var g=k.re.test(v); if(g)ok++; L.push((g?"✓ ":"✗ ")+esc(k.n));});
+  estado.T=ok; estado.tradInfo=L.join("\n");
+  fb.className="fb show "+(ok===T.claves.length?"good":"info");
+  fb.innerHTML="<b>"+ok+" of "+T.claves.length+" key structures found</b> (other correct wordings exist — compare with the model).<br>"+L.join("<br>")+"<br><br><b>Model:</b> <i>"+esc(T.modelo)+"</i>";
+  actualizar();
+});
+
+/* F · redacción */
+var ensayo=$("#ensayo");
+function palabras(t){return t.trim().split(/\s+/).filter(function(w){return w.length;}).length;}
+ensayo.addEventListener("input",function(){var n=palabras(ensayo.value),w=$("#wc");w.textContent=n+" palabras";w.className="wc"+(n>=90&&n<=120?" ok":"");});
+var CONECT=["sin embargo","por un lado","por otro lado","además","en cambio","mientras que","aunque","por tanto","no obstante","en primer lugar","en conclusión","dado que","ya que","por eso","es decir","a pesar de"];
+var SUBJ=/(^|[^a-záéíóúñ])(que|ojalá|ojala|aunque)\s+(\S+\s+){0,3}?(sea|sean|tenga|tengan|pueda|puedan|pudiera|pudieran|haya|hayan|hubiera|hubieran|esté|estén|exista|existan|existiera|existieran|tuviera|tuvieran|encuentre|encuentren|consiga|consigan|cambie|cambien|mejore|mejoren|siga|sigan|baje|bajen|suba|suban|gane|ganen|desaparezca|desaparecido|renueve|renueven|contrate|contraten|esté|fuera|fueran|vivan|viva|ofrezca|ofrezcan)(?=[\s.,;:!?]|$)/gi;
+$("#btnE").addEventListener("click",function(){
+  var t=ensayo.value, tl=t.toLowerCase(), n=palabras(t), fb=$("#fbE"), L=[];
+  if(n<20){fb.className="fb show bad";fb.innerHTML="<b>Write your paragraph first</b> — aim for 90–120 words.";return;}
+  L.push((n>=90&&n<=120?"✓ ":"✗ ")+n+" words"+(n<90?" — develop your argument further.":n>120?" — cut to the strongest points.":"."));
+  var con=CONECT.filter(function(c){return tl.indexOf(c)>=0;});
+  L.push((con.length>=2?"✓ ":"✗ ")+"Connectives: "+(con.length?esc(con.join(", ")):"none found")+(con.length<2?" — add at least two (sin embargo, por un lado…).":""));
+  var sub=(t.match(SUBJ)||[]).length;
+  L.push((sub>=2?"✓ ":"✗ ")+"Subjunctives spotted: about "+sub+(sub<2?" — try no creo que…, es preocupante que…, ojalá…":"")+" (an automatic check: re-read them yourself).");
+  var cifra=/\d|por ciento|mitad|tercio|millón|millones/.test(tl);
+  L.push((cifra?"✓ ":"✗ ")+"A figure from the texts"+(cifra?"":" — e.g. la temporalidad ha bajado al 31 %, un tercio de los titulados…"));
+  L.push((/discontinu/.test(tl)&&/tempora/.test(tl)?"✓ ":"○ ")+"Reto: both sides — less temporality, but fijos discontinuos / short contracts.");
+  L.push((/ojal[aá]\s+(\S+\s+){0,3}?\S+(ra|ran|se|sen)\b/.test(tl)?"✓ ":"○ ")+"Reto: an «ojalá» + imperfect subjunctive ending.");
+  estado.ensayoInfo=L.join("\n");
+  fb.className="fb show info"; fb.innerHTML="<b>Checklist</b><br>"+L.join("<br>");
+});
+$("#btnModelo").addEventListener("click",function(){var m=$("#modelo");m.className="fb show info";m.innerHTML=MODELO;});
+
+/* resultados */
+function cuenta(o){var n=0;for(var k in o)n++;return n;}
+function actualizar(){
+  estado.pA=0; A.forEach(function(it,i){if(estado.A[i]===it.r)estado.pA++;});
+  estado.pB=0; for(var k in estado.B)estado.pB+=estado.B[k];
+  $("#kA").textContent=cuenta(estado.A)?estado.pA+"/"+A.length:"–";
+  $("#kB").textContent=cuenta(estado.B)?estado.pB+"/"+(B.length*2):"–";
+  $("#kC").textContent=estado.C!=null?estado.C+"/"+C.length:"–";
+  $("#kD").textContent=estado.D!=null?estado.D+"/"+D.length:"–";
+  $("#kT").textContent=estado.T!=null?estado.T+"/"+T.claves.length:"–";
+  function fila(nom,p,m,hecho){var pc=hecho?Math.round(100*p/m):0;
+    return '<div class="dom"><span>'+nom+'</span><div class="bar"><i class="'+(pc>=80?"":pc>=50?"warn":"low")+'" style="width:'+pc+'%"></i></div><b>'+(hecho?pc+" %":"–")+'</b></div>';}
+  $("#dominio").innerHTML="<p class='hint' style='margin:0 0 6px'>How much you have mastered:</p>"+
+    fila("Content (A, B)",estado.pA+estado.pB,A.length+B.length*2,cuenta(estado.A)||cuenta(estado.B))+
+    fila("Vocabulary (C)",estado.C||0,C.length,estado.C!=null)+
+    fila("Grammar (D, E)",(estado.D||0)+(estado.T||0),D.length+T.claves.length,estado.D!=null||estado.T!=null);
+}
+actualizar();
+/* ═════════ teclado flotante ═════════ */
+var ACENTOS=["á","é","í","ó","ú","ñ","ü","¡","¿"],padTarget=null;
+var pad=el("div",{class:"accent-pad hidden",role:"toolbar","aria-label":"Spanish accents"});
+ACENTOS.forEach(function(ch){
+  var b=el("button",{type:"button",tabindex:"-1"},ch);
+  b.addEventListener("mousedown",function(ev){ev.preventDefault();});
+  b.addEventListener("click",function(){ if(!padTarget)return;
+    var st=padTarget.selectionStart,en=padTarget.selectionEnd;
+    padTarget.value=padTarget.value.slice(0,st)+ch+padTarget.value.slice(en);
+    padTarget.selectionStart=padTarget.selectionEnd=st+ch.length;
+    padTarget.dispatchEvent(new Event("input",{bubbles:true})); padTarget.focus(); });
+  pad.appendChild(b);
+});
+var cerrar=el("button",{type:"button",class:"cerrar",tabindex:"-1","aria-label":"Hide"},"✕");
+cerrar.addEventListener("mousedown",function(ev){ev.preventDefault();});
+cerrar.addEventListener("click",function(){pad.classList.add("hidden");document.body.classList.remove("pad-on");});
+pad.appendChild(cerrar); document.body.appendChild(pad);
+document.addEventListener("focusin",function(e){
+  var t=e.target; if(t.matches&&t.matches("input.typed,input.hueco,textarea.typed")&&t.id!=="nombre"){padTarget=t;pad.classList.remove("hidden");document.body.classList.add("pad-on");}
+});
+
+/* descarga */
+$("#btnDescargar").addEventListener("click",function(){
+  var nombre=$("#nombre").value.trim()||"(no name)", f=new Date(), L=[];
+  L.push("A-LEVEL SPANISH · BBA — Tema 1 · Jóvenes y trabajo: ¿se acabó la precariedad?");
+  L.push("Student: "+nombre);
+  L.push("Date: "+f.toLocaleDateString("en-GB")+" "+f.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}));
+  L.push("");
+  L.push("SCORES   A: "+$("#kA").textContent+"   B: "+$("#kB").textContent+"   C: "+$("#kC").textContent+"   D: "+$("#kD").textContent+"   E: "+$("#kT").textContent);
+  L.push("  "+$("#dominio").innerText.replace(/\n+/g,"  ").replace("How much you have mastered:","Mastered:"));
+  L.push("");
+  L.push("A · TRUE / FALSE / NOT MENTIONED");
+  var NOM={V:"verdadero",F:"falso",NM:"no se menciona"};
+  A.forEach(function(it,i){var d=estado.A[i];L.push("  A"+(i+1)+". "+it.t+" — "+(d?NOM[d]:"—")+(d&&d!==it.r?"  (correct: "+NOM[it.r]+")":d?"  ✓":""));});
+  L.push("");
+  L.push("B · COMPREHENSION");
+  B.forEach(function(it,i){L.push("  B"+(i+1)+". "+it.q);L.push("      "+(it._inp.value.trim()||"—"));L.push("      key ideas: "+(estado.B[i]!=null?estado.B[i]+"/2":"not checked"));L.push("      model: "+it.m);});
+  L.push("");
+  L.push("C · VOCABULARY");
+  C.forEach(function(it,i){var v=$("#c"+i).value.trim();L.push("  C"+(i+1)+". "+it.a+"["+(v||"—")+"]"+it.b+(it.r.indexOf(exact(v))>=0?"  ✓":"  (→ "+it.r[0]+")"));});
+  L.push("");
+  L.push("D · OJALÁ + SUBJUNCTIVE");
+  D.forEach(function(it,i){var v=$("#d"+i).value;L.push("  D"+(i+1)+". "+it.a+"["+(v!==""?it.o[+v]:"—")+"]"+it.b+(v!==""&&+v===it.r?"  ✓":"  (→ "+it.o[it.r]+")"));});
+  L.push("");
+  L.push("E · TRANSLATION");
+  L.push($("#trad").value.trim()||"—");
+  if(estado.tradInfo){L.push("Key structures:");L.push(estado.tradInfo);}
+  L.push("Model: "+T.modelo);
+  L.push("");
+  L.push("F · WRITING ("+palabras(ensayo.value)+" words)");
+  L.push(ensayo.value.trim()||"—");
+  if(estado.ensayoInfo){L.push("");L.push("Checklist:");L.push(estado.ensayoInfo);}
+  var blob=new Blob([L.join("\n")],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url; a.download="Jovenes_y_trabajo_"+nombre.replace(/[^\wáéíóúñÁÉÍÓÚÑ]+/g,"_")+".txt";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function(){URL.revokeObjectURL(url);},1500);
+});
+$("#btnReiniciar").addEventListener("click",function(){ if(confirm("Clear all your answers and start again?")) location.reload(); });
+})();
+</script>
+<script>window.BBA_KIT = {check:false, name:false, download:false};</script>
+<script src="bba-kit-es.js" defer></script>
 <script src="bba-send-strip.js" defer></script>
-<script>/* BBA progress hookup: counter + saved score for the hub tile (Oct 2026) */
+<script>/* BBA progress hookup: counter + saved score for the hub tile */
 window.BBA_HOOKED=true;
 window.addEventListener("load",function(){
   if(!window.BBAMeter)return;
   var NAMEISH=/(^|[-_\s])(name|nom|nombre|prenom|apellido|student|eleve|alumno|candidate)([-_\s]|$)/i;
-  function bbaFields(scope){
-    var root=(scope&&document.querySelector(scope))||document.body, groups={}, list=[];
-    Array.prototype.forEach.call(root.querySelectorAll("input,select,textarea"),function(e){
+  function bbaFields(){
+    var groups={},list=[];
+    Array.prototype.forEach.call(document.body.querySelectorAll("input,select,textarea"),function(e){
       var t=(e.type||"").toLowerCase();
-      if(e.closest("#bba-kit,#bba-howto,.bba-meter,#bba-resume")) return;
-      if(["hidden","button","submit","reset","file","range","color","search"].indexOf(t)>=0||e.disabled||e.readOnly) return;
-      if(NAMEISH.test(e.id||"")||NAMEISH.test(e.name||"")||NAMEISH.test(e.placeholder||"")) return;
-      if(t==="radio"||t==="checkbox"){ var k=t+":"+(e.name||e.id||Math.random()); if(!groups[k]){groups[k]=[];list.push(groups[k]);} groups[k].push(e); }
+      if(e.closest("#bba-kit,#bba-howto,.bba-meter,#bba-resume"))return;
+      if(["hidden","button","submit","reset","file","range","color","search"].indexOf(t)>=0||e.disabled||e.readOnly)return;
+      if(NAMEISH.test(e.id||"")||NAMEISH.test(e.name||"")||NAMEISH.test(e.placeholder||""))return;
+      if(t==="radio"||t==="checkbox"){var k=t+":"+(e.name||e.id);if(!groups[k]){groups[k]=[];list.push(groups[k]);}groups[k].push(e);}
       else list.push([e]);
     });
     return list;
   }
-  function bbaFilled(g){ var e=g[0], t=(e.type||"").toLowerCase();
-    if(t==="radio"||t==="checkbox") return g.some(function(x){return x.checked;});
-    if(e.tagName==="SELECT") return e.selectedIndex>0;
-    return !!String(e.value||"").trim(); }
-
-  var IDS=["fillResult","translationResult","trueFalseResult","matchingResult"], N=bbaFields(null).length;
-  function calc(rec){ var a=0,c=0,L=bbaFields(null), typed=L.filter(bbaFilled).length;
-    IDS.forEach(function(id){ var e=document.getElementById(id), tx=e?(e.textContent||""):""; var m=tx.match(/(\d+)\s*(?:\/|de|of|sur)\s*(\d+)/i); if(m){ c+=+m[1]; a+=+m[2]; } });
-    var T=Math.max(N,a); BBAMeter.set(Math.max(a,typed), c, T, {record:!!rec}); }
-  var mo=new MutationObserver(function(){ clearTimeout(mo.t); mo.t=setTimeout(function(){calc(true);},60); });
-  IDS.forEach(function(id){ var e=document.getElementById(id); if(e) mo.observe(e,{childList:true,characterData:true,subtree:true}); });
-  ["input","change"].forEach(function(ev){ document.addEventListener(ev,function(e){ if(!(e.target.closest&&e.target.closest("#bba-kit"))) setTimeout(function(){calc(false);},0); }); });
+  function filled(g){var e=g[0];if(e.tagName==="SELECT")return e.selectedIndex>0;return !!String(e.value||"").trim();}
+  var IDS=["kA","kB","kC","kD","kT"],any=false;
+  function calc(rec){var s=0,m=0;IDS.forEach(function(id){var e=document.getElementById(id),t=e?(e.textContent||""):"";var k=t.match(/(\d+(?:[.,]\d+)?)\s*\/\s*(\d+)/);if(k){s+=parseFloat(k[1].replace(",","."));m+=+k[2];}});
+    /* buttons-only questions (chart, A) count as answered when clicked */
+    var L=bbaFields(),a=L.filter(filled).length, extra=document.querySelectorAll("#secA .q").length;
+    var resp=document.querySelectorAll("#secA .fb.show").length;
+    if(s>0)any=true;
+    BBAMeter.points(a+resp,L.length+extra,any?s:null,any?m:null,{record:!!rec});}
+  var mo=new MutationObserver(function(){clearTimeout(mo.t);mo.t=setTimeout(function(){calc(true);},60);});
+  IDS.forEach(function(id){var e=document.getElementById(id);if(e)mo.observe(e,{childList:true,characterData:true,subtree:true});});
+  ["input","change","click"].forEach(function(ev){document.addEventListener(ev,function(e){if(!(e.target.closest&&e.target.closest("#bba-kit")))setTimeout(function(){calc(false);},0);});});
   calc(false);
 });
 </script>
