@@ -1,619 +1,509 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Unit 4.3: El Tango - Extended Practice</title>
-    <style>
-        :root {
-            --primary: #8b0000; /* Deep Red */
-            --secondary: #2c3e50; /* Dark Blue/Grey */
-            --light: #f8f9fa;
-            --white: #ffffff;
-            --border: #dee2e6;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El tango: de los arrabales al mundo · A-Level Spanish BBA</title>
+<meta name="description" content="Tema 2 · La música. Comprensión B2 sobre el origen del tango, su conquista de París y su renovación con Piazzolla, con léxico, pretérito e imperfecto, traducción y redacción.">
+<style>
+:root{
+  --paper:#FBFAF6; --card:#FFFFFF; --ink:#1A2440; --ink-soft:#4A5570; --muted:#8A8F9E;
+  --rojo:#C60B1E; --oro:#B8860B; --azul:#2B4C9B; --azul-pale:#EDF1FA;
+  --verde:#2E7D52; --verde-pale:#EAF4EE; --rojo-pale:#FBEDEE; --ambar-pale:#FFF7E6;
+  --line:#E5E2D8; --line-strong:#CFCBBD; --radius:12px;
+  --shadow:0 1px 2px rgba(26,36,64,.06), 0 4px 16px rgba(26,36,64,.05);
+  --serif:Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55}
+:focus-visible{outline:2px solid var(--azul);outline-offset:2px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: var(--light);
-            color: #333;
-            padding-bottom: 100px; /* Space for keyboard */
-        }
+header.site{border-bottom:3px solid var(--ink);background:var(--card);padding:0 20px}
+.site-inner{max-width:900px;margin:0 auto;padding:18px 0 14px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.4rem;letter-spacing:-.01em}
+.brand span{color:var(--rojo)}
+.brand-sub{font-family:var(--mono);font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.09em}
+.tag{margin-left:auto;font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;
+  background:var(--rojo);color:#fff;padding:4px 10px;border-radius:99px}
+main{max-width:900px;margin:0 auto;padding:24px 20px 120px}
+h1{font-family:var(--serif);font-size:1.75rem;line-height:1.2;margin:0 0 6px}
+h2{font-family:var(--serif);font-size:1.2rem;margin:0 0 4px}
+.lede{color:var(--ink-soft);margin:0 0 20px;max-width:62ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:16px}
+.section-label{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.11em;color:var(--rojo);
+  font-weight:700;margin:30px 0 10px;display:flex;align-items:center;gap:10px}
+.section-label::after{content:"";flex:1;height:1px;background:var(--line-strong)}
+.hint{font-size:.85rem;color:var(--muted);margin:4px 0 12px}
 
-        /* --- Sticky Header --- */
-        .sticky-header {
-            position: sticky;
-            top: 0;
-            background: var(--white);
-            z-index: 1000;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            padding: 15px 20px;
-        }
+/* texto */
+.lectura{background:var(--card);border:1px solid var(--line-strong);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:26px 28px;position:relative}
+.lectura::before{content:"";position:absolute;inset:8px;border:1px solid var(--line);border-radius:7px;pointer-events:none}
+.lectura p{font-family:var(--serif);font-size:1.09rem;line-height:1.75;margin:0 0 14px;position:relative}
+.lectura p:last-child{margin-bottom:0}
+.meta-lectura{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:14px}
+.gloss{border-bottom:1px dotted var(--rojo);cursor:help}
 
-        .header-inner {
-            max-width: 900px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+/* botones */
+.btn{font-family:var(--sans);font-size:.92rem;font-weight:600;border-radius:9px;border:1.5px solid var(--ink);
+  background:var(--card);color:var(--ink);padding:9px 16px;cursor:pointer;transition:background .12s}
+.btn:hover{background:var(--azul-pale)}
+.btn.primary{background:var(--azul);border-color:var(--azul);color:#fff}
+.btn.primary:hover{background:#233F82}
+.btn.ghost{border-color:var(--line-strong);font-weight:500}
+.btn.small{padding:5px 11px;font-size:.83rem}
+.btn:disabled{opacity:.45;cursor:default}
+.btn-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
 
-        .progress-track {
-            width: 100%;
-            height: 8px;
-            background-color: #e9ecef;
-            border-radius: 4px;
-            margin-top: 10px;
-            overflow: hidden;
-        }
+/* preguntas */
+.q{padding:14px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:none}
+.q-num{font-family:var(--mono);font-size:.72rem;color:var(--rojo);font-weight:700}
+.q-text{font-weight:600;margin:2px 0 8px}
+input.typed,textarea.typed{font-family:var(--sans);font-size:1rem;width:100%;border:1.5px solid var(--line-strong);
+  border-radius:9px;padding:10px 13px;background:var(--card);color:var(--ink)}
+textarea.typed{min-height:110px;line-height:1.6;resize:vertical}
+input.typed:focus,textarea.typed:focus{border-color:var(--azul)}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.opt{font-family:var(--sans);font-size:.9rem;border:1.5px solid var(--line-strong);border-radius:99px;
+  background:var(--card);color:var(--ink);padding:7px 15px;cursor:pointer}
+.opt:hover{border-color:var(--azul)}
+.opt.sel{border-color:var(--azul);background:var(--azul-pale);color:var(--azul);font-weight:600}
+.opt.good{border-color:var(--verde);background:var(--verde-pale);color:#1D5A3A}
+.opt.bad{border-color:var(--rojo);background:var(--rojo-pale);color:#8A1020}
+.fb{margin-top:9px;padding:10px 13px;border-radius:9px;font-size:.92rem;display:none}
+.fb.show{display:block}
+.fb.good{background:var(--verde-pale);border:1px solid var(--verde);color:#1D5A3A}
+.fb.bad{background:var(--rojo-pale);border:1px solid var(--rojo);color:#8A1020}
+.fb.info{background:var(--ambar-pale);border:1px solid var(--oro);color:#7A5B08}
+.fb b{font-weight:700}
+select.typed{font-family:var(--sans);font-size:1rem;border:1.5px solid var(--line-strong);border-radius:9px;
+  padding:9px 12px;background:var(--card);color:var(--ink);max-width:100%}
 
-        .progress-fill {
-            height: 100%;
-            width: 0%;
-            background-color: var(--primary);
-            transition: width 0.4s ease;
-        }
+/* léxico */
+.lex{display:grid;gap:10px}
+@media(min-width:640px){.lex{grid-template-columns:1fr 1fr}}
+.lex-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card)}
+.lex-row .def{flex:1;font-size:.93rem}
+.lex-row select{min-width:150px}
 
-        .score-badge {
-            background: var(--secondary);
-            color: white;
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-weight: bold;
-            font-size: 0.9em;
-        }
+/* progreso */
+.kpi-row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:14px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 15px;text-align:center}
+.kpi .n{font-family:var(--serif);font-size:1.7rem;font-weight:700;line-height:1}
+.kpi .l{font-family:var(--mono);font-size:.66rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-top:4px}
+.bar{height:7px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--verde);transition:width .3s}
+.bar i.warn{background:var(--oro)} .bar i.low{background:var(--rojo)}
+.wc{font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-top:6px}
+.wc.ok{color:var(--verde);font-weight:700}
 
-        /* --- Layout --- */
-        .container {
-            max-width: 900px;
-            margin: 30px auto;
-            padding: 0 20px;
-        }
+/* checklist */
+.check-list{list-style:none;padding:0;margin:10px 0 0}
+.check-list li{padding:6px 0;display:flex;gap:9px;align-items:flex-start;font-size:.93rem;border-bottom:1px solid var(--line)}
+.check-list li:last-child{border-bottom:none}
+.check-list input{margin-top:4px;accent-color:var(--azul);flex-shrink:0}
 
-        h1 { color: var(--primary); text-align: center; margin-bottom: 10px; }
-        .subtitle { text-align: center; color: #666; margin-bottom: 40px; font-style: italic; }
-        
-        h2 { 
-            color: var(--secondary); 
-            border-left: 5px solid var(--primary);
-            padding-left: 15px;
-            margin-top: 0;
-        }
+/* teclado flotante */
+.accent-pad{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));
+  display:flex;gap:5px;flex-wrap:wrap;justify-content:center;background:var(--card);border:1.5px solid var(--ink);
+  border-radius:13px;box-shadow:0 6px 26px rgba(26,36,64,.2);padding:9px 11px;z-index:60;max-width:min(96vw,540px)}
+.accent-pad button{font-family:var(--serif);font-size:1.22rem;line-height:1;min-width:39px;padding:9px 6px;
+  border:1px solid var(--line-strong);border-radius:9px;background:var(--paper);color:var(--ink);cursor:pointer}
+.accent-pad button:hover{border-color:var(--azul);background:var(--azul-pale)}
+.accent-pad button:active{background:var(--azul);color:#fff}
+.accent-pad .cerrar{font-family:var(--sans);font-size:.9rem;min-width:34px;color:var(--muted)}
+body.pad-on{padding-bottom:120px}
+.hidden{display:none!important}
+footer.site{max-width:900px;margin:0 auto;padding:18px 20px 40px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+@media print{
+  .accent-pad,.btn,.no-print{display:none!important}
+  body{background:#fff} .card,.lectura{box-shadow:none;break-inside:avoid}
+}
+:root{--c-h:#2E8C93;--c-m:#D9653B}
+.lectura{margin-bottom:16px}
+.lectura h2{position:relative}
+.frase{cursor:pointer;border-radius:4px;transition:background .15s}
+.frase:hover{background:var(--azul-pale)}
+.frase.leyendo{background:#FFF1C2}
+.gloss{position:relative}
+.gloss.abierta::after{content:attr(data-g);position:absolute;left:0;top:1.6em;z-index:5;background:var(--ink);color:#fff;
+  font-family:var(--sans);font-size:.8rem;line-height:1.35;padding:6px 9px;border-radius:7px;width:max-content;max-width:240px;white-space:normal}
+.grafico .ax{font:12px var(--sans);fill:var(--ink-soft)}
+.grafico .pt{font:700 15px var(--sans);fill:var(--ink)}
+.grafico .grid{stroke:var(--line-strong);stroke-width:1}
+.grafico .grid.cero{stroke:var(--ink-soft)}
+.grafico .bh{fill:var(--c-h)} .grafico .bm{fill:var(--c-m)}
+.grafico rect:hover{opacity:.8}
+.leyenda{display:flex;gap:16px;font-size:.85rem;margin:8px 0 4px}
+.leyenda i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.fuente{font-size:.75rem;color:var(--muted);margin:6px 0 0}
+.banco{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.chip{border:1px dashed var(--line-strong);border-radius:99px;padding:3px 11px;font-size:.88rem;background:var(--paper)}
+.cloze{line-height:2.3}
+.linea{padding:8px 0;border-bottom:1px solid var(--line);line-height:2.1}
+.linea:last-child{border-bottom:none}
+input.hueco{font:inherit;width:9.5em;border:none;border-bottom:1.5px solid var(--ink-soft);background:transparent;color:var(--ink);padding:0 4px;margin:0 3px}
+input.hueco:focus{outline:none;border-bottom-color:var(--azul);background:var(--azul-pale)}
+input.hueco.good,select.good{border-color:var(--verde);background:var(--verde-pale)}
+input.hueco.bad,select.bad{border-color:var(--rojo);background:var(--rojo-pale)}
+select.sel{padding:4px 8px;margin:0 3px;font-size:.95rem}
+.linea .fb{line-height:1.45}
+.ejemplos{margin:6px 0 10px;padding-left:20px;font-family:var(--serif);font-size:1.03rem}
+.ejemplos li{margin:4px 0}
+.muted{color:var(--muted);font-family:var(--sans);font-size:.8rem}
+.andamio{margin:4px 0 10px;font-size:.9rem}
+.andamio summary{cursor:pointer;color:var(--azul);font-weight:600}
+.andamio p{margin:6px 0 0;color:var(--ink-soft)}
+.dominio .dom{display:grid;grid-template-columns:170px 1fr 48px;gap:10px;align-items:center;font-size:.88rem;margin:4px 0}
+.dominio .bar{margin-top:0}
 
-        .exercise-card {
-            background: var(--white);
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
-            margin-bottom: 30px;
-        }
-
-        /* --- Dynamic Word Bank --- */
-        .word-bank-container {
-            background-color: #eef2f5;
-            border: 2px dashed #cbd5e0;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            text-align: center;
-        }
-
-        .bank-word {
-            display: inline-block;
-            background: white;
-            padding: 5px 12px;
-            margin: 5px;
-            border-radius: 4px;
-            border: 1px solid #ccc;
-            font-family: monospace;
-            font-size: 1.1em;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .bank-word:hover { transform: translateY(-2px); box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-        .bank-word.used { opacity: 0.5; text-decoration: line-through; background-color: #ddd; }
-
-        /* --- Inputs --- */
-        .question-item {
-            margin-bottom: 15px;
-            padding: 10px;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            line-height: 1.8;
-        }
-
-        .question-item:last-child { border-bottom: none; }
-
-        input[type="text"], select {
-            padding: 8px 12px;
-            border: 2px solid #e2e8f0;
-            border-radius: 6px;
-            margin: 0 10px;
-            font-size: 16px;
-            transition: border-color 0.2s;
-            width: 180px;
-        }
-
-        input[type="text"]:focus, select:focus {
-            border-color: var(--primary);
-            outline: none;
-        }
-
-        .gap-input { width: 140px; text-align: center; font-weight: bold; color: var(--primary); }
-
-        /* --- Feedback --- */
-        .feedback-icon { font-size: 1.2em; margin-left: 10px; }
-        .correct { color: #27ae60; }
-        .incorrect { color: #c0392b; }
-
-        /* --- Keyboard --- */
-        .accent-bar {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            background: #2c3e50;
-            padding: 10px 0;
-            text-align: center;
-            box-shadow: 0 -2px 10px rgba(0,0,0,0.2);
-            z-index: 2000;
-        }
-
-        .key-btn {
-            background: #4a627a;
-            color: white;
-            border: none;
-            padding: 10px 15px;
-            margin: 0 3px;
-            border-radius: 5px;
-            font-size: 1.1em;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-        .key-btn:hover { background: var(--primary); }
-        .key-btn:active { transform: scale(0.95); }
-
-        /* --- Action Buttons --- */
-        .controls { text-align: center; margin: 40px 0 80px 0; }
-        
-        .btn {
-            padding: 15px 30px;
-            font-size: 1.1em;
-            border: none;
-            border-radius: 30px;
-            cursor: pointer;
-            margin: 0 10px;
-            font-weight: bold;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            transition: transform 0.2s;
-        }
-
-        .btn-primary { background: var(--primary); color: white; }
-        .btn-secondary { background: var(--secondary); color: white; }
-        .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 8px rgba(0,0,0,0.15); }
-
-    </style>
+.ingles{font-family:var(--serif);font-size:1.05rem;line-height:1.7;background:var(--paper);border-left:3px solid var(--azul);padding:10px 14px;margin:0 0 10px}
+.glosario summary{cursor:pointer}
+.glosario .lex{margin-top:12px}
+.glosario .lex-row b{min-width:170px}
+.crono{margin:0;padding-left:18px}.crono li{margin:3px 0}
+</style>
 </head>
 <body>
+<header class="site"><div class="site-inner"><div><div class="brand">Pasaporte <span>·</span> A-Level Spanish</div><div class="brand-sub">Edexcel · BBA Sixth Form</div></div><div class="tag">Tema 2 · La música</div></div></header>
+<main>
+<h1>El tango: de los arrabales al mundo</h1>
+<p class="lede">How did a music born in the poorest neighbourhoods of Buenos Aires and Montevideo become a world heritage? Three short texts — origins, the conquest of Paris and Gardel, Piazzolla and today — then vocabulary, preterite vs imperfect, a translation and an essay. Click any sentence to hear it; hover or tap the dotted words for help.</p>
+<div class="card no-print"><label for="nombre" style="font-weight:600;font-size:.9rem">Your name (it appears on your download)</label>
+<input id="nombre" class="typed" style="margin-top:7px" placeholder="First name + initial, e.g. Lucía G." autocomplete="off"></div>
+<div class="section-label">Los textos</div>
+<div id="textos"></div>
+<details class="card glosario"><summary><b>Vocabulario clave</b> — the topic words of this page, Spanish → English</summary><div class="lex" id="glosario"></div></details>
+<div class="section-label">A · True, false or not mentioned</div>
+<p class="hint">"No se menciona" means the texts do not give that information, even if it might be true in real life.</p>
+<div class="card" id="secA"></div>
+<div class="section-label">B · Comprehension questions</div>
+<p class="hint">Answer in Spanish, in your own words and in full sentences. Click <b>Comprobar</b> for feedback on the key ideas and a model answer.</p>
+<div class="card" id="secB"></div>
+<div class="section-label">C · Vocabulary in context</div>
+<p class="hint">Complete each sentence with a word from the box, in the right form. Two words are not needed.</p>
+<div class="card"><div class="banco" id="bancoC"></div><div id="secC"></div>
+<div class="btn-row"><button class="btn primary" id="btnC">Comprobar</button></div><div class="fb" id="fbC"></div></div>
+<div class="section-label">D · Grammar: preterite or imperfect?</div>
+<div class="card"><p class="q-text">Spot the pattern first. Two sentences from the texts:</p><ul class="ejemplos"><li>Al principio se <b>bailaba</b> en locales de mala fama, y la alta sociedad lo <b>consideraba</b> vulgar. <span class="muted">(texto 1)</span></li><li>En 1917, Carlos Gardel <b>grabó</b> «Mi noche triste». <span class="muted">(texto 2)</span></li></ul><p class="hint">Which tense describes the background and what used to happen, and which one moves the story on with a single completed event? Now choose the right form in each sentence.</p><div id="secD"></div><div class="btn-row"><button class="btn primary" id="btnD">Comprobar</button></div><div class="fb" id="fbD"></div></div>
+<div class="section-label">E · Translation into Spanish</div>
+<div class="card"><p class="q-text">Translate into Spanish.</p><p class="ingles">At first the elite thought that tango was vulgar, but when it became fashionable in Paris, everything changed. Today young people dance it in the milongas of Buenos Aires, and many hope that it will never disappear.</p><details class="andamio"><summary>Help</summary><p>al principio · la élite pensaba que · se puso de moda · todo cambió · hoy (en día) · lo bailan · las milongas · esperan que + subjuntivo</p></details><textarea class="typed" id="trad" placeholder="Escribe tu traducción…"></textarea><div class="btn-row"><button class="btn primary" id="btnT">Comprobar</button></div><div class="fb" id="fbT"></div></div>
+<div class="section-label">F · Writing</div>
+<div class="card"><p class="q-text">«El tango sobrevivió porque supo cambiar.» ¿Hasta qué punto estás de acuerdo?</p><p class="hint">Write 90–140 words. Use at least one precise fact from the texts, two connectives and two subjunctives.</p><details class="andamio"><summary>Sentence starters</summary><p>Es cierto que… · Al principio… pero después… · Sin embargo, no creo que… · Si Piazzolla no hubiera…, … · Lo que más me llama la atención es… · En conclusión…</p></details><textarea class="typed" id="ensayo" placeholder="Escribe aquí tu respuesta…"></textarea><div class="wc" id="wc">0 palabras</div><p class="hint" style="margin-top:8px"><b>Reto:</b> use the preterite and the imperfect correctly in the same sentence (Mientras los puristas criticaban…, Piazzolla triunfó…), and mention at least two moments of change.</p><div class="btn-row"><button class="btn primary" id="btnE">Revisar mi texto</button><button class="btn ghost" id="btnModelo">Ver un modelo</button></div><div class="fb" id="fbE"></div><div class="fb info" id="modelo"></div></div>
+<div class="section-label">Results</div>
+<div class="card"><div class="kpi-row"><div class="kpi"><div class="n" id="kA">–</div><div class="l">A · V/F/NM</div></div><div class="kpi"><div class="n" id="kB">–</div><div class="l">B · Comprensión</div></div><div class="kpi"><div class="n" id="kC">–</div><div class="l">C · Léxico</div></div><div class="kpi"><div class="n" id="kD">–</div><div class="l">D · Gramática</div></div><div class="kpi"><div class="n" id="kT">–</div><div class="l">E · Traducción</div></div></div><div id="dominio" class="dominio"></div><div class="btn-row"><button class="btn primary" id="btnDescargar">⬇ Download my answers</button><button class="btn ghost" id="btnReiniciar">Start again</button></div><p class="hint" style="margin-top:10px">The file is saved on your device: a readable report with your answers, the corrections and your texts. Send it to your teacher by email or Teams if asked.</p></div>
+</main>
+<footer class="site">Tema 2 · La cultura política y artística — la música. Textos originales redactados para esta actividad.</footer>
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s);};
+function el(tag,attrs){
+  var n=document.createElement(tag),k;
+  if(attrs)for(k in attrs){
+    if(k==="class")n.className=attrs[k];
+    else if(k==="html")n.innerHTML=attrs[k];
+    else if(k.indexOf("on")===0)n.addEventListener(k.slice(2),attrs[k]);
+    else n.setAttribute(k,attrs[k]);
+  }
+  for(var i=2;i<arguments.length;i++){var c=arguments[i];if(c==null)continue;
+    if(Array.isArray(c))c.forEach(function(x){if(x!=null)n.appendChild(x.nodeType?x:document.createTextNode(x));});
+    else n.appendChild(c.nodeType?c:document.createTextNode(c));}
+  return n;
+}
+function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[¡!¿?.,;:"'()«»]/g," ").replace(/\s+/g," ").trim();}
+function exact(s){return String(s||"").toLowerCase().replace(/\s+/g," ").trim();}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
 
-    <div class="sticky-header">
-        <div class="header-inner">
-            <span style="font-weight: bold; font-size: 1.2em;">Unit 4.3: El Tango</span>
-            <span class="score-badge" id="score-display">Score: 0/20</span>
-        </div>
-        <div class="progress-track">
-            <div class="progress-fill" id="progress-bar"></div>
-        </div>
-    </div>
+var CFG={"slug": "Tango", "titulo": "El tango: de los arrabales al mundo", "tag": "Tema 2 · La música", "desc": "Tema 2 · La música. Comprensión B2 sobre el origen del tango, su conquista de París y su renovación con Piazzolla, con léxico, pretérito e imperfecto, traducción y redacción.", "lede": "How did a music born in the poorest neighbourhoods of Buenos Aires and Montevideo become a world heritage? Three short texts — origins, the conquest of Paris and Gardel, Piazzolla and today — then vocabulary, preterite vs imperfect, a translation and an essay.", "footer": "Tema 2 · La cultura política y artística — la música. Textos originales redactados para esta actividad.", "textos": [{"t": "1 · Una música de inmigrantes", "f": ["El tango nació a finales del siglo XIX a orillas del Río de la Plata, en Buenos Aires y Montevideo, dos ciudades que crecían a toda velocidad gracias a la inmigración europea.", "En los [[arrabales|barrios pobres de las afueras]] y en los [[conventillos|casas donde muchas familias pobres compartían patio y baño]] convivían italianos, españoles, criollos y descendientes de africanos.", "De esa mezcla salió una música nueva, que tomaba ritmos de la habanera cubana, de la milonga del campo y del candombe afro-rioplatense.", "Al principio se bailaba en locales de mala fama, y la alta sociedad lo consideraba vulgar e indecente.", "Muchas familias acomodadas no permitían que sus hijas lo bailaran."]}, {"t": "2 · París, Gardel y el tango canción", "f": ["Todo cambió hacia 1913, cuando el tango llegó a París y se puso de moda en los salones más elegantes.", "Lo que había sido un baile de arrabal volvió a Buenos Aires con el sello de la capital francesa, y la élite argentina, que antes lo rechazaba, empezó a aceptarlo.", "Por el camino el tango cambió de instrumento estrella: el [[bandoneón|instrumento de fuelle parecido al acordeón]], llegado de Alemania con los inmigrantes, sustituyó a la flauta y le dio un tono más lento y melancólico.", "En 1917, Carlos Gardel grabó «Mi noche triste», considerado el primer tango canción, y el tango dejó de ser solo un baile para convertirse también en una forma de contar historias.", "Gardel murió en un accidente de avión en 1935, pero su voz lo convirtió en un mito que sigue vivo."]}, {"t": "3 · Piazzolla y el tango de hoy", "f": ["En los años cincuenta y sesenta, el compositor Astor Piazzolla mezcló el tango con el jazz y la música clásica.", "Los puristas lo acusaron de destruir el tango, y algunos llegaron a llamarlo «el asesino del tango».", "Con el tiempo, sin embargo, su «nuevo tango» se tocó en salas de concierto de todo el mundo y atrajo a públicos que nunca habían escuchado un bandoneón.", "En 2009, la UNESCO declaró el tango [[Patrimonio Cultural Inmaterial|tradición viva protegida por la UNESCO]] de la Humanidad, en una candidatura conjunta de Argentina y Uruguay.", "Hoy, en Buenos Aires, las [[milongas|locales o reuniones donde se baila tango]] reúnen cada noche a jóvenes y mayores, y el Mundial de Tango atrae a bailarines de decenas de países.", "Como dijo el compositor Enrique Santos Discépolo, el tango es «un pensamiento triste que se baila»."]}], "glosario": [["el arrabal", "poor outskirts of a city"], ["el conventillo", "tenement building"], ["el inmigrante", "immigrant"], ["la mezcla", "mixture"], ["la alta sociedad / la élite", "high society / the elite"], ["vulgar, indecente", "vulgar, indecent"], ["acomodado/a", "well-off"], ["ponerse de moda", "to become fashionable"], ["el bandoneón", "bandoneon (button accordion)"], ["melancólico/a", "melancholy, wistful"], ["grabar", "to record"], ["el tango canción", "the sung tango"], ["el purista", "purist"], ["el compositor", "composer"], ["el patrimonio", "heritage"], ["la milonga", "tango dance hall / event"]], "A": [{"t": "El tango nació en el campo argentino.", "r": "F", "x": "Text 1: it was born in the poor outskirts of two cities, Buenos Aires and Montevideo."}, {"t": "En su origen el tango mezclaba influencias africanas, europeas y criollas.", "r": "V", "x": "Text 1: habanera, milonga and candombe, in neighbourhoods where Europeans, criollos and people of African descent lived together."}, {"t": "Desde el principio, la alta sociedad bailó tango en sus fiestas.", "r": "F", "x": "Text 1: high society considered it vulgar and indecent."}, {"t": "El éxito en París ayudó a que la élite argentina aceptara el tango.", "r": "V", "x": "Text 2: it came back «con el sello de la capital francesa» and the elite began to accept it."}, {"t": "El bandoneón es un instrumento de origen argentino.", "r": "F", "x": "Text 2: it came from Germany with the immigrants."}, {"t": "Carlos Gardel nació en Francia.", "r": "NM", "x": "The text says nothing about where Gardel was born (a question historians still argue about)."}, {"t": "Piazzolla fue bien recibido por todos los amantes del tango.", "r": "F", "x": "Text 3: purists accused him of destroying tango."}, {"t": "Argentina y Uruguay presentaron juntos la candidatura del tango a la UNESCO.", "r": "V", "x": "Text 3: «una candidatura conjunta de Argentina y Uruguay»."}], "B": [{"q": "¿Por qué se puede decir que el tango es una música de inmigrantes?", "k": [{"n": "it was born where European immigrants and others lived together", "re": "inmigra|italianos|españoles|mezcla|conviv"}, {"n": "it mixed different musical traditions (habanera, milonga, candombe)", "re": "habanera|milonga|candombe|ritmos|influencias"}], "m": "Porque nació en barrios pobres donde convivían inmigrantes italianos y españoles con criollos y afrodescendientes, y mezcló ritmos de la habanera, la milonga y el candombe."}, {"q": "¿Cómo cambió la actitud de la élite argentina hacia el tango, y por qué?", "k": [{"n": "at first it rejected it as vulgar", "re": "rechaz|vulgar|indecente|mala fama"}, {"n": "it accepted it after its success in Paris", "re": "parís|paris|francia|moda|salones"}], "m": "Al principio la élite lo rechazaba por vulgar e indecente, pero cuando el tango triunfó en los salones de París hacia 1913, volvió a Buenos Aires con prestigio y empezó a aceptarlo."}, {"q": "¿Qué aportaron el bandoneón y Carlos Gardel al tango?", "k": [{"n": "the bandoneón made it slower and more melancholy", "re": "bandoneón|bandoneon|lento|melancól|melancol"}, {"n": "Gardel made it a song that tells stories", "re": "gardel|canción|cancion|historias|cantar|voz"}], "m": "El bandoneón le dio un tono más lento y melancólico, y Gardel, con «Mi noche triste», lo convirtió en una canción que cuenta historias, no solo en un baile."}, {"q": "¿Por qué fue polémico Astor Piazzolla?", "k": [{"n": "he mixed tango with jazz and classical music", "re": "jazz|clásica|clasica|mezcl"}, {"n": "purists accused him of destroying tango", "re": "puristas|destruir|asesino|critic"}], "m": "Porque mezcló el tango con el jazz y la música clásica, y los puristas lo acusaron de destruirlo; algunos lo llamaron «el asesino del tango», aunque después triunfó en todo el mundo."}], "C": [{"a": "Muchas familias pobres vivían en ", "b": ", compartiendo patio y baño.", "r": ["conventillos"]}, {"a": "El tango es el resultado de una ", "b": " de culturas.", "r": ["mezcla"]}, {"a": "Para la alta sociedad, el tango era ", "b": " e indecente.", "r": ["vulgar"]}, {"a": "Hacia 1913 el tango se puso de ", "b": " en París.", "r": ["moda"]}, {"a": "El ", "b": " llegó de Alemania con los inmigrantes.", "r": ["bandoneón", "bandoneon"]}, {"a": "En 1917 Gardel ", "b": " el primer tango canción.", "r": ["grabó", "grabo"]}, {"a": "Los ", "b": " no aceptaban que se cambiara el tango.", "r": ["puristas"]}, {"a": "Desde 2009 el tango es ", "b": " Cultural Inmaterial de la Humanidad.", "r": ["patrimonio"]}], "bancoC": ["conventillos", "mezcla", "vulgar", "moda", "bandoneón", "grabó", "puristas", "patrimonio", "milonga", "arrabal"], "D_titulo": "preterite or imperfect?", "D_intro": "<p class=\"q-text\">Spot the pattern first. Two sentences from the texts:</p><ul class=\"ejemplos\"><li>Al principio se <b>bailaba</b> en locales de mala fama, y la alta sociedad lo <b>consideraba</b> vulgar. <span class=\"muted\">(texto 1)</span></li><li>En 1917, Carlos Gardel <b>grabó</b> «Mi noche triste». <span class=\"muted\">(texto 2)</span></li></ul><p class=\"hint\">Which tense describes the background and what used to happen, and which one moves the story on with a single completed event? Now choose the right form in each sentence.</p>", "D": [{"a": "A finales del siglo XIX, Buenos Aires ", "o": ["creció", "crecía"], "r": 1, "b": " a toda velocidad.", "x": "Background over a period → imperfect: crecía."}, {"a": "En 1913 el tango ", "o": ["llegó", "llegaba"], "r": 0, "b": " a París.", "x": "A single event with a date → preterite: llegó."}, {"a": "En los conventillos ", "o": ["vivieron", "vivían"], "r": 1, "b": " familias de muchos países.", "x": "Description of how things were → imperfect: vivían."}, {"a": "Cuando el tango triunfó en París, la élite argentina lo ", "o": ["aceptó", "aceptaba"], "r": 0, "b": " por fin.", "x": "A change that happened at a precise moment → preterite: aceptó."}, {"a": "Gardel ", "o": ["murió", "moría"], "r": 0, "b": " en un accidente de avión en 1935.", "x": "Completed event → preterite: murió."}, {"a": "Mientras los puristas lo ", "o": ["criticaron", "criticaban"], "r": 1, "b": ", Piazzolla seguía componiendo.", "x": "Mientras + ongoing background action → imperfect: criticaban."}, {"a": "Antes, las chicas de buena familia no ", "o": ["pudieron", "podían"], "r": 1, "b": " bailar tango.", "x": "Habitual situation in the past → imperfect: podían."}, {"a": "En 2009 la UNESCO ", "o": ["declaró", "declaraba"], "r": 0, "b": " el tango patrimonio de la humanidad.", "x": "Single dated event → preterite: declaró."}], "reglaD": "The rule: the imperfect paints the background (what things were like, what used to happen, what was going on); the preterite tells the events that move the story forward, usually with a date or a precise moment.", "T": {"en": "At first the elite thought that tango was vulgar, but when it became fashionable in Paris, everything changed. Today young people dance it in the milongas of Buenos Aires, and many hope that it will never disappear.", "ayuda": "al principio · la élite pensaba que · se puso de moda · todo cambió · hoy (en día) · lo bailan · las milongas · esperan que + subjuntivo", "claves": [{"n": "al principio", "re": "al principio"}, {"n": "la élite pensaba / creía que (imperfect)", "re": "(pensaba|creía|creia|consideraba)"}, {"n": "cuando se puso de moda (preterite)", "re": "se puso de moda"}, {"n": "todo cambió", "re": "todo cambi[oó]"}, {"n": "los jóvenes lo bailan", "re": "lo bailan|bailan el tango"}, {"n": "esperan que nunca desaparezca", "re": "esperan que.*desaparezca"}], "modelo": "Al principio la élite pensaba que el tango era vulgar, pero cuando se puso de moda en París, todo cambió. Hoy los jóvenes lo bailan en las milongas de Buenos Aires, y muchos esperan que nunca desaparezca."}, "F": {"prompt": "«El tango sobrevivió porque supo cambiar.» ¿Hasta qué punto estás de acuerdo?", "starters": "Es cierto que… · Al principio… pero después… · Sin embargo, no creo que… · Si Piazzolla no hubiera…, … · Lo que más me llama la atención es… · En conclusión…", "reto": "use the preterite and the imperfect correctly in the same sentence (Mientras los puristas criticaban…, Piazzolla triunfó…), and mention at least two moments of change.", "pistaSubj": "try no creo que…, es posible que…, si + hubiera…", "datoRe": "1913|1917|1935|2009|parís|paris|gardel|piazzolla|unesco|bandoneón|bandoneon", "datoEj": "hacia 1913 triunfó en París; en 2009 la UNESCO lo declaró patrimonio…", "lex": ["arrabal", "inmigrantes", "mezcla", "élite", "bandoneón", "puristas", "patrimonio", "milonga", "gardel", "piazzolla"], "retos": [{"n": "preterite and imperfect together", "re": "(mientras|cuando).*(aba|ía|ia)\\b.*(ó|ió)\\b"}, {"n": "two moments of change", "re": "(parís|paris|1913|gardel|bandoneón).*(piazzolla|unesco|2009)"}], "modelo": "Es cierto que el tango ha cambiado mucho desde su origen. Al principio se bailaba en los arrabales y la élite lo despreciaba, pero hacia 1913 triunfó en París y volvió a Buenos Aires con prestigio. Después, el bandoneón le dio un tono más melancólico y Gardel lo convirtió en canción. Mientras los puristas criticaban a Piazzolla, él lo llevó a las salas de concierto de todo el mundo. Sin embargo, no creo que haya sobrevivido solo porque cambió: también se ha mantenido fiel a su esencia, porque sigue siendo «un pensamiento triste que se baila». En conclusión, su secreto es combinar tradición y renovación, y es probable que siga vivo mucho tiempo."}};window.CFG=CFG;
+/* voz */
+var voz=null;
+function elegirVoz(){
+  if(!("speechSynthesis" in window))return;
+  var mejor=null,mejorP=-1;
+  speechSynthesis.getVoices().forEach(function(v){
+    if(!v.lang||v.lang.toLowerCase().indexOf("es")!==0)return;
+    var p=0,n=(v.name||"").toLowerCase();
+    if(v.lang.replace("_","-")==="es-ES")p+=40;
+    if(/natural|neural|premium|enhanced|siri/.test(n))p+=45;
+    if(/google/.test(n))p+=30;
+    if(v.localService===false)p+=20;
+    if(/espeak|compact/.test(n))p-=60;
+    if(p>mejorP){mejorP=p;mejor=v;}
+  });
+  voz=mejor;
+}
+if("speechSynthesis" in window){elegirVoz();speechSynthesis.onvoiceschanged=elegirVoz;}
+var cola=[];
+function hablar(spans){
+  if(!("speechSynthesis" in window)){alert("This browser cannot read aloud.");return;}
+  speechSynthesis.cancel();
+  document.querySelectorAll(".frase.leyendo").forEach(function(x){x.classList.remove("leyendo");});
+  cola=spans.slice();
+  (function sig(){
+    var s=cola.shift(); if(!s)return;
+    var u=new SpeechSynthesisUtterance(s.textContent);
+    if(voz)u.voice=voz; u.lang="es-ES"; u.rate=0.9;
+    s.classList.add("leyendo");
+    u.onend=function(){s.classList.remove("leyendo");setTimeout(sig,350);};
+    u.onerror=function(){s.classList.remove("leyendo");};
+    speechSynthesis.speak(u);
+  })();
+}
+/* ═════════ generic activity logic: reads CFG ═════════ */
+var TEXTOS=CFG.textos, A=CFG.A||[], B=CFG.B||[], C=CFG.C||[], D=CFG.D||[], T=CFG.T||null;
+TEXTOS.forEach(function(Tx){
+  var caja=el("div",{class:"lectura"});
+  caja.appendChild(el("div",{class:"meta-lectura"},"Texto "+Tx.t.split(" · ")[0]+" · click a sentence to hear it"));
+  caja.appendChild(el("h2",{style:"margin-bottom:10px"},Tx.t.split(" · ").slice(1).join(" · ")));
+  var p=el("p"), spans=[];
+  Tx.f.forEach(function(fr){
+    var html=esc(fr).replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g,function(_,w,g){return '<span class="gloss" tabindex="0" title="'+g+'" data-g="'+g+'">'+w+'</span>';});
+    var s=el("span",{class:"frase",html:html,role:"button",tabindex:"0"});
+    s.addEventListener("click",function(ev){ if(ev.target.classList.contains("gloss"))return; hablar([s]); });
+    spans.push(s); p.appendChild(s); p.appendChild(document.createTextNode(" "));
+  });
+  caja.appendChild(p);
+  caja.appendChild(el("div",{class:"btn-row no-print"},
+    el("button",{class:"btn small ghost",type:"button",onclick:function(){hablar(spans);}},"🔊 Escuchar el texto"),
+    el("button",{class:"btn small ghost",type:"button",onclick:function(){if("speechSynthesis" in window)speechSynthesis.cancel();}},"■ Parar")));
+  $("#textos").appendChild(caja);
+});
+document.addEventListener("click",function(e){
+  var g=e.target.closest&&e.target.closest(".gloss");
+  document.querySelectorAll(".gloss.abierta").forEach(function(x){if(x!==g)x.classList.remove("abierta");});
+  if(g)g.classList.toggle("abierta");
+});
+(CFG.glosario||[]).forEach(function(g){$("#glosario").appendChild(el("div",{class:"lex-row"},el("b",null,g[0]),el("span",{class:"def"},g[1])));});
 
-    <div class="container">
-        <h1>Tiene olor a vida... tiene gusto a muerte</h1>
-        <p class="subtitle">Vocabulary, Reading Comprehension & History</p>
+var estado={A:{},B:{},C:null,D:null,T:null,pA:0,pB:0,ensayoInfo:"",tradInfo:""};
+function banco(id,lista){var b=$(id);lista.slice().sort(function(){return Math.random()-.5;}).forEach(function(w){b.appendChild(el("span",{class:"chip"},w));});}
 
-        <div class="exercise-card">
-            <h2>1. Vocabulario Esencial</h2>
-            <p>Select the correct English translation for the Spanish terms.</p>
+/* A */
+(function(){var c=$("#secA");
+ A.forEach(function(it,i){
+  var box=el("div",{class:"q"}),fb=el("div",{class:"fb"}),bs=[];
+  box.appendChild(el("div",{class:"q-num"},"A"+(i+1)));
+  box.appendChild(el("div",{class:"q-text"},it.t));
+  var ops=el("div",{class:"opts"});
+  [["V","Verdadero"],["F","Falso"],["NM","No se menciona"]].forEach(function(o){
+    var b=el("button",{class:"opt",type:"button"},o[1]);
+    b.addEventListener("click",function(){
+      if(estado.A[i]!=null)return; estado.A[i]=o[0]; bs.forEach(function(x){x.disabled=true;});
+      var good=o[0]===it.r; b.classList.add(good?"good":"bad");
+      if(!good)bs.forEach(function(x,j){if(["V","F","NM"][j]===it.r)x.classList.add("good");});
+      fb.className="fb show "+(good?"good":"bad"); fb.innerHTML=(good?"<b>Correct.</b> ":"<b>Not quite.</b> ")+esc(it.x);
+      actualizar();
+    });
+    bs.push(b); ops.appendChild(b);
+  });
+  box.appendChild(ops); box.appendChild(fb); c.appendChild(box);
+ });})();
 
-            <div class="question-item" data-answer="mixture">
-                <span style="width: 150px; font-weight: bold;">La mezcla:</span>
-                <select class="quiz-select">
-                    <option value="">---</option>
-                    <option value="mixture">Mixture</option>
-                    <option value="half">Half</option>
-                    <option value="crowd">Crowd</option>
-                </select>
-                <span class="feedback-icon"></span>
-            </div>
+/* B */
+(function(){var c=$("#secB");
+ B.forEach(function(it,i){
+  var box=el("div",{class:"q"}),ta=el("textarea",{class:"typed",rows:"3",id:"b"+i,placeholder:"Responde en español…"}),fb=el("div",{class:"fb"});
+  it._inp=ta;
+  box.appendChild(el("div",{class:"q-num"},"B"+(i+1)+" · 2 points"));
+  box.appendChild(el("div",{class:"q-text"},it.q));
+  box.appendChild(ta);
+  box.appendChild(el("div",{class:"btn-row"},el("button",{class:"btn small",type:"button",onclick:function(){
+    var v=ta.value.toLowerCase(), pts=0, lineas=[];
+    if(v.trim().split(/\s+/).length<5){fb.className="fb show bad";fb.innerHTML="<b>Write a full answer first</b> — at least one complete sentence.";return;}
+    it.k.forEach(function(k){var ok=new RegExp(k.re,"i").test(v); if(ok)pts++; lineas.push((ok?"✓ ":"✗ ")+esc(k.n));});
+    estado.B[i]=pts;
+    fb.className="fb show "+(pts===2?"good":"info");
+    fb.innerHTML="<b>"+pts+"/2 key ideas found.</b><br>"+lineas.join("<br>")+"<br><br><b>Model answer:</b> <i>"+esc(it.m)+"</i>";
+    actualizar();
+  }},"Comprobar")));
+  box.appendChild(fb); c.appendChild(box);
+ });})();
 
-            <div class="question-item" data-answer="century">
-                <span style="width: 150px; font-weight: bold;">El siglo:</span>
-                <select class="quiz-select">
-                    <option value="">---</option>
-                    <option value="sign">Sign</option>
-                    <option value="century">Century</option>
-                    <option value="single">Single</option>
-                </select>
-                <span class="feedback-icon"></span>
-            </div>
+/* C */
+banco("#bancoC",CFG.bancoC||[]);
+(function(){var c=$("#secC");
+ C.forEach(function(it,i){c.appendChild(el("div",{class:"linea"},el("span",{class:"q-num"},"C"+(i+1)+" "),it.a,el("input",{class:"hueco",id:"c"+i,autocomplete:"off","aria-label":"C"+(i+1)}),it.b));});})();
+$("#btnC").addEventListener("click",function(){
+  var ok=0,fall=[];
+  C.forEach(function(it,i){var inp=$("#c"+i),v=exact(inp.value),good=it.r.indexOf(v)>=0;
+    inp.classList.remove("good","bad"); inp.classList.add(good?"good":"bad"); if(good)ok++; else fall.push("C"+(i+1)+": "+it.r[0]);});
+  estado.C=ok; var fb=$("#fbC");
+  fb.className="fb show "+(ok===C.length?"good":"info");
+  fb.innerHTML=ok===C.length?"<b>All correct.</b>":"<b>"+ok+" of "+C.length+" correct.</b> Answers: "+esc(fall.join(" · "))+".";
+  actualizar();
+});
 
-            <div class="question-item" data-answer="root">
-                <span style="width: 150px; font-weight: bold;">La raíz:</span>
-                <select class="quiz-select">
-                    <option value="">---</option>
-                    <option value="race">Race</option>
-                    <option value="root">Root</option>
-                    <option value="strange">Strange</option>
-                </select>
-                <span class="feedback-icon"></span>
-            </div>
+/* D — select items (o) or typed items (r) */
+(function(){var c=$("#secD");
+ D.forEach(function(it,i){
+  var ctl= it.o ? el("select",{class:"typed sel",id:"d"+i,"aria-label":"D"+(i+1)},el("option",{value:""},"…"),it.o.map(function(o,j){return el("option",{value:String(j)},o);}))
+                : el("input",{class:"hueco",id:"d"+i,autocomplete:"off","aria-label":"D"+(i+1),placeholder:it.h||""});
+  c.appendChild(el("div",{class:"linea"},el("span",{class:"q-num"},"D"+(i+1)+" "),it.a,ctl,it.b,el("div",{class:"fb",id:"fd"+i})));});})();
+function dOk(it,i){var v=$("#d"+i).value; if(it.o) return v!==""&&+v===it.r; return it.r.map(exact).indexOf(exact(v))>=0;}
+function dAns(it){return it.o?it.o[it.r]:it.r[0];}
+$("#btnD").addEventListener("click",function(){
+  var ok=0;
+  D.forEach(function(it,i){var s=$("#d"+i),f=$("#fd"+i);
+    if(!String(s.value).trim()){f.className="fb";return;}
+    var good=dOk(it,i); if(good)ok++;
+    s.classList.remove("good","bad"); s.classList.add(good?"good":"bad");
+    f.className="fb show "+(good?"good":"bad"); f.innerHTML=(good?"✓ ":"✗ <b>"+esc(dAns(it))+"</b> — ")+esc(it.x);});
+  estado.D=ok; var fb=$("#fbD");
+  fb.className="fb show "+(ok===D.length?"good":"info");
+  fb.innerHTML="<b>"+ok+" of "+D.length+" correct.</b> "+(CFG.reglaD||"");
+  actualizar();
+});
 
-            <div class="question-item" data-answer="to trick">
-                <span style="width: 150px; font-weight: bold;">Engañar:</span>
-                <select class="quiz-select">
-                    <option value="">---</option>
-                    <option value="to win">To win</option>
-                    <option value="to trick">To trick</option>
-                    <option value="to anger">To anger</option>
-                </select>
-                <span class="feedback-icon"></span>
-            </div>
+/* E · traducción */
+if(T){
+ $("#btnT").addEventListener("click",function(){
+  var v=$("#trad").value.toLowerCase().replace(/\s+/g," "), fb=$("#fbT"), ok=0, L=[];
+  if(v.trim().split(" ").length<12){fb.className="fb show bad";fb.innerHTML="<b>Translate the whole passage first.</b>";return;}
+  T.claves.forEach(function(k){var g=new RegExp(k.re,"i").test(v); if(g)ok++; L.push((g?"✓ ":"✗ ")+esc(k.n));});
+  estado.T=ok; estado.tradInfo=L.join("\n");
+  fb.className="fb show "+(ok===T.claves.length?"good":"info");
+  fb.innerHTML="<b>"+ok+" of "+T.claves.length+" key structures found</b> (other correct wordings exist — compare with the model).<br>"+L.join("<br>")+"<br><br><b>Model:</b> <i>"+esc(T.modelo)+"</i>";
+  actualizar();
+ });
+}
 
-            <div class="question-item" data-answer="bitterness">
-                <span style="width: 150px; font-weight: bold;">La amargura:</span>
-                <select class="quiz-select">
-                    <option value="">---</option>
-                    <option value="love">Love</option>
-                    <option value="yellow">Yellow</option>
-                    <option value="bitterness">Bitterness</option>
-                </select>
-                <span class="feedback-icon"></span>
-            </div>
+/* F · redacción */
+var ensayo=$("#ensayo");
+function palabras(t){return t.trim().split(/\s+/).filter(function(w){return w.length;}).length;}
+ensayo.addEventListener("input",function(){var n=palabras(ensayo.value),w=$("#wc");w.textContent=n+" palabras";w.className="wc"+(n>=90&&n<=140?" ok":"");});
+var CONECT=["sin embargo","por un lado","por otro lado","además","en cambio","mientras que","aunque","por tanto","no obstante","en primer lugar","en conclusión","dado que","ya que","por eso","es decir","a pesar de","por lo tanto","así que"];
+var SUBJ=/(^|[^a-záéíóúñ])(que|ojalá|aunque|si|como si|cuando)\s+(\S+\s+){0,5}?(\S+(iera|ieran|ara|aran|uera|ueran|iese|iesen|ase|asen)|hubiera|hubieran|sea|sean|haya|hayan|tenga|tengan|pueda|puedan|esté|estén|vuelva|vuelvan|olvide|olviden|conozca|conozcan|sepa|sepan|exista|existan|estudie|estudien|recuerde|recuerden|olvide|olviden|entienda|entiendan|siga|sigan|gane|ganen|cambie|cambien|mejore|mejoren|ayude|ayuden|luche|luchen|muestre|muestren|demuestre|demuestren|reconozca|reconozcan|pida|pidan|haga|hagan|diga|digan|vaya|vayan|venga|vengan|quiera|quieran|deba|deban|conozca|conozcan|sepa|sepan|vuelva|vuelvan|acepte|acepten|supere|superen|cierre|cierren|abra|abran|repita|repitan)(?=[\s.,;:!?]|$)/gi;
+$("#btnE").addEventListener("click",function(){
+  var t=ensayo.value, tl=t.toLowerCase(), n=palabras(t), fb=$("#fbE"), L=[];
+  if(n<20){fb.className="fb show bad";fb.innerHTML="<b>Write your paragraph first</b> — aim for 90–140 words.";return;}
+  L.push((n>=90&&n<=140?"✓ ":"✗ ")+n+" words"+(n<90?" — develop your argument further.":n>140?" — cut to the strongest points.":"."));
+  var con=CONECT.filter(function(c){return tl.indexOf(c)>=0;});
+  L.push((con.length>=2?"✓ ":"✗ ")+"Connectives: "+(con.length?esc(con.join(", ")):"none found")+(con.length<2?" — add at least two (sin embargo, por un lado…).":""));
+  var sub=(t.match(SUBJ)||[]).length;
+  L.push((sub>=2?"✓ ":"✗ ")+"Subjunctives spotted: about "+sub+(sub<2?" — "+(CFG.F.pistaSubj||"try no creo que…, si + imperfect subjunctive…"):"")+" (an automatic check: re-read them yourself).");
+  var dato=new RegExp(CFG.F.datoRe,"i").test(tl);
+  L.push((dato?"✓ ":"✗ ")+"A precise fact from the texts (date, name, figure)"+(dato?"":" — e.g. "+CFG.F.datoEj));
+  var lex=(CFG.F.lex||[]).filter(function(w){return tl.indexOf(w)>=0;});
+  L.push((lex.length>=3?"✓ ":"✗ ")+"Topic vocabulary: "+(lex.length?esc(lex.join(", ")):"none from the texts")+".");
+  (CFG.F.retos||[]).forEach(function(r){var g=new RegExp(r.re,"i").test(tl); L.push((g?"✓ ":"○ ")+"Reto: "+r.n);});
+  estado.ensayoInfo=L.join("\n");
+  fb.className="fb show info"; fb.innerHTML="<b>Checklist</b><br>"+L.join("<br>");
+});
+$("#btnModelo").addEventListener("click",function(){var m=$("#modelo");m.className="fb show info";m.innerHTML="<b>Model:</b><br><i>"+esc(CFG.F.modelo)+"</i>";});
 
-            <div class="question-item" data-answer="river bank">
-                <span style="width: 150px; font-weight: bold;">La orilla:</span>
-                <select class="quiz-select">
-                    <option value="">---</option>
-                    <option value="gold">Gold</option>
-                    <option value="river bank">River bank</option>
-                    <option value="ear">Ear</option>
-                </select>
-                <span class="feedback-icon"></span>
-            </div>
-        </div>
+/* resultados */
+function cuenta(o){var n=0;for(var k in o)n++;return n;}
+function actualizar(){
+  estado.pA=0; A.forEach(function(it,i){if(estado.A[i]===it.r)estado.pA++;});
+  estado.pB=0; for(var k in estado.B)estado.pB+=estado.B[k];
+  $("#kA").textContent=cuenta(estado.A)?estado.pA+"/"+A.length:"–";
+  $("#kB").textContent=cuenta(estado.B)?estado.pB+"/"+(B.length*2):"–";
+  $("#kC").textContent=estado.C!=null?estado.C+"/"+C.length:"–";
+  $("#kD").textContent=estado.D!=null?estado.D+"/"+D.length:"–";
+  if(T)$("#kT").textContent=estado.T!=null?estado.T+"/"+T.claves.length:"–";
+  function fila(nom,p,m,hecho){var pc=hecho?Math.round(100*p/m):0;
+    return '<div class="dom"><span>'+nom+'</span><div class="bar"><i class="'+(pc>=80?"":pc>=50?"warn":"low")+'" style="width:'+pc+'%"></i></div><b>'+(hecho?pc+" %":"–")+'</b></div>';}
+  var gm=D.length+(T?T.claves.length:0);
+  $("#dominio").innerHTML="<p class='hint' style='margin:0 0 6px'>How much you have mastered:</p>"+
+    fila("Content (A, B)",estado.pA+estado.pB,A.length+B.length*2,cuenta(estado.A)||cuenta(estado.B))+
+    fila("Vocabulary (C)",estado.C||0,C.length,estado.C!=null)+
+    fila("Grammar"+(T?" (D, E)":" (D)"),(estado.D||0)+(estado.T||0),gm,estado.D!=null||estado.T!=null);
+}
+actualizar();
+/* ═════════ teclado flotante ═════════ */
+var ACENTOS=["á","é","í","ó","ú","ñ","ü","¡","¿"],padTarget=null;
+var pad=el("div",{class:"accent-pad hidden",role:"toolbar","aria-label":"Spanish accents"});
+ACENTOS.forEach(function(ch){
+  var b=el("button",{type:"button",tabindex:"-1"},ch);
+  b.addEventListener("mousedown",function(ev){ev.preventDefault();});
+  b.addEventListener("click",function(){ if(!padTarget)return;
+    var st=padTarget.selectionStart,en=padTarget.selectionEnd;
+    padTarget.value=padTarget.value.slice(0,st)+ch+padTarget.value.slice(en);
+    padTarget.selectionStart=padTarget.selectionEnd=st+ch.length;
+    padTarget.dispatchEvent(new Event("input",{bubbles:true})); padTarget.focus(); });
+  pad.appendChild(b);
+});
+var cerrar=el("button",{type:"button",class:"cerrar",tabindex:"-1","aria-label":"Hide"},"✕");
+cerrar.addEventListener("mousedown",function(ev){ev.preventDefault();});
+cerrar.addEventListener("click",function(){pad.classList.add("hidden");document.body.classList.remove("pad-on");});
+pad.appendChild(cerrar); document.body.appendChild(pad);
+document.addEventListener("focusin",function(e){
+  var t=e.target; if(t.matches&&t.matches("input.typed,input.hueco,textarea.typed")&&t.id!=="nombre"){padTarget=t;pad.classList.remove("hidden");document.body.classList.add("pad-on");}
+});
 
-        <div class="exercise-card">
-            <h2>2. Completar el Texto (Ejercicio 2a)</h2>
-            <p><strong>Instrucciones:</strong> Complete the text using the words below. Note: The word bank is <strong>shuffled</strong> every time, and there are <strong>4 extra words</strong> you do not need!</p>
-            
-            <div class="word-bank-container" id="shuffled-bank">
-                </div>
-
-            <div class="text-content">
-                <div class="question-item" data-answer="siglo">
-                    1. Esta música inventada en la segunda mitad del 
-                    <input type="text" class="quiz-input gap-input" placeholder="..."> 
-                    XIX mantuvo su popularidad.
-                    <span class="feedback-icon"></span>
-                </div>
-
-                <div class="question-item" data-answer="capitales">
-                    2. Con sus raíces en el mundo más bajo de las 
-                    <input type="text" class="quiz-input gap-input" placeholder="..."> 
-                    de las orillas del Río de la Plata.
-                    <span class="feedback-icon"></span>
-                </div>
-
-                <div class="question-item" data-answer="sigue">
-                    3. Hoy esta popularidad 
-                    <input type="text" class="quiz-input gap-input" placeholder="..."> 
-                    claramente conectada con sus orígenes.
-                    <span class="feedback-icon"></span>
-                </div>
-
-                <div class="question-item" data-answer="inmigrantes">
-                    4. Una música marginal, mezcla de razas, de 
-                    <input type="text" class="quiz-input gap-input" placeholder="..."> 
-                    y de gauchos.
-                    <span class="feedback-icon"></span>
-                </div>
-
-                <div class="question-item" data-answer="haber">
-                    5. Podía 
-                    <input type="text" class="quiz-input gap-input" placeholder="..."> 
-                    desaparecido bajo las críticas de la 'alta sociedad'.
-                    <span class="feedback-icon"></span>
-                </div>
-
-                <div class="question-item" data-answer="llena">
-                    6. Las damas no bailarían esta música tan 
-                    <input type="text" class="quiz-input gap-input" placeholder="..."> 
-                    de erotismo.
-                    <span class="feedback-icon"></span>
-                </div>
-
-                <div class="question-item" data-answer="introducir">
-                    7. Después de 
-                    <input type="text" class="quiz-input gap-input" placeholder="..."> 
-                    nuevos instrumentos el baile perdió un poco de su aire picaresco.
-                    <span class="feedback-icon"></span>
-                </div>
-
-                <div class="question-item" data-answer="bailes">
-                    8. Actualmente sigue vivo en unos 
-                    <input type="text" class="quiz-input gap-input" placeholder="..."> 
-                    dinámicos y sensuales.
-                    <span class="feedback-icon"></span>
-                </div>
-            </div>
-        </div>
-
-        <div class="exercise-card">
-            <h2>3. Comprensión de Lectura (Ejercicio 2b)</h2>
-            <p>Answer based on the text provided in the lesson.</p>
-
-            <div class="question-item" data-answer="a">
-                <span style="width: 100%;"><strong>1. ¿Dónde surgió el tango originalmente?</strong></span>
-                <div style="margin-top: 10px;">
-                    <select class="quiz-select" style="width: 100%; max-width: 400px;">
-                        <option value="">--- Seleccionar ---</option>
-                        <option value="a">En los barrios humildes y las orillas</option>
-                        <option value="b">En los palacios de la alta sociedad</option>
-                        <option value="c">En las escuelas de música de París</option>
-                    </select>
-                    <span class="feedback-icon"></span>
-                </div>
-            </div>
-
-            <div class="question-item" data-answer="c">
-                <span style="width: 100%;"><strong>2. ¿Qué efecto tuvo la llegada del tango a París?</strong></span>
-                <div style="margin-top: 10px;">
-                    <select class="quiz-select" style="width: 100%; max-width: 400px;">
-                        <option value="">--- Seleccionar ---</option>
-                        <option value="a">Los franceses lo prohibieron inmediatamente</option>
-                        <option value="b">Se volvió más vulgar y lascivo</option>
-                        <option value="c">Produjo un cambio básico en su estilo y ganó fama internacional</option>
-                    </select>
-                    <span class="feedback-icon"></span>
-                </div>
-            </div>
-
-            <div class="question-item" data-answer="b">
-                <span style="width: 100%;"><strong>3. ¿Qué rol tuvo Carlos Gardel?</strong></span>
-                <div style="margin-top: 10px;">
-                    <select class="quiz-select" style="width: 100%; max-width: 400px;">
-                        <option value="">--- Seleccionar ---</option>
-                        <option value="a">Inventó el bandoneón</option>
-                        <option value="b">Popularizó el tango canción y confirmó su importancia</option>
-                        <option value="c">Prohibió el tango en Argentina</option>
-                    </select>
-                    <span class="feedback-icon"></span>
-                </div>
-            </div>
-        </div>
-
-        <div class="controls">
-            <button class="btn btn-primary" onclick="checkWork()">✅ Verificar (Check)</button>
-            <button class="btn btn-secondary" onclick="generateReport()">📄 Descargar Resultados</button>
-        </div>
-    </div>
-
-    <div class="accent-bar">
-        <button class="key-btn" onclick="typeChar('á')">á</button>
-        <button class="key-btn" onclick="typeChar('é')">é</button>
-        <button class="key-btn" onclick="typeChar('í')">í</button>
-        <button class="key-btn" onclick="typeChar('ó')">ó</button>
-        <button class="key-btn" onclick="typeChar('ú')">ú</button>
-        <button class="key-btn" onclick="typeChar('ñ')">ñ</button>
-        <button class="key-btn" onclick="typeChar('ü')">ü</button>
-        <button class="key-btn" onclick="typeChar('¡')">¡</button>
-        <button class="key-btn" onclick="typeChar('¿')">¿</button>
-    </div>
-
-    <script>
-        // --- 1. CONFIGURATION & DATA ---
-        // The complete word bank from Source 1: "Sobran cuatro palabras"
-        const wordBankData = [
-            "haber", "capitales", "introducir", "prohibir", 
-            "inmigrantes", "sigue", "ser", "siglo", 
-            "vacía", "llena", "bailes", "países"
-        ];
-
-        let activeInput = null;
-
-        // --- 2. INITIALIZATION ---
-        window.onload = function() {
-            shuffleAndRenderBank();
-            setupInputListeners();
-        };
-
-        // --- 3. LOGIC: SHUFFLE & RENDER ---
-        function shuffleAndRenderBank() {
-            const container = document.getElementById('shuffled-bank');
-            // Fisher-Yates Shuffle
-            let shuffled = [...wordBankData];
-            for (let i = shuffled.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-            }
-
-            // Render
-            let html = "";
-            shuffled.forEach(word => {
-                html += `<span class="bank-word" onclick="fillActiveInput('${word}')">${word}</span>`;
-            });
-            container.innerHTML = html;
-        }
-
-        // --- 4. LOGIC: KEYBOARD & CLICK TO FILL ---
-        function setupInputListeners() {
-            const inputs = document.querySelectorAll('input, select');
-            inputs.forEach(input => {
-                input.addEventListener('focus', () => { activeInput = input; });
-                input.addEventListener('input', updateProgress);
-                input.addEventListener('change', updateProgress);
-            });
-        }
-
-        function typeChar(char) {
-            if(!activeInput) return alert("Please click inside a text box first.");
-            insertAtCursor(activeInput, char);
-            updateProgress();
-        }
-
-        function fillActiveInput(word) {
-            if(!activeInput || activeInput.tagName !== 'INPUT') {
-                return alert("Please click inside a gap-fill box (Section 2) first.");
-            }
-            activeInput.value = word;
-            updateProgress();
-        }
-
-        function insertAtCursor(myField, myValue) {
-            if (myField.selectionStart || myField.selectionStart == '0') {
-                var startPos = myField.selectionStart;
-                var endPos = myField.selectionEnd;
-                myField.value = myField.value.substring(0, startPos)
-                    + myValue
-                    + myField.value.substring(endPos, myField.value.length);
-                myField.selectionStart = startPos + myValue.length; 
-                myField.selectionEnd = startPos + myValue.length;
-                myField.focus();
-            } else {
-                myField.value += myValue;
-            }
-        }
-
-        // --- 5. LOGIC: PROGRESS BAR ---
-        function updateProgress() {
-            const inputs = document.querySelectorAll('.question-item input, .question-item select');
-            let filled = 0;
-            inputs.forEach(inp => { if(inp.value.trim() !== "") filled++; });
-            
-            const pct = (filled / inputs.length) * 100;
-            document.getElementById('progress-bar').style.width = pct + "%";
-        }
-
-        // --- 6. LOGIC: VERIFICATION ---
-        function checkWork() {
-            const questions = document.querySelectorAll('.question-item');
-            let correctCount = 0;
-
-            questions.forEach(q => {
-                const inputs = q.querySelectorAll('input, select');
-                const correctAnswer = q.getAttribute('data-answer').toLowerCase();
-                const feedbackSpan = q.querySelector('.feedback-icon');
-                
-                // Get user value
-                let userVal = "";
-                if(inputs.length > 0) userVal = inputs[0].value.trim().toLowerCase();
-
-                // Reset styles
-                inputs[0].style.borderColor = "#e2e8f0";
-                feedbackSpan.className = "feedback-icon";
-                feedbackSpan.innerHTML = "";
-
-                if(userVal === "") {
-                    inputs[0].style.borderColor = "#f1c40f"; // Yellow for empty
-                } else if(userVal === correctAnswer) {
-                    correctCount++;
-                    inputs[0].style.borderColor = "#27ae60";
-                    feedbackSpan.classList.add("correct");
-                    feedbackSpan.innerHTML = "✓";
-                } else {
-                    inputs[0].style.borderColor = "#c0392b";
-                    feedbackSpan.classList.add("incorrect");
-                    feedbackSpan.innerHTML = "✗";
-                }
-            });
-
-            // Update Score
-            const total = questions.length;
-            const pct = Math.round((correctCount / total) * 100);
-            document.getElementById('score-display').innerText = `Score: ${correctCount}/${total} (${pct}%)`;
-
-            // Scroll to top to see score
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            
-            return { correct: correctCount, total: total };
-        }
-
-        // --- 7. LOGIC: DOWNLOAD REPORT ---
-        function generateReport() {
-            const stats = checkWork(); // Run check to ensure data is fresh
-            
-            let text = `STUDENT REPORT: EL TANGO (Unit 4.3)\n`;
-            text += `Date: ${new Date().toLocaleString()}\n`;
-            text += `Final Score: ${stats.correct}/${stats.total}\n`;
-            text += `-------------------------------------------\n\n`;
-
-            const questions = document.querySelectorAll('.question-item');
-            questions.forEach((q, idx) => {
-                const inputs = q.querySelectorAll('input, select');
-                const correctAnswer = q.getAttribute('data-answer');
-                const userVal = inputs[0].value.trim() || "(Empty)";
-                
-                const isCorrect = userVal.toLowerCase() === correctAnswer.toLowerCase();
-                
-                text += `${idx + 1}. Answer: ${userVal} ... [${isCorrect ? "CORRECT" : "INCORRECT"}]\n`;
-                if(!isCorrect) text += `   -> Correct: ${correctAnswer}\n`;
-            });
-
-            const blob = new Blob([text], { type: 'text/plain' });
-            const url = window.URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = "Tango_Lesson_Report.txt";
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-        }
-    </script>
-<script>window.BBA_KIT = {check:false};</script>
-    <script src="bba-kit-es.js" defer></script>
+/* descarga */
+$("#btnDescargar").addEventListener("click",function(){
+  var nombre=$("#nombre").value.trim()||"(no name)", f=new Date(), L=[];
+  L.push("A-LEVEL SPANISH · BBA — "+CFG.tag+" · "+CFG.titulo);
+  L.push("Student: "+nombre);
+  L.push("Date: "+f.toLocaleDateString("en-GB")+" "+f.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}));
+  L.push("");
+  L.push("SCORES   A: "+$("#kA").textContent+"   B: "+$("#kB").textContent+"   C: "+$("#kC").textContent+"   D: "+$("#kD").textContent+(T?"   E: "+$("#kT").textContent:""));
+  L.push("  "+$("#dominio").innerText.replace(/\n+/g,"  ").replace("How much you have mastered:","Mastered:"));
+  L.push("");
+  L.push("A · TRUE / FALSE / NOT MENTIONED");
+  var NOM={V:"verdadero",F:"falso",NM:"no se menciona"};
+  A.forEach(function(it,i){var d=estado.A[i];L.push("  A"+(i+1)+". "+it.t+" — "+(d?NOM[d]:"—")+(d&&d!==it.r?"  (correct: "+NOM[it.r]+")":d?"  ✓":""));});
+  L.push("");
+  L.push("B · COMPREHENSION");
+  B.forEach(function(it,i){L.push("  B"+(i+1)+". "+it.q);L.push("      "+(it._inp.value.trim()||"—"));L.push("      key ideas: "+(estado.B[i]!=null?estado.B[i]+"/2":"not checked"));L.push("      model: "+it.m);});
+  L.push("");
+  L.push("C · VOCABULARY");
+  C.forEach(function(it,i){var v=$("#c"+i).value.trim();L.push("  C"+(i+1)+". "+it.a+"["+(v||"—")+"]"+it.b+(it.r.indexOf(exact(v))>=0?"  ✓":"  (→ "+it.r[0]+")"));});
+  L.push("");
+  L.push("D · GRAMMAR");
+  D.forEach(function(it,i){var v=$("#d"+i).value, sh=it.o?(v!==""?it.o[+v]:"—"):(v.trim()||"—");L.push("  D"+(i+1)+". "+it.a+"["+sh+"]"+it.b+(dOk(it,i)?"  ✓":"  (→ "+dAns(it)+")"));});
+  if(T){L.push("");L.push("E · TRANSLATION");L.push($("#trad").value.trim()||"—");if(estado.tradInfo){L.push("Key structures:");L.push(estado.tradInfo);}L.push("Model: "+T.modelo);}
+  L.push("");
+  L.push("WRITING ("+palabras(ensayo.value)+" words)");
+  L.push(ensayo.value.trim()||"—");
+  if(estado.ensayoInfo){L.push("");L.push("Checklist:");L.push(estado.ensayoInfo);}
+  var blob=new Blob([L.join("\n")],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url; a.download="Tango_"+nombre.replace(/[^\wáéíóúñÁÉÍÓÚÑ]+/g,"_")+".txt";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function(){URL.revokeObjectURL(url);},1500);
+});
+$("#btnReiniciar").addEventListener("click",function(){ if(confirm("Clear all your answers and start again?")) location.reload(); });
+})();
+</script>
+<script>window.BBA_KIT = {check:false, name:false, download:false};</script>
+<script src="bba-kit-es.js" defer></script>
 <script src="bba-send-strip.js" defer></script>
-<script>/* BBA progress hookup: counter + saved score for the hub tile (Oct 2026) */
+<script>/* BBA progress hookup: counter + saved score for the hub tile */
 window.BBA_HOOKED=true;
 window.addEventListener("load",function(){
   if(!window.BBAMeter)return;
   var NAMEISH=/(^|[-_\s])(name|nom|nombre|prenom|apellido|student|eleve|alumno|candidate)([-_\s]|$)/i;
-  function bbaFields(scope){
-    var root=(scope&&document.querySelector(scope))||document.body, groups={}, list=[];
-    Array.prototype.forEach.call(root.querySelectorAll("input,select,textarea"),function(e){
+  function bbaFields(){
+    var groups={},list=[];
+    Array.prototype.forEach.call(document.body.querySelectorAll("input,select,textarea"),function(e){
       var t=(e.type||"").toLowerCase();
-      if(e.closest("#bba-kit,#bba-howto,.bba-meter,#bba-resume")) return;
-      if(["hidden","button","submit","reset","file","range","color","search"].indexOf(t)>=0||e.disabled||e.readOnly) return;
-      if(NAMEISH.test(e.id||"")||NAMEISH.test(e.name||"")||NAMEISH.test(e.placeholder||"")) return;
-      if(t==="radio"||t==="checkbox"){ var k=t+":"+(e.name||e.id||Math.random()); if(!groups[k]){groups[k]=[];list.push(groups[k]);} groups[k].push(e); }
+      if(e.closest("#bba-kit,#bba-howto,.bba-meter,#bba-resume"))return;
+      if(["hidden","button","submit","reset","file","range","color","search"].indexOf(t)>=0||e.disabled||e.readOnly)return;
+      if(NAMEISH.test(e.id||"")||NAMEISH.test(e.name||"")||NAMEISH.test(e.placeholder||""))return;
+      if(t==="radio"||t==="checkbox"){var k=t+":"+(e.name||e.id);if(!groups[k]){groups[k]=[];list.push(groups[k]);}groups[k].push(e);}
       else list.push([e]);
     });
     return list;
   }
-  function bbaFilled(g){ var e=g[0], t=(e.type||"").toLowerCase();
-    if(t==="radio"||t==="checkbox") return g.some(function(x){return x.checked;});
-    if(e.tagName==="SELECT") return e.selectedIndex>0;
-    return !!String(e.value||"").trim(); }
-
-  var SEL="#score-display", MAX=null, SCOPE=null, NOF=false, last=null;
-  function read(){ var e=document.querySelector(SEL); if(!e) return null; var tx=(e.textContent||"").replace(/\s+/g," ");
-    var m=tx.match(/(\d+(?:[.,]\d+)?)\s*\/\s*(\d+(?:[.,]\d+)?)/);
-    if(m) return {s:parseFloat(m[1].replace(",",".")), m:parseFloat(m[2].replace(",","."))};
-    if(MAX){ var k=tx.match(/(\d+(?:[.,]\d+)?)/); if(k) return {s:parseFloat(k[1].replace(",",".")), m:MAX}; }
-    return null; }
-  function show(rec){ var L=NOF?[]:bbaFields(SCOPE), a=L.filter(bbaFilled).length; if(NOF&&!last){ if(MAX) BBAMeter.set(0,0,MAX,{record:false}); return; }
-    BBAMeter.points(a, L.length, last?last.s:null, last?last.m:null, {record:!!rec}); }
-  var target=document.querySelector(SEL);
-  if(target){ var mo=new MutationObserver(function(){ clearTimeout(mo.t); mo.t=setTimeout(function(){
-      var r=read(); var vis=target.offsetParent!==null||getComputedStyle(target).display!=="none";
-      if(r&&vis){ last=r; show(true); } },80); });
-    mo.observe(target,{childList:true,subtree:true,characterData:true,attributes:true});
-    var p=target.parentElement; if(p) mo.observe(p,{attributes:true,attributeFilter:["style","class"]}); }
-  ["input","change"].forEach(function(ev){ document.addEventListener(ev,function(e){ if(!(e.target.closest&&e.target.closest("#bba-kit"))) setTimeout(function(){show(false);},0); }); });
-  show(false);
+  function filled(g){var e=g[0];if(e.tagName==="SELECT")return e.selectedIndex>0;return !!String(e.value||"").trim();}
+  var IDS=["kA","kB","kC","kD","kT"],any=false;
+  function calc(rec){var s=0,m=0;IDS.forEach(function(id){var e=document.getElementById(id),t=e?(e.textContent||""):"";var k=t.match(/(\d+(?:[.,]\d+)?)\s*\/\s*(\d+)/);if(k){s+=parseFloat(k[1].replace(",","."));m+=+k[2];}});
+    /* buttons-only questions (chart, A) count as answered when clicked */
+    var L=bbaFields(),a=L.filter(filled).length, extra=document.querySelectorAll("#secA .q").length;
+    var resp=document.querySelectorAll("#secA .fb.show").length;
+    if(s>0)any=true;
+    BBAMeter.points(a+resp,L.length+extra,any?s:null,any?m:null,{record:!!rec});}
+  var mo=new MutationObserver(function(){clearTimeout(mo.t);mo.t=setTimeout(function(){calc(true);},60);});
+  IDS.forEach(function(id){var e=document.getElementById(id);if(e)mo.observe(e,{childList:true,characterData:true,subtree:true});});
+  ["input","change","click"].forEach(function(ev){document.addEventListener(ev,function(e){if(!(e.target.closest&&e.target.closest("#bba-kit")))setTimeout(function(){calc(false);},0);});});
+  calc(false);
 });
 </script>
 </body>

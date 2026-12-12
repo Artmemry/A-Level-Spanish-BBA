@@ -1,1228 +1,509 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Guerra Civil Española - Actividades Interactivas</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
-        }
-        
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-            overflow: hidden;
-        }
-        
-        header {
-            background: linear-gradient(135deg, #c41e3a 0%, #aa151b 100%);
-            color: white;
-            padding: 30px;
-            text-align: center;
-        }
-        
-        header h1 {
-            font-size: 2.5em;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-        }
-        
-        header p {
-            font-size: 1.1em;
-            opacity: 0.95;
-        }
-        
-        .nav-tabs {
-            display: flex;
-            background: #f8f9fa;
-            border-bottom: 2px solid #dee2e6;
-            overflow-x: auto;
-        }
-        
-        .nav-tab {
-            flex: 1;
-            padding: 15px 20px;
-            background: #f8f9fa;
-            border: none;
-            cursor: pointer;
-            font-size: 1em;
-            font-weight: 600;
-            color: #495057;
-            transition: all 0.3s;
-            min-width: 150px;
-        }
-        
-        .nav-tab:hover {
-            background: #e9ecef;
-        }
-        
-        .nav-tab.active {
-            background: white;
-            color: #c41e3a;
-            border-bottom: 3px solid #c41e3a;
-        }
-        
-        .content {
-            padding: 30px;
-        }
-        
-        .activity {
-            display: none;
-        }
-        
-        .activity.active {
-            display: block;
-            animation: fadeIn 0.5s;
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .vocab-card {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 25px;
-            margin: 15px 0;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: transform 0.3s;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-        
-        .vocab-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 12px rgba(0,0,0,0.2);
-        }
-        
-        .vocab-card .spanish {
-            font-size: 1.4em;
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
-        
-        .vocab-card .english {
-            font-size: 1.1em;
-            opacity: 0;
-            height: 0;
-            overflow: hidden;
-            transition: all 0.3s;
-        }
-        
-        .vocab-card.revealed .english {
-            opacity: 1;
-            height: auto;
-            margin-top: 10px;
-        }
-        
-        /* Drag and Drop Vocabulary Styles */
-        .draggable-term {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 15px 20px;
-            margin: 10px 0;
-            border-radius: 8px;
-            cursor: move;
-            font-size: 1.1em;
-            font-weight: 600;
-            transition: all 0.3s;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .draggable-term:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
-        }
-        
-        .draggable-term.dragging {
-            opacity: 0.5;
-            transform: rotate(5deg);
-        }
-        
-        .drag-icon {
-            font-size: 1.2em;
-            opacity: 0.7;
-        }
-        
-        .drop-zone {
-            background: #f8f9fa;
-            border: 3px dashed #dee2e6;
-            padding: 15px;
-            margin: 10px 0;
-            border-radius: 8px;
-            min-height: 60px;
-            transition: all 0.3s;
-            position: relative;
-        }
-        
-        .drop-zone .drop-label {
-            font-weight: 600;
-            color: #495057;
-            margin-bottom: 8px;
-            font-size: 1.05em;
-        }
-        
-        .drop-zone .drop-placeholder {
-            color: #adb5bd;
-            font-style: italic;
-            font-size: 0.9em;
-        }
-        
-        .drop-zone.drag-over {
-            background: #e7f3ff;
-            border-color: #667eea;
-            transform: scale(1.02);
-        }
-        
-        .drop-zone.filled {
-            background: white;
-            border-color: #667eea;
-            border-style: solid;
-        }
-        
-        .drop-zone.filled .drop-placeholder {
-            display: none;
-        }
-        
-        .drop-zone.correct {
-            background: #d4edda;
-            border-color: #28a745;
-            border-style: solid;
-        }
-        
-        .drop-zone.incorrect {
-            background: #f8d7da;
-            border-color: #dc3545;
-            border-style: solid;
-        }
-        
-        .dropped-term {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 10px 15px;
-            border-radius: 6px;
-            font-weight: 600;
-            display: inline-block;
-            margin-top: 5px;
-        }
-        
-        .question-box {
-            background: #f8f9fa;
-            padding: 20px;
-            margin: 20px 0;
-            border-radius: 10px;
-            border-left: 5px solid #c41e3a;
-        }
-        
-        .question-box h3 {
-            color: #c41e3a;
-            margin-bottom: 15px;
-        }
-        
-        .option {
-            background: white;
-            padding: 15px;
-            margin: 10px 0;
-            border-radius: 8px;
-            cursor: pointer;
-            border: 2px solid #dee2e6;
-            transition: all 0.3s;
-        }
-        
-        .option:hover {
-            border-color: #c41e3a;
-            transform: translateX(5px);
-        }
-        
-        .option.correct {
-            background: #d4edda;
-            border-color: #28a745;
-        }
-        
-        .option.incorrect {
-            background: #f8d7da;
-            border-color: #dc3545;
-        }
-        
-        textarea, input[type="text"] {
-            width: 100%;
-            padding: 15px;
-            margin: 10px 0;
-            border: 2px solid #dee2e6;
-            border-radius: 8px;
-            font-size: 1em;
-            font-family: inherit;
-            transition: border-color 0.3s;
-        }
-        
-        textarea:focus, input[type="text"]:focus {
-            outline: none;
-            border-color: #c41e3a;
-        }
-        
-        textarea {
-            min-height: 150px;
-            resize: vertical;
-        }
-        
-        button {
-            background: linear-gradient(135deg, #c41e3a 0%, #aa151b 100%);
-            color: white;
-            padding: 12px 30px;
-            border: none;
-            border-radius: 8px;
-            font-size: 1em;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-        
-        button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
-        }
-        
-        button:disabled {
-            background: #6c757d;
-            cursor: not-allowed;
-            transform: none;
-        }
-        
-        .score {
-            text-align: center;
-            font-size: 1.5em;
-            color: #c41e3a;
-            font-weight: bold;
-            margin: 20px 0;
-            padding: 15px;
-            background: #fff3cd;
-            border-radius: 8px;
-        }
-        
-        .grammar-exercise {
-            background: white;
-            padding: 20px;
-            margin: 15px 0;
-            border-radius: 10px;
-            border: 2px solid #dee2e6;
-        }
-        
-        .feedback {
-            padding: 15px;
-            margin: 15px 0;
-            border-radius: 8px;
-            font-weight: 600;
-        }
-        
-        .feedback.success {
-            background: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
-        }
-        
-        .feedback.error {
-            background: #f8d7da;
-            color: #721c24;
-            border: 1px solid #f5c6cb;
-        }
-        
-        .reading-passage {
-            background: #f8f9fa;
-            padding: 25px;
-            margin: 20px 0;
-            border-radius: 10px;
-            line-height: 1.8;
-            font-size: 1.05em;
-        }
-        
-        .hint {
-            background: #d1ecf1;
-            border-left: 4px solid #0c5460;
-            padding: 15px;
-            margin: 15px 0;
-            border-radius: 5px;
-            color: #0c5460;
-        }
-        
-        .progress-bar {
-            width: 100%;
-            height: 8px;
-            background: #e9ecef;
-            border-radius: 4px;
-            overflow: hidden;
-            margin: 20px 0;
-        }
-        
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #c41e3a 0%, #aa151b 100%);
-            transition: width 0.5s;
-        }
-        
-        /* Floating Spanish Keyboard */
-        .accent-keyboard {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background: white;
-            padding: 15px;
-            border-radius: 12px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
-            z-index: 1000;
-            transition: all 0.3s;
-        }
-        
-        .accent-keyboard.minimized {
-            width: 60px;
-            height: 60px;
-            padding: 0;
-            border-radius: 50%;
-            overflow: hidden;
-        }
-        
-        .keyboard-toggle {
-            background: linear-gradient(135deg, #c41e3a 0%, #aa151b 100%);
-            color: white;
-            border: none;
-            width: 100%;
-            padding: 10px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 1.1em;
-            margin-bottom: 10px;
-        }
-        
-        .minimized .keyboard-toggle {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            margin: 0;
-            font-size: 1.5em;
-            padding: 0;
-        }
-        
-        .keyboard-content {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-        }
-        
-        .minimized .keyboard-content {
-            display: none;
-        }
-        
-        .accent-btn {
-            background: #f8f9fa;
-            border: 2px solid #dee2e6;
-            padding: 12px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 1.2em;
-            font-weight: bold;
-            transition: all 0.2s;
-        }
-        
-        .accent-btn:hover {
-            background: #c41e3a;
-            color: white;
-            transform: scale(1.1);
-        }
-        
-        .accent-btn:active {
-            transform: scale(0.95);
-        }
-        
-        /* Download Button */
-        .download-btn {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background: linear-gradient(135deg, #28a745 0%, #20893a 100%);
-            color: white;
-            padding: 12px 24px;
-            border: none;
-            border-radius: 8px;
-            font-weight: 600;
-            cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-            z-index: 999;
-            transition: all 0.3s;
-        }
-        
-        .download-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
-        }
-        
-        .download-btn::before {
-            content: "📥 ";
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La guerra vista desde fuera: Guernica, los brigadistas y los niños evacuados · A-Level Spanish BBA</title>
+<meta name="description" content="Tema 4 · La Guerra Civil. Comprensión B2: el bombardeo de Guernica, las Brigadas Internacionales y los niños vascos evacuados a Inglaterra, con léxico, pronombres relativos, traducción y redacción.">
+<style>
+:root{
+  --paper:#FBFAF6; --card:#FFFFFF; --ink:#1A2440; --ink-soft:#4A5570; --muted:#8A8F9E;
+  --rojo:#C60B1E; --oro:#B8860B; --azul:#2B4C9B; --azul-pale:#EDF1FA;
+  --verde:#2E7D52; --verde-pale:#EAF4EE; --rojo-pale:#FBEDEE; --ambar-pale:#FFF7E6;
+  --line:#E5E2D8; --line-strong:#CFCBBD; --radius:12px;
+  --shadow:0 1px 2px rgba(26,36,64,.06), 0 4px 16px rgba(26,36,64,.05);
+  --serif:Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55}
+:focus-visible{outline:2px solid var(--azul);outline-offset:2px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+header.site{border-bottom:3px solid var(--ink);background:var(--card);padding:0 20px}
+.site-inner{max-width:900px;margin:0 auto;padding:18px 0 14px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.4rem;letter-spacing:-.01em}
+.brand span{color:var(--rojo)}
+.brand-sub{font-family:var(--mono);font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.09em}
+.tag{margin-left:auto;font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;
+  background:var(--rojo);color:#fff;padding:4px 10px;border-radius:99px}
+main{max-width:900px;margin:0 auto;padding:24px 20px 120px}
+h1{font-family:var(--serif);font-size:1.75rem;line-height:1.2;margin:0 0 6px}
+h2{font-family:var(--serif);font-size:1.2rem;margin:0 0 4px}
+.lede{color:var(--ink-soft);margin:0 0 20px;max-width:62ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:16px}
+.section-label{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.11em;color:var(--rojo);
+  font-weight:700;margin:30px 0 10px;display:flex;align-items:center;gap:10px}
+.section-label::after{content:"";flex:1;height:1px;background:var(--line-strong)}
+.hint{font-size:.85rem;color:var(--muted);margin:4px 0 12px}
+
+/* texto */
+.lectura{background:var(--card);border:1px solid var(--line-strong);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:26px 28px;position:relative}
+.lectura::before{content:"";position:absolute;inset:8px;border:1px solid var(--line);border-radius:7px;pointer-events:none}
+.lectura p{font-family:var(--serif);font-size:1.09rem;line-height:1.75;margin:0 0 14px;position:relative}
+.lectura p:last-child{margin-bottom:0}
+.meta-lectura{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:14px}
+.gloss{border-bottom:1px dotted var(--rojo);cursor:help}
+
+/* botones */
+.btn{font-family:var(--sans);font-size:.92rem;font-weight:600;border-radius:9px;border:1.5px solid var(--ink);
+  background:var(--card);color:var(--ink);padding:9px 16px;cursor:pointer;transition:background .12s}
+.btn:hover{background:var(--azul-pale)}
+.btn.primary{background:var(--azul);border-color:var(--azul);color:#fff}
+.btn.primary:hover{background:#233F82}
+.btn.ghost{border-color:var(--line-strong);font-weight:500}
+.btn.small{padding:5px 11px;font-size:.83rem}
+.btn:disabled{opacity:.45;cursor:default}
+.btn-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+
+/* preguntas */
+.q{padding:14px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:none}
+.q-num{font-family:var(--mono);font-size:.72rem;color:var(--rojo);font-weight:700}
+.q-text{font-weight:600;margin:2px 0 8px}
+input.typed,textarea.typed{font-family:var(--sans);font-size:1rem;width:100%;border:1.5px solid var(--line-strong);
+  border-radius:9px;padding:10px 13px;background:var(--card);color:var(--ink)}
+textarea.typed{min-height:110px;line-height:1.6;resize:vertical}
+input.typed:focus,textarea.typed:focus{border-color:var(--azul)}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.opt{font-family:var(--sans);font-size:.9rem;border:1.5px solid var(--line-strong);border-radius:99px;
+  background:var(--card);color:var(--ink);padding:7px 15px;cursor:pointer}
+.opt:hover{border-color:var(--azul)}
+.opt.sel{border-color:var(--azul);background:var(--azul-pale);color:var(--azul);font-weight:600}
+.opt.good{border-color:var(--verde);background:var(--verde-pale);color:#1D5A3A}
+.opt.bad{border-color:var(--rojo);background:var(--rojo-pale);color:#8A1020}
+.fb{margin-top:9px;padding:10px 13px;border-radius:9px;font-size:.92rem;display:none}
+.fb.show{display:block}
+.fb.good{background:var(--verde-pale);border:1px solid var(--verde);color:#1D5A3A}
+.fb.bad{background:var(--rojo-pale);border:1px solid var(--rojo);color:#8A1020}
+.fb.info{background:var(--ambar-pale);border:1px solid var(--oro);color:#7A5B08}
+.fb b{font-weight:700}
+select.typed{font-family:var(--sans);font-size:1rem;border:1.5px solid var(--line-strong);border-radius:9px;
+  padding:9px 12px;background:var(--card);color:var(--ink);max-width:100%}
+
+/* léxico */
+.lex{display:grid;gap:10px}
+@media(min-width:640px){.lex{grid-template-columns:1fr 1fr}}
+.lex-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card)}
+.lex-row .def{flex:1;font-size:.93rem}
+.lex-row select{min-width:150px}
+
+/* progreso */
+.kpi-row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:14px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 15px;text-align:center}
+.kpi .n{font-family:var(--serif);font-size:1.7rem;font-weight:700;line-height:1}
+.kpi .l{font-family:var(--mono);font-size:.66rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-top:4px}
+.bar{height:7px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--verde);transition:width .3s}
+.bar i.warn{background:var(--oro)} .bar i.low{background:var(--rojo)}
+.wc{font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-top:6px}
+.wc.ok{color:var(--verde);font-weight:700}
+
+/* checklist */
+.check-list{list-style:none;padding:0;margin:10px 0 0}
+.check-list li{padding:6px 0;display:flex;gap:9px;align-items:flex-start;font-size:.93rem;border-bottom:1px solid var(--line)}
+.check-list li:last-child{border-bottom:none}
+.check-list input{margin-top:4px;accent-color:var(--azul);flex-shrink:0}
+
+/* teclado flotante */
+.accent-pad{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));
+  display:flex;gap:5px;flex-wrap:wrap;justify-content:center;background:var(--card);border:1.5px solid var(--ink);
+  border-radius:13px;box-shadow:0 6px 26px rgba(26,36,64,.2);padding:9px 11px;z-index:60;max-width:min(96vw,540px)}
+.accent-pad button{font-family:var(--serif);font-size:1.22rem;line-height:1;min-width:39px;padding:9px 6px;
+  border:1px solid var(--line-strong);border-radius:9px;background:var(--paper);color:var(--ink);cursor:pointer}
+.accent-pad button:hover{border-color:var(--azul);background:var(--azul-pale)}
+.accent-pad button:active{background:var(--azul);color:#fff}
+.accent-pad .cerrar{font-family:var(--sans);font-size:.9rem;min-width:34px;color:var(--muted)}
+body.pad-on{padding-bottom:120px}
+.hidden{display:none!important}
+footer.site{max-width:900px;margin:0 auto;padding:18px 20px 40px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+@media print{
+  .accent-pad,.btn,.no-print{display:none!important}
+  body{background:#fff} .card,.lectura{box-shadow:none;break-inside:avoid}
+}
+:root{--c-h:#2E8C93;--c-m:#D9653B}
+.lectura{margin-bottom:16px}
+.lectura h2{position:relative}
+.frase{cursor:pointer;border-radius:4px;transition:background .15s}
+.frase:hover{background:var(--azul-pale)}
+.frase.leyendo{background:#FFF1C2}
+.gloss{position:relative}
+.gloss.abierta::after{content:attr(data-g);position:absolute;left:0;top:1.6em;z-index:5;background:var(--ink);color:#fff;
+  font-family:var(--sans);font-size:.8rem;line-height:1.35;padding:6px 9px;border-radius:7px;width:max-content;max-width:240px;white-space:normal}
+.grafico .ax{font:12px var(--sans);fill:var(--ink-soft)}
+.grafico .pt{font:700 15px var(--sans);fill:var(--ink)}
+.grafico .grid{stroke:var(--line-strong);stroke-width:1}
+.grafico .grid.cero{stroke:var(--ink-soft)}
+.grafico .bh{fill:var(--c-h)} .grafico .bm{fill:var(--c-m)}
+.grafico rect:hover{opacity:.8}
+.leyenda{display:flex;gap:16px;font-size:.85rem;margin:8px 0 4px}
+.leyenda i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.fuente{font-size:.75rem;color:var(--muted);margin:6px 0 0}
+.banco{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.chip{border:1px dashed var(--line-strong);border-radius:99px;padding:3px 11px;font-size:.88rem;background:var(--paper)}
+.cloze{line-height:2.3}
+.linea{padding:8px 0;border-bottom:1px solid var(--line);line-height:2.1}
+.linea:last-child{border-bottom:none}
+input.hueco{font:inherit;width:9.5em;border:none;border-bottom:1.5px solid var(--ink-soft);background:transparent;color:var(--ink);padding:0 4px;margin:0 3px}
+input.hueco:focus{outline:none;border-bottom-color:var(--azul);background:var(--azul-pale)}
+input.hueco.good,select.good{border-color:var(--verde);background:var(--verde-pale)}
+input.hueco.bad,select.bad{border-color:var(--rojo);background:var(--rojo-pale)}
+select.sel{padding:4px 8px;margin:0 3px;font-size:.95rem}
+.linea .fb{line-height:1.45}
+.ejemplos{margin:6px 0 10px;padding-left:20px;font-family:var(--serif);font-size:1.03rem}
+.ejemplos li{margin:4px 0}
+.muted{color:var(--muted);font-family:var(--sans);font-size:.8rem}
+.andamio{margin:4px 0 10px;font-size:.9rem}
+.andamio summary{cursor:pointer;color:var(--azul);font-weight:600}
+.andamio p{margin:6px 0 0;color:var(--ink-soft)}
+.dominio .dom{display:grid;grid-template-columns:170px 1fr 48px;gap:10px;align-items:center;font-size:.88rem;margin:4px 0}
+.dominio .bar{margin-top:0}
+
+.ingles{font-family:var(--serif);font-size:1.05rem;line-height:1.7;background:var(--paper);border-left:3px solid var(--azul);padding:10px 14px;margin:0 0 10px}
+.glosario summary{cursor:pointer}
+.glosario .lex{margin-top:12px}
+.glosario .lex-row b{min-width:170px}
+.crono{margin:0;padding-left:18px}.crono li{margin:3px 0}
+</style>
 </head>
 <body>
-    <!-- Download Scores Button -->
-    <button class="download-btn" onclick="downloadScores()">Descargar Resultados</button>
-    
-    <!-- Floating Spanish Accent Keyboard -->
-    <div class="accent-keyboard" id="accentKeyboard">
-        <button class="keyboard-toggle" onclick="toggleKeyboard()">Ñ</button>
-        <div class="keyboard-content">
-            <button class="accent-btn" onclick="insertChar('á')">á</button>
-            <button class="accent-btn" onclick="insertChar('é')">é</button>
-            <button class="accent-btn" onclick="insertChar('í')">í</button>
-            <button class="accent-btn" onclick="insertChar('ó')">ó</button>
-            <button class="accent-btn" onclick="insertChar('ú')">ú</button>
-            <button class="accent-btn" onclick="insertChar('ñ')">ñ</button>
-            <button class="accent-btn" onclick="insertChar('ü')">ü</button>
-            <button class="accent-btn" onclick="insertChar('¿')">¿</button>
-            <button class="accent-btn" onclick="insertChar('¡')">¡</button>
-        </div>
-    </div>
-    
-    <div class="container">
-        <header>
-            <h1>🇪🇸 Guerra Civil Española</h1>
-            <p>Actividades Interactivas - España Dividida</p>
-        </header>
-        
-        <div class="nav-tabs">
-            <button class="nav-tab active" onclick="showActivity('vocab')">Vocabulario</button>
-            <button class="nav-tab" onclick="showActivity('comprehension')">Comprensión</button>
-            <button class="nav-tab" onclick="showActivity('grammar')">Gramática</button>
-            <button class="nav-tab" onclick="showActivity('writing')">Escritura</button>
-        </div>
-        
-        <div class="content">
-            <!-- Vocabulary Activity -->
-            <div id="vocab" class="activity active">
-                <h2>Práctica de Vocabulario - Emparejamiento</h2>
-                <p style="margin: 20px 0; color: #666;">Arrastra los términos en español a sus traducciones correctas en inglés.</p>
-                
-                <div class="progress-bar">
-                    <div class="progress-fill" id="vocab-progress" style="width: 0%"></div>
-                </div>
-                
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 30px;">
-                    <!-- Spanish Terms Column -->
-                    <div>
-                        <h3 style="color: #c41e3a; margin-bottom: 20px;">Español</h3>
-                        <div id="spanish-terms">
-                            <div class="draggable-term" draggable="true" data-id="1">
-                                <span class="drag-icon">⋮⋮</span>
-                                la sublevación
-                            </div>
-                            <div class="draggable-term" draggable="true" data-id="2">
-                                <span class="drag-icon">⋮⋮</span>
-                                derrocar
-                            </div>
-                            <div class="draggable-term" draggable="true" data-id="3">
-                                <span class="drag-icon">⋮⋮</span>
-                                hacerse con el poder
-                            </div>
-                            <div class="draggable-term" draggable="true" data-id="4">
-                                <span class="drag-icon">⋮⋮</span>
-                                el golpista
-                            </div>
-                            <div class="draggable-term" draggable="true" data-id="5">
-                                <span class="drag-icon">⋮⋮</span>
-                                quedar partida
-                            </div>
-                            <div class="draggable-term" draggable="true" data-id="6">
-                                <span class="drag-icon">⋮⋮</span>
-                                ponerse de acuerdo
-                            </div>
-                            <div class="draggable-term" draggable="true" data-id="7">
-                                <span class="drag-icon">⋮⋮</span>
-                                desempeñar un papel
-                            </div>
-                            <div class="draggable-term" draggable="true" data-id="8">
-                                <span class="drag-icon">⋮⋮</span>
-                                el bombardeo
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- English Translations Column -->
-                    <div>
-                        <h3 style="color: #c41e3a; margin-bottom: 20px;">English</h3>
-                        <div id="english-terms">
-                            <div class="drop-zone" data-id="7">
-                                <div class="drop-label">to play a role</div>
-                                <div class="drop-placeholder">Arrastra aquí</div>
-                            </div>
-                            <div class="drop-zone" data-id="3">
-                                <div class="drop-label">to seize power</div>
-                                <div class="drop-placeholder">Arrastra aquí</div>
-                            </div>
-                            <div class="drop-zone" data-id="5">
-                                <div class="drop-label">to be split / divided</div>
-                                <div class="drop-placeholder">Arrastra aquí</div>
-                            </div>
-                            <div class="drop-zone" data-id="1">
-                                <div class="drop-label">the uprising / revolt</div>
-                                <div class="drop-placeholder">Arrastra aquí</div>
-                            </div>
-                            <div class="drop-zone" data-id="8">
-                                <div class="drop-label">the bombing</div>
-                                <div class="drop-placeholder">Arrastra aquí</div>
-                            </div>
-                            <div class="drop-zone" data-id="4">
-                                <div class="drop-label">the coup plotter</div>
-                                <div class="drop-placeholder">Arrastra aquí</div>
-                            </div>
-                            <div class="drop-zone" data-id="6">
-                                <div class="drop-label">to reach an agreement</div>
-                                <div class="drop-placeholder">Arrastra aquí</div>
-                            </div>
-                            <div class="drop-zone" data-id="2">
-                                <div class="drop-label">to overthrow</div>
-                                <div class="drop-placeholder">Arrastra aquí</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div style="text-align: center; margin-top: 30px;">
-                    <button onclick="checkVocabMatches()" id="check-vocab-btn" style="font-size: 1.1em; padding: 15px 40px;">
-                        Verificar Respuestas
-                    </button>
-                    <button onclick="resetVocab()" style="font-size: 1.1em; padding: 15px 40px; margin-left: 10px; background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);">
-                        Reiniciar
-                    </button>
-                </div>
-                
-                <div id="vocab-score" class="score" style="display: none;">
-                    Puntuación: <span id="vocab-score-value">0</span>/8
-                </div>
-            </div>
-            
-            <!-- Comprehension Activity -->
-            <div id="comprehension" class="activity">
-                <h2>Comprensión de Lectura</h2>
-                
-                <div class="reading-passage">
-                    <strong>Párrafo A:</strong><br>
-                    La Guerra civil estalló cuando los partidos y simpatizantes de la derecha creyeron que era imprescindible acabar con la República: los hechos de 1936, cuando grupos de jornaleros ocuparon ilegalmente varios latifundios, encendieron las alarmas de los terratenientes y la radicalización de la izquierda terminó por despertar los temores de la Iglesia y la derecha en general.
-                </div>
-                
-                <div class="question-box">
-                    <h3>Pregunta 1: ¿Qué evento desencadenó las alarmas de los terratenientes?</h3>
-                    <div class="option" onclick="checkAnswer(this, false)">
-                        A) La victoria electoral de la izquierda
-                    </div>
-                    <div class="option" onclick="checkAnswer(this, true)">
-                        B) La ocupación ilegal de latifundios por jornaleros
-                    </div>
-                    <div class="option" onclick="checkAnswer(this, false)">
-                        C) El bombardeo de Gernika
-                    </div>
-                    <div class="option" onclick="checkAnswer(this, false)">
-                        D) La llegada de Franco desde Canarias
-                    </div>
-                </div>
-                
-                <div class="reading-passage">
-                    <strong>Párrafo B:</strong><br>
-                    Sin embargo, los sublevados fracasaron en su empeño de hacerse con el poder inmediatamente, porque solo se sublevó una parte del ejército, con otros elementos manteniéndose fieles a la República. El fracaso de los golpistas en Madrid y Barcelona hizo que la República mantuviera el control de estas ciudades y otras zonas.
-                </div>
-                
-                <div class="question-box">
-                    <h3>Pregunta 2: ¿Por qué fracasaron los sublevados inicialmente?</h3>
-                    <div class="option" onclick="checkAnswer(this, false)">
-                        A) No tenían suficiente ayuda extranjera
-                    </div>
-                    <div class="option" onclick="checkAnswer(this, true)">
-                        B) Solo una parte del ejército se sublevó
-                    </div>
-                    <div class="option" onclick="checkAnswer(this, false)">
-                        C) Franco llegó demasiado tarde
-                    </div>
-                    <div class="option" onclick="checkAnswer(this, false)">
-                        D) Las Brigadas Internacionales los detuvieron
-                    </div>
-                </div>
-                
-                <div class="reading-passage">
-                    <strong>Párrafo C:</strong><br>
-                    No se puede subvalorar lo que Franco consiguió en octubre de 1936, al declararse Jefe de Estado y tomar el mando militar; en abril de 1937 creó incluso su propio partido político para respaldar sus pretensiones. Si la República hubiera podido hacer algo parecido para unificar su "bando", quizás se podría haber cambiado el curso de la guerra, pero era casi imposible que las diferentes facciones anarquistas, comunistas, socialistas y marxistas se pusieran de acuerdo.
-                </div>
-                
-                <div class="question-box">
-                    <h3>Pregunta 3: Según el párrafo C, ¿qué logró Franco en octubre de 1936?</h3>
-                    <div class="option" onclick="checkAnswer(this, false)">
-                        A) Ganó la guerra civil
-                    </div>
-                    <div class="option" onclick="checkAnswer(this, false)">
-                        B) Unificó todas las facciones republicanas
-                    </div>
-                    <div class="option" onclick="checkAnswer(this, true)">
-                        C) Se declaró Jefe de Estado y tomó el mando militar
-                    </div>
-                    <div class="option" onclick="checkAnswer(this, false)">
-                        D) Recibió ayuda de la Unión Soviética
-                    </div>
-                </div>
-                
-                <div id="comprehension-score" class="score" style="display: none;">
-                    Puntuación: <span id="score-value">0</span>/3
-                </div>
-            </div>
-            
-            <!-- Grammar Activity -->
-            <div id="grammar" class="activity">
-                <h2>Práctica Gramatical: Imperfecto del Subjuntivo</h2>
-                
-                <div class="hint">
-                    <strong>Recordatorio:</strong> Para formar el imperfecto del subjuntivo:<br>
-                    1. Toma la forma de ellos/ellas del pretérito (ejemplo: comieron)<br>
-                    2. Quita -ron<br>
-                    3. Añade: -ra, -ras, -ra, -ramos, -rais, -ran
-                </div>
-                
-                <div class="grammar-exercise">
-                    <h3>Completa las frases con el imperfecto del subjuntivo:</h3>
-                    
-                    <p><strong>1.</strong> Los republicanos deseaban que la República <input type="text" id="g1" style="width: 150px; display: inline-block;"> (poder) unificar su bando.</p>
-                    <button onclick="checkGrammar('g1', 'pudiera', 1)">Verificar</button>
-                    <div id="feedback1"></div>
-                    
-                    <p><strong>2.</strong> Franco esperó hasta el último momento para actuar como si no <input type="text" id="g2" style="width: 150px; display: inline-block;"> (estar) seguro de la decisión.</p>
-                    <button onclick="checkGrammar('g2', 'estuviera', 2)">Verificar</button>
-                    <div id="feedback2"></div>
-                    
-                    <p><strong>3.</strong> Era imprescindible que el ejército <input type="text" id="g3" style="width: 150px; display: inline-block;"> (derrocar) a la República, según la derecha.</p>
-                    <button onclick="checkGrammar('g3', 'derrocara', 3)">Verificar</button>
-                    <div id="feedback3"></div>
-                    
-                    <p><strong>4.</strong> Los anarquistas querían que la clase trabajadora <input type="text" id="g4" style="width: 150px; display: inline-block;"> (llevar) las riendas.</p>
-                    <button onclick="checkGrammar('g4', 'llevara', 4)">Verificar</button>
-                    <div id="feedback4"></div>
-                </div>
-                
-                <div class="grammar-exercise">
-                    <h3>Oraciones Condicionales (Contrary-to-Fact):</h3>
-                    
-                    <p><strong>5.</strong> Si los golpistas <input type="text" id="g5" style="width: 180px; display: inline-block;"> (tener éxito) en Madrid, la guerra habría terminado rápidamente.</p>
-                    <button onclick="checkGrammar('g5', 'hubieran tenido éxito', 5)">Verificar</button>
-                    <div id="feedback5"></div>
-                    
-                    <p><strong>6.</strong> Si Franco no <input type="text" id="g6" style="width: 180px; display: inline-block;"> (crear) su propio partido político, su control habría sido menos efectivo.</p>
-                    <button onclick="checkGrammar('g6', 'hubiera creado', 6)">Verificar</button>
-                    <div id="feedback6"></div>
-                </div>
-                
-                <div id="grammar-score" class="score" style="display: none;">
-                    Respuestas correctas: <span id="grammar-score-value">0</span>/6
-                </div>
-            </div>
-            
-            <!-- Writing Activity -->
-            <div id="writing" class="activity">
-                <h2>Actividades de Escritura</h2>
-                
-                <div class="question-box">
-                    <h3>Ejercicio 1: Traducción del Inglés al Español</h3>
-                    <p style="background: white; padding: 15px; border-radius: 5px; margin: 10px 0;">
-                        <em>"but when one came straight from England the aspect of Barcelona was something startling and overwhelming. It was the first time that I had ever been in a town where the working class was in the saddle."</em><br>
-                        - George Orwell, Homage to Catalonia
-                    </p>
-                    <textarea id="translation" placeholder="Escribe tu traducción aquí..."></textarea>
-                    <button onclick="saveTranslation()">Guardar Traducción</button>
-                    <div class="hint">
-                        <strong>Vocabulario útil:</strong><br>
-                        • in the saddle = llevar las riendas<br>
-                        • startling = sorprendente<br>
-                        • overwhelming = irresistible / abrumador
-                    </div>
-                </div>
-                
-                <div class="question-box">
-                    <h3>Ejercicio 2: TICKET DE SALIDA</h3>
-                    <p><strong>Opción A:</strong> Basándote en lo que estudiaste, ¿cuál fue el momento clave que más te impactó y por qué?</p>
-                    <p><strong>Opción B:</strong> Menciona dos consecuencias principales de la victoria de Franco y explica brevemente cómo una de ellas afectó a España a largo plazo.</p>
-                    <textarea id="ticket" placeholder="Escribe 2-3 frases completas en español..."></textarea>
-                    <button onclick="saveTicket()">Guardar Respuesta</button>
-                </div>
-                
-                <div class="question-box">
-                    <h3>Ejercicio 3: Composición con el Imperfecto del Subjuntivo</h3>
-                    <p>Escribe un párrafo (80-100 palabras) usando al menos 3 verbos en el imperfecto del subjuntivo. Describe cómo habría sido diferente la Guerra Civil si las circunstancias hubieran cambiado.</p>
-                    <div class="hint">
-                        <strong>Frases útiles para empezar:</strong><br>
-                        • Si la República hubiera...<br>
-                        • Era necesario que...<br>
-                        • Si las facciones se pusieran de acuerdo...<br>
-                        • Habría sido diferente si...
-                    </div>
-                    <textarea id="composition" placeholder="Escribe tu composición aquí..."></textarea>
-                    <div style="margin-top: 10px; color: #666;">
-                        Palabras: <span id="word-count">0</span>
-                    </div>
-                    <button onclick="saveComposition()">Guardar Composición</button>
-                </div>
-                
-                <div id="writing-feedback" style="display: none;"></div>
-            </div>
-        </div>
-    </div>
+<header class="site"><div class="site-inner"><div><div class="brand">Pasaporte <span>·</span> A-Level Spanish</div><div class="brand-sub">Edexcel · BBA Sixth Form</div></div><div class="tag">Tema 4 · La Guerra Civil</div></div></header>
+<main>
+<h1>La guerra vista desde fuera: Guernica, los brigadistas y los niños evacuados</h1>
+<p class="lede">The Spanish Civil War was also an international war. Three short texts — the bombing of Guernica, the International Brigades, and the Basque children who sailed to Southampton — then vocabulary, relative pronouns, a translation and an essay. Click any sentence to hear it; hover or tap the dotted words for help.</p>
+<div class="card no-print"><label for="nombre" style="font-weight:600;font-size:.9rem">Your name (it appears on your download)</label>
+<input id="nombre" class="typed" style="margin-top:7px" placeholder="First name + initial, e.g. Lucía G." autocomplete="off"></div>
+<div class="section-label">Los textos</div>
+<div id="textos"></div>
+<details class="card glosario"><summary><b>Vocabulario clave</b> — the topic words of this page, Spanish → English</summary><div class="lex" id="glosario"></div></details>
+<div class="section-label">A · True, false or not mentioned</div>
+<p class="hint">"No se menciona" means the texts do not give that information, even if it might be true in real life.</p>
+<div class="card" id="secA"></div>
+<div class="section-label">B · Comprehension questions</div>
+<p class="hint">Answer in Spanish, in your own words and in full sentences. Click <b>Comprobar</b> for feedback on the key ideas and a model answer.</p>
+<div class="card" id="secB"></div>
+<div class="section-label">C · Vocabulary in context</div>
+<p class="hint">Complete each sentence with a word from the box, in the right form. Two words are not needed.</p>
+<div class="card"><div class="banco" id="bancoC"></div><div id="secC"></div>
+<div class="btn-row"><button class="btn primary" id="btnC">Comprobar</button></div><div class="fb" id="fbC"></div></div>
+<div class="section-label">D · Grammar: relative pronouns</div>
+<div class="card"><p class="q-text">Spot the pattern first. Three sentences from the texts:</p><ul class="ejemplos"><li>Picasso, <b>que</b> vivía en París, pintó el cuadro… <span class="muted">(texto 1)</span></li><li>Las Brigadas Internacionales, <b>cuya</b> organización dirigía la Internacional Comunista… <span class="muted">(texto 2)</span></li><li>…la Unión Soviética, <b>donde</b> muchos se quedaron durante décadas. <span class="muted">(texto 3)</span></li></ul><p class="hint">Why <i>cuya</i> and not <i>cuyo</i>? What does <i>lo que</i> refer to in «contaron al mundo lo que había ocurrido»? Now choose the right relative in each sentence.</p><div id="secD"></div><div class="btn-row"><button class="btn primary" id="btnD">Comprobar</button></div><div class="fb" id="fbD"></div></div>
+<div class="section-label">E · Translation into Spanish</div>
+<div class="card"><p class="q-text">Translate into Spanish.</p><p class="ingles">In May 1937 a ship arrived in Southampton with about four thousand Basque children, whose parents wanted to keep them safe. The British government, which defended non-intervention, did not want to receive them, but thousands of ordinary people donated money so that they could stay.</p><details class="andamio"><summary>Help</summary><p>un barco llegó a · unos cuatro mil niños vascos · cuyos padres · ponerlos a salvo · que defendía la no intervención · no quería acogerlos · miles de personas corrientes · donar dinero · para que + imperfect subjunctive</p></details><textarea class="typed" id="trad" placeholder="Escribe tu traducción…"></textarea><div class="btn-row"><button class="btn primary" id="btnT">Comprobar</button></div><div class="fb" id="fbT"></div></div>
+<div class="section-label">F · Writing</div>
+<div class="card"><p class="q-text">«La Guerra Civil española fue, sobre todo, una guerra internacional.» ¿Hasta qué punto estás de acuerdo?</p><p class="hint">Write 90–140 words. Use at least one precise fact from the texts, two connectives and two subjunctives.</p><details class="andamio"><summary>Sentence starters</summary><p>Es cierto que… · Sin embargo, no hay que olvidar que… · Por un lado… por otro lado… · Si Alemania e Italia no hubieran…, … · Lo que más me llama la atención es… · En conclusión…</p></details><textarea class="typed" id="ensayo" placeholder="Escribe aquí tu respuesta…"></textarea><div class="wc" id="wc">0 palabras</div><p class="hint" style="margin-top:8px"><b>Reto:</b> use at least two different relative pronouns (cuyo, lo que, en el que…) and one example from each text.</p><div class="btn-row"><button class="btn primary" id="btnE">Revisar mi texto</button><button class="btn ghost" id="btnModelo">Ver un modelo</button></div><div class="fb" id="fbE"></div><div class="fb info" id="modelo"></div></div>
+<div class="section-label">Results</div>
+<div class="card"><div class="kpi-row"><div class="kpi"><div class="n" id="kA">–</div><div class="l">A · V/F/NM</div></div><div class="kpi"><div class="n" id="kB">–</div><div class="l">B · Comprensión</div></div><div class="kpi"><div class="n" id="kC">–</div><div class="l">C · Léxico</div></div><div class="kpi"><div class="n" id="kD">–</div><div class="l">D · Gramática</div></div><div class="kpi"><div class="n" id="kT">–</div><div class="l">E · Traducción</div></div></div><div id="dominio" class="dominio"></div><div class="btn-row"><button class="btn primary" id="btnDescargar">⬇ Download my answers</button><button class="btn ghost" id="btnReiniciar">Start again</button></div><p class="hint" style="margin-top:10px">The file is saved on your device: a readable report with your answers, the corrections and your texts. Send it to your teacher by email or Teams if asked.</p></div>
+</main>
+<footer class="site">Tema 4 · La Guerra Civil y el ascenso de Franco. Textos originales redactados para esta actividad.</footer>
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s);};
+function el(tag,attrs){
+  var n=document.createElement(tag),k;
+  if(attrs)for(k in attrs){
+    if(k==="class")n.className=attrs[k];
+    else if(k==="html")n.innerHTML=attrs[k];
+    else if(k.indexOf("on")===0)n.addEventListener(k.slice(2),attrs[k]);
+    else n.setAttribute(k,attrs[k]);
+  }
+  for(var i=2;i<arguments.length;i++){var c=arguments[i];if(c==null)continue;
+    if(Array.isArray(c))c.forEach(function(x){if(x!=null)n.appendChild(x.nodeType?x:document.createTextNode(x));});
+    else n.appendChild(c.nodeType?c:document.createTextNode(c));}
+  return n;
+}
+function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[¡!¿?.,;:"'()«»]/g," ").replace(/\s+/g," ").trim();}
+function exact(s){return String(s||"").toLowerCase().replace(/\s+/g," ").trim();}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
 
-    <script>
-        let comprehensionScore = 0;
-        let comprehensionAnswered = 0;
-        let grammarScore = 0;
-        const grammarCorrect = new Set();
-        let lastFocusedInput = null;
-        let vocabMatches = {};
-        
-        // Initialize drag and drop for vocabulary
-        function initVocabDragDrop() {
-            const draggables = document.querySelectorAll('.draggable-term');
-            const dropZones = document.querySelectorAll('.drop-zone');
-            
-            draggables.forEach(draggable => {
-                draggable.addEventListener('dragstart', handleDragStart);
-                draggable.addEventListener('dragend', handleDragEnd);
-            });
-            
-            dropZones.forEach(zone => {
-                zone.addEventListener('dragover', handleDragOver);
-                zone.addEventListener('dragleave', handleDragLeave);
-                zone.addEventListener('drop', handleDrop);
-            });
-        }
-        
-        function handleDragStart(e) {
-            e.target.classList.add('dragging');
-            e.dataTransfer.effectAllowed = 'move';
-            e.dataTransfer.setData('text/html', e.target.outerHTML);
-            e.dataTransfer.setData('data-id', e.target.getAttribute('data-id'));
-        }
-        
-        function handleDragEnd(e) {
-            e.target.classList.remove('dragging');
-        }
-        
-        function handleDragOver(e) {
-            if (e.preventDefault) {
-                e.preventDefault();
-            }
-            e.dataTransfer.dropEffect = 'move';
-            e.target.closest('.drop-zone').classList.add('drag-over');
-            return false;
-        }
-        
-        function handleDragLeave(e) {
-            e.target.closest('.drop-zone').classList.remove('drag-over');
-        }
-        
-        function handleDrop(e) {
-            if (e.stopPropagation) {
-                e.stopPropagation();
-            }
-            e.preventDefault();
-            
-            const dropZone = e.target.closest('.drop-zone');
-            dropZone.classList.remove('drag-over');
-            
-            const termId = e.dataTransfer.getData('data-id');
-            const zoneId = dropZone.getAttribute('data-id');
-            
-            // Remove any existing term in this zone
-            const existingTerm = dropZone.querySelector('.dropped-term');
-            if (existingTerm) {
-                const oldId = existingTerm.getAttribute('data-id');
-                delete vocabMatches[zoneId];
-                returnTermToList(oldId, existingTerm.textContent.trim());
-            }
-            
-            // Find and remove the dragged term from the Spanish column
-            const draggedTerm = document.querySelector(`.draggable-term[data-id="${termId}"]`);
-            if (draggedTerm) {
-                const termText = draggedTerm.textContent.replace('⋮⋮', '').trim();
-                draggedTerm.remove();
-                
-                // Add term to drop zone
-                const droppedTerm = document.createElement('div');
-                droppedTerm.className = 'dropped-term';
-                droppedTerm.textContent = termText;
-                droppedTerm.setAttribute('data-id', termId);
-                droppedTerm.setAttribute('draggable', 'true');
-                droppedTerm.addEventListener('dragstart', handleDragStart);
-                droppedTerm.addEventListener('dragend', handleDragEnd);
-                
-                dropZone.appendChild(droppedTerm);
-                dropZone.classList.add('filled');
-                
-                // Store the match
-                vocabMatches[zoneId] = termId;
-                
-                // Update progress
-                updateVocabProgress();
-            }
-            
-            return false;
-        }
-        
-        function returnTermToList(termId, termText) {
-            const spanishColumn = document.getElementById('spanish-terms');
-            const newTerm = document.createElement('div');
-            newTerm.className = 'draggable-term';
-            newTerm.setAttribute('data-id', termId);
-            newTerm.setAttribute('draggable', 'true');
-            newTerm.innerHTML = `<span class="drag-icon">⋮⋮</span>${termText}`;
-            newTerm.addEventListener('dragstart', handleDragStart);
-            newTerm.addEventListener('dragend', handleDragEnd);
-            spanishColumn.appendChild(newTerm);
-        }
-        
-        function updateVocabProgress() {
-            const total = 8;
-            const filled = Object.keys(vocabMatches).length;
-            const percentage = (filled / total) * 100;
-            document.getElementById('vocab-progress').style.width = percentage + '%';
-        }
-        
-        function checkVocabMatches() {
-            let correct = 0;
-            const dropZones = document.querySelectorAll('.drop-zone');
-            
-            dropZones.forEach(zone => {
-                const zoneId = zone.getAttribute('data-id');
-                const matchedId = vocabMatches[zoneId];
-                
-                if (matchedId === zoneId) {
-                    zone.classList.add('correct');
-                    zone.classList.remove('incorrect');
-                    correct++;
-                } else if (matchedId) {
-                    zone.classList.add('incorrect');
-                    zone.classList.remove('correct');
-                }
-            });
-            
-            document.getElementById('vocab-score').style.display = 'block';
-            document.getElementById('vocab-score-value').textContent = correct;
-            
-            if (correct === 8) {
-                setTimeout(() => {
-                    alert('¡Excelente! 🎉 Has emparejado todos los términos correctamente.');
-                }, 300);
-            }
-        }
-        
-        function resetVocab() {
-            // Clear all matches
-            vocabMatches = {};
-            
-            // Remove all dropped terms and return to Spanish column
-            const dropZones = document.querySelectorAll('.drop-zone');
-            dropZones.forEach(zone => {
-                const droppedTerm = zone.querySelector('.dropped-term');
-                if (droppedTerm) {
-                    const termId = droppedTerm.getAttribute('data-id');
-                    const termText = droppedTerm.textContent.trim();
-                    returnTermToList(termId, termText);
-                    droppedTerm.remove();
-                }
-                zone.classList.remove('filled', 'correct', 'incorrect');
-            });
-            
-            // Reset progress and score
-            updateVocabProgress();
-            document.getElementById('vocab-score').style.display = 'none';
-        }
-        
-        // Initialize on page load
-        window.addEventListener('DOMContentLoaded', initVocabDragDrop);
-        
-        // Track last focused input for accent keyboard
-        document.addEventListener('focusin', function(e) {
-            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
-                lastFocusedInput = e.target;
-            }
-        });
-        
-        function toggleKeyboard() {
-            const keyboard = document.getElementById('accentKeyboard');
-            keyboard.classList.toggle('minimized');
-        }
-        
-        function insertChar(char) {
-            if (lastFocusedInput) {
-                const start = lastFocusedInput.selectionStart;
-                const end = lastFocusedInput.selectionEnd;
-                const text = lastFocusedInput.value;
-                
-                lastFocusedInput.value = text.substring(0, start) + char + text.substring(end);
-                lastFocusedInput.selectionStart = lastFocusedInput.selectionEnd = start + 1;
-                lastFocusedInput.focus();
-                
-                // Trigger word count update if it's the composition textarea
-                if (lastFocusedInput.id === 'composition') {
-                    const words = lastFocusedInput.value.trim().split(/\s+/).filter(w => w.length > 0);
-                    document.getElementById('word-count').textContent = words.length;
-                }
-            }
-        }
-        
-        function downloadScores() {
-            // Gather all data
-            const data = {
-                fecha: new Date().toLocaleString('es-ES'),
-                puntuaciones: {
-                    comprension: `${comprehensionScore}/3`,
-                    gramatica: `${grammarScore}/6`
-                },
-                respuestas_escritura: {
-                    traduccion: document.getElementById('translation').value,
-                    ticket_salida: document.getElementById('ticket').value,
-                    composicion: document.getElementById('composition').value
-                },
-                respuestas_gramatica: {
-                    pregunta1: document.getElementById('g1').value,
-                    pregunta2: document.getElementById('g2').value,
-                    pregunta3: document.getElementById('g3').value,
-                    pregunta4: document.getElementById('g4').value,
-                    pregunta5: document.getElementById('g5').value,
-                    pregunta6: document.getElementById('g6').value
-                }
-            };
-            
-            // Create formatted text content
-            let content = '═══════════════════════════════════════════════════\n';
-            content += '  GUERRA CIVIL ESPAÑOLA - RESULTADOS DEL ESTUDIANTE\n';
-            content += '═══════════════════════════════════════════════════\n\n';
-            content += `Fecha: ${data.fecha}\n\n`;
-            
-            content += '─────────────────────────────────────────────────\n';
-            content += 'PUNTUACIONES\n';
-            content += '─────────────────────────────────────────────────\n';
-            content += `Comprensión de Lectura: ${data.puntuaciones.comprension}\n`;
-            content += `Gramática (Imperfecto del Subjuntivo): ${data.puntuaciones.gramatica}\n\n`;
-            
-            content += '─────────────────────────────────────────────────\n';
-            content += 'RESPUESTAS DE GRAMÁTICA\n';
-            content += '─────────────────────────────────────────────────\n';
-            content += `1. ${data.respuestas_gramatica.pregunta1 || '(sin respuesta)'}\n`;
-            content += `2. ${data.respuestas_gramatica.pregunta2 || '(sin respuesta)'}\n`;
-            content += `3. ${data.respuestas_gramatica.pregunta3 || '(sin respuesta)'}\n`;
-            content += `4. ${data.respuestas_gramatica.pregunta4 || '(sin respuesta)'}\n`;
-            content += `5. ${data.respuestas_gramatica.pregunta5 || '(sin respuesta)'}\n`;
-            content += `6. ${data.respuestas_gramatica.pregunta6 || '(sin respuesta)'}\n\n`;
-            
-            content += '─────────────────────────────────────────────────\n';
-            content += 'EJERCICIO DE TRADUCCIÓN\n';
-            content += '─────────────────────────────────────────────────\n';
-            content += (data.respuestas_escritura.traduccion || '(sin respuesta)') + '\n\n';
-            
-            content += '─────────────────────────────────────────────────\n';
-            content += 'TICKET DE SALIDA\n';
-            content += '─────────────────────────────────────────────────\n';
-            content += (data.respuestas_escritura.ticket_salida || '(sin respuesta)') + '\n\n';
-            
-            content += '─────────────────────────────────────────────────\n';
-            content += 'COMPOSICIÓN CON IMPERFECTO DEL SUBJUNTIVO\n';
-            content += '─────────────────────────────────────────────────\n';
-            const compositionWords = data.respuestas_escritura.composicion.trim().split(/\s+/).filter(w => w.length > 0).length;
-            content += `(${compositionWords} palabras)\n\n`;
-            content += (data.respuestas_escritura.composicion || '(sin respuesta)') + '\n\n';
-            
-            content += '═══════════════════════════════════════════════════\n';
-            content += '  FIN DEL REPORTE\n';
-            content += '═══════════════════════════════════════════════════\n';
-            
-            // Create blob and download
-            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.href = url;
-            link.download = `guerra_civil_resultados_${new Date().toISOString().slice(0,10)}.txt`;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            URL.revokeObjectURL(url);
-            
-            alert('✓ Resultados descargados exitosamente!');
-        }
-        
-        function showActivity(activityId) {
-            // Hide all activities
-            document.querySelectorAll('.activity').forEach(a => a.classList.remove('active'));
-            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
-            
-            // Show selected activity
-            document.getElementById(activityId).classList.add('active');
-            event.target.classList.add('active');
-        }
-        
-        function checkAnswer(element, isCorrect) {
-            // Prevent re-clicking
-            if (element.classList.contains('correct') || element.classList.contains('incorrect')) {
-                return;
-            }
-            
-            // Mark all options in this question as disabled
-            const siblings = element.parentElement.querySelectorAll('.option');
-            siblings.forEach(opt => {
-                if (opt === element) {
-                    opt.classList.add(isCorrect ? 'correct' : 'incorrect');
-                } else {
-                    opt.style.opacity = '0.5';
-                    opt.style.cursor = 'not-allowed';
-                }
-            });
-            
-            comprehensionAnswered++;
-            if (isCorrect) {
-                comprehensionScore++;
-            }
-            
-            // Show score after all questions answered
-            if (comprehensionAnswered === 3) {
-                document.getElementById('comprehension-score').style.display = 'block';
-                document.getElementById('score-value').textContent = comprehensionScore;
-            }
-        }
-        
-        function checkGrammar(inputId, correctAnswer, questionNum) {
-            const input = document.getElementById(inputId);
-            const userAnswer = input.value.trim().toLowerCase();
-            const feedbackDiv = document.getElementById('feedback' + questionNum);
-            
-            // Normalize answers (remove accents for comparison flexibility)
-            const normalizedUser = userAnswer.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-            const normalizedCorrect = correctAnswer.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-            
-            if (normalizedUser === normalizedCorrect || userAnswer === correctAnswer) {
-                feedbackDiv.innerHTML = '<div class="feedback success">✓ ¡Correcto! La respuesta es: ' + correctAnswer + '</div>';
-                input.style.borderColor = '#28a745';
-                grammarCorrect.add(questionNum);
-                grammarScore = grammarCorrect.size;
-            } else {
-                feedbackDiv.innerHTML = '<div class="feedback error">✗ Incorrecto. La respuesta correcta es: ' + correctAnswer + '</div>';
-                input.style.borderColor = '#dc3545';
-                grammarCorrect.delete(questionNum);
-                grammarScore = grammarCorrect.size;
-            }
-            
-            // Show total score
-            document.getElementById('grammar-score').style.display = 'block';
-            document.getElementById('grammar-score-value').textContent = grammarScore;
-        }
-        
-        function saveTranslation() {
-            const translation = document.getElementById('translation').value;
-            if (translation.trim()) {
-                alert('✓ Traducción guardada. Excelente trabajo!');
-            } else {
-                alert('Por favor, escribe tu traducción antes de guardar.');
-            }
-        }
-        
-        function saveTicket() {
-            const ticket = document.getElementById('ticket').value;
-            if (ticket.trim()) {
-                alert('✓ Respuesta guardada. ¡Bien hecho!');
-            } else {
-                alert('Por favor, escribe tu respuesta antes de guardar.');
-            }
-        }
-        
-        function saveComposition() {
-            const composition = document.getElementById('composition').value;
-            const wordCount = composition.trim().split(/\s+/).filter(w => w.length > 0).length;
-            
-            if (wordCount < 80) {
-                alert('Tu composición tiene ' + wordCount + ' palabras. Necesitas al menos 80 palabras.');
-            } else if (wordCount > 100) {
-                alert('Tu composición tiene ' + wordCount + ' palabras. Intenta reducirla a un máximo de 100 palabras.');
-            } else {
-                alert('✓ Composición guardada. ¡Excelente trabajo! (' + wordCount + ' palabras)');
-            }
-        }
-        
-        // Word counter for composition
-        document.getElementById('composition').addEventListener('input', function() {
-            const words = this.value.trim().split(/\s+/).filter(w => w.length > 0);
-            document.getElementById('word-count').textContent = words.length;
-        });
-    </script>
-<script>window.BBA_KIT = {check:false};</script>
+var CFG={"slug": "Guerra_desde_fuera", "titulo": "La guerra vista desde fuera: Guernica, los brigadistas y los niños evacuados", "tag": "Tema 4 · La Guerra Civil", "desc": "Tema 4 · La Guerra Civil. Comprensión B2: el bombardeo de Guernica, las Brigadas Internacionales y los niños vascos evacuados a Inglaterra, con léxico, pronombres relativos, traducción y redacción.", "lede": "The Spanish Civil War was also an international war. Three short texts — the bombing of Guernica, the International Brigades, and the Basque children who sailed to Southampton — then vocabulary, relative pronouns, a translation and an essay.", "footer": "Tema 4 · La Guerra Civil y el ascenso de Franco. Textos originales redactados para esta actividad.", "textos": [{"t": "1 · Guernica, 26 de abril de 1937", "f": ["Guernica era una pequeña villa vasca, símbolo de las libertades tradicionales del País Vasco, que no tenía ningún valor militar importante.", "El 26 de abril de 1937, un lunes de mercado, aviones de la Legión Cóndor alemana, con apoyo de la aviación italiana, la [[arrasaron|destruyeron por completo]] durante más de tres horas.", "La mayor parte de las víctimas eran civiles, aunque todavía hoy los historiadores discuten la cifra exacta de muertos.", "Al principio, el bando franquista negó el bombardeo y acusó a los republicanos de haber incendiado la villa ellos mismos.", "Pero los periodistas extranjeros que llegaron al día siguiente contaron al mundo lo que había ocurrido.", "Pocas semanas después, Picasso, que vivía en París, pintó el cuadro que convirtió Guernica en un símbolo universal contra la guerra."]}, {"t": "2 · Los brigadistas: voluntarios de cincuenta países", "f": ["Desde el otoño de 1936, unos 35 000 voluntarios de más de cincuenta países llegaron a España para luchar por la República.", "Muchos eran obreros, comunistas o socialistas; otros, como el escritor George Orwell, que combatió en una milicia catalana, se [[alistaron|se apuntaron como soldados]] por convicción antifascista.", "Las Brigadas Internacionales, cuya organización dirigía la Internacional Comunista, tuvieron un papel destacado en la defensa de Madrid en noviembre de 1936.", "Sin embargo, su peso militar fue limitado: la mayoría de los voluntarios apenas tenía formación y sufrió muchas [[bajas|soldados muertos o heridos]].", "En el otoño de 1938, la República retiró a los brigadistas con la esperanza de que las potencias extranjeras hicieran lo mismo con las tropas que ayudaban a Franco.", "No ocurrió así: los soldados alemanes e italianos se quedaron hasta el final."]}, {"t": "3 · Los niños del Habana", "f": ["Mientras las tropas franquistas avanzaban sobre Bilbao, miles de familias vascas decidieron poner a salvo a sus hijos fuera de España.", "En mayo de 1937, el barco Habana llegó a Southampton con unos 4 000 niños, a pesar de que el Gobierno británico, fiel a la no intervención, se había mostrado reticente.", "Fueron acogidos en un campamento y después repartidos por colonias en toda Gran Bretaña, financiadas sobre todo por [[donativos|dinero que la gente regala]] de particulares, sindicatos e iglesias.", "Otros niños fueron enviados a Francia, a Bélgica o a la Unión Soviética, donde muchos se quedaron durante décadas.", "La mayoría de los niños acogidos en Gran Bretaña volvió a España después de la guerra, pero unos cientos se quedaron para siempre.", "Su historia muestra que la guerra no solo se vivió en el frente, sino también en las familias que tuvieron que separarse."]}], "glosario": [["el bombardeo", "bombing raid"], ["la Legión Cóndor", "the Condor Legion (German air unit)"], ["arrasar", "to raze, flatten"], ["la víctima", "victim"], ["el civil", "civilian"], ["negar", "to deny"], ["el brigadista", "International Brigade volunteer"], ["alistarse", "to enlist"], ["la milicia", "militia"], ["las bajas", "casualties"], ["retirar", "to withdraw"], ["la potencia", "(world) power"], ["poner a salvo", "to bring to safety"], ["acoger", "to take in, host"], ["el donativo", "donation"], ["reticente", "reluctant"]], "A": [{"t": "Guernica tenía una gran importancia militar.", "r": "F", "x": "Text 1: it had «ningún valor militar importante» — its importance was symbolic."}, {"t": "El bombardeo tuvo lugar un día de mercado.", "r": "V", "x": "Text 1: «un lunes de mercado»."}, {"t": "El bando franquista reconoció enseguida el bombardeo.", "r": "F", "x": "Text 1: it denied it and blamed the Republicans."}, {"t": "Picasso pintó Guernica en Madrid.", "r": "F", "x": "Text 1: Picasso lived and painted in Paris."}, {"t": "George Orwell combatió en una milicia catalana.", "r": "V", "x": "Text 2: «combatió en una milicia catalana»."}, {"t": "Los brigadistas británicos fueron los más numerosos.", "r": "NM", "x": "The text gives no breakdown by country."}, {"t": "Cuando se fueron los brigadistas, Alemania e Italia retiraron también a sus soldados.", "r": "F", "x": "Text 2: «los soldados alemanes e italianos se quedaron hasta el final»."}, {"t": "Todos los niños del Habana se quedaron en Gran Bretaña.", "r": "F", "x": "Text 3: most returned to Spain; only a few hundred stayed."}], "B": [{"q": "¿Por qué el bombardeo de Guernica causó tanto impacto, si la villa no era un objetivo militar?", "k": [{"n": "it was a symbol / the victims were mostly civilians", "re": "símbolo|simbolo|civil|víctimas|victimas|mercado"}, {"n": "foreign journalists told the world / Picasso's painting", "re": "periodistas|mundo|picasso|cuadro|pintó|pinto"}], "m": "Porque era un símbolo de las libertades vascas y la mayoría de las víctimas eran civiles; además, los periodistas extranjeros lo contaron al mundo y el cuadro de Picasso lo convirtió en un símbolo universal contra la guerra."}, {"q": "¿Quiénes eran los brigadistas y por qué fueron a España?", "k": [{"n": "foreign volunteers (workers, communists, socialists…)", "re": "voluntarios|obreros|comunistas|socialistas|países|paises|extranjeros"}, {"n": "to defend the Republic / fight fascism", "re": "república|republica|antifascis|fascismo|luchar|defender"}], "m": "Eran unos 35 000 voluntarios de más de cincuenta países, muchos obreros, comunistas o socialistas, que fueron a España para luchar por la República por convicción antifascista."}, {"q": "¿Por qué decidió la República retirar a los brigadistas en 1938, y qué ocurrió después?", "k": [{"n": "it hoped the foreign powers would withdraw Franco's troops too", "re": "esperanza|potencias|lo mismo|franco|alemanes|italianos"}, {"n": "they did not: German and Italian soldiers stayed", "re": "no ocurrió|no ocurrio|quedaron|se quedaron|hasta el final"}], "m": "La República esperaba que las potencias extranjeras hicieran lo mismo con las tropas que ayudaban a Franco, pero no fue así: los soldados alemanes e italianos se quedaron hasta el final de la guerra."}, {"q": "Explica cómo se organizó la acogida de los niños vascos en Gran Bretaña.", "k": [{"n": "a camp first, then colonies across Britain", "re": "campamento|colonias|repartid"}, {"n": "funded by donations (individuals, unions, churches), not the government", "re": "donativos|particulares|sindicatos|iglesias|reticente|gobierno"}], "m": "Primero los acogieron en un campamento y después los repartieron por colonias en toda Gran Bretaña, financiadas sobre todo por donativos de particulares, sindicatos e iglesias, porque el Gobierno británico se mostraba reticente."}], "C": [{"a": "Los aviones alemanes ", "b": " la villa en pocas horas.", "r": ["arrasaron"]}, {"a": "El bando franquista intentó ", "b": " su responsabilidad.", "r": ["negar"]}, {"a": "Miles de jóvenes extranjeros se ", "b": " en las Brigadas Internacionales.", "r": ["alistaron"]}, {"a": "Las Brigadas sufrieron muchas ", "b": " en la defensa de Madrid.", "r": ["bajas"]}, {"a": "En 1938 la República decidió ", "b": " a los voluntarios extranjeros.", "r": ["retirar"]}, {"a": "Las familias querían poner a ", "b": " a sus hijos.", "r": ["salvo"]}, {"a": "Muchas colonias para los niños se pagaron con ", "b": " de particulares.", "r": ["donativos"]}, {"a": "El Gobierno británico se mostró ", "b": " a recibir a los niños.", "r": ["reticente"]}], "bancoC": ["arrasaron", "negar", "alistaron", "bajas", "retirar", "salvo", "donativos", "reticente", "acoger", "potencias"], "D_titulo": "relative pronouns", "D_intro": "<p class=\"q-text\">Spot the pattern first. Three sentences from the texts:</p><ul class=\"ejemplos\"><li>Picasso, <b>que</b> vivía en París, pintó el cuadro… <span class=\"muted\">(texto 1)</span></li><li>Las Brigadas Internacionales, <b>cuya</b> organización dirigía la Internacional Comunista… <span class=\"muted\">(texto 2)</span></li><li>…la Unión Soviética, <b>donde</b> muchos se quedaron durante décadas. <span class=\"muted\">(texto 3)</span></li></ul><p class=\"hint\">Why <i>cuya</i> and not <i>cuyo</i>? What does <i>lo que</i> refer to in «contaron al mundo lo que había ocurrido»? Now choose the right relative in each sentence.</p>", "D": [{"a": "Los periodistas ", "o": ["que", "quien", "cuyo"], "r": 0, "b": " llegaron a Guernica contaron la verdad.", "x": "Que is the default relative for people and things after a noun."}, {"a": "Guernica era una villa ", "o": ["cuyo", "cuya", "cuyas"], "r": 1, "b": " importancia era sobre todo simbólica.", "x": "Cuyo agrees with what is possessed (importancia, feminine singular) → cuya."}, {"a": "Picasso, a ", "o": ["que", "quien", "cual"], "r": 1, "b": " el Gobierno republicano encargó un cuadro, pintó Guernica.", "x": "After a preposition, for a person: a quien (or al que)."}, {"a": "Los brigadistas se fueron, ", "o": ["que", "lo que", "el que"], "r": 1, "b": " no cambió la actitud de Alemania e Italia.", "x": "Lo que refers back to a whole idea (the fact that they left)."}, {"a": "Southampton fue la ciudad ", "o": ["donde", "cuando", "quien"], "r": 0, "b": " desembarcaron los niños.", "x": "Donde for a place."}, {"a": "Los niños, muchos de ", "o": ["que", "los cuales", "cuyos"], "r": 1, "b": " nunca volvieron, recuerdan aquel viaje.", "x": "After a quantifier + de, use los cuales (or quienes): muchos de los cuales."}, {"a": "La milicia en ", "o": ["la que", "que", "quien"], "r": 0, "b": " combatió Orwell era catalana.", "x": "After a preposition, for a thing: en la que (en la cual)."}, {"a": "Los voluntarios, ", "o": ["cuyos", "cuyas", "cuya"], "r": 0, "b": " ideales eran antifascistas, venían de cincuenta países.", "x": "Cuyo agrees with ideales (masculine plural) → cuyos."}], "reglaD": "The rule: que is the default; after a preposition use el/la que or quien (people); lo que refers to a whole idea; cuyo agrees with the thing possessed, not with the owner; donde for places.", "T": {"en": "In May 1937 a ship arrived in Southampton with about four thousand Basque children, whose parents wanted to keep them safe. The British government, which defended non-intervention, did not want to receive them, but thousands of ordinary people donated money so that they could stay.", "ayuda": "un barco llegó a · unos cuatro mil niños vascos · cuyos padres · ponerlos a salvo · que defendía la no intervención · no quería acogerlos · miles de personas corrientes · donar dinero · para que + imperfect subjunctive", "claves": [{"n": "en mayo de 1937", "re": "en mayo de 1937"}, {"n": "cuyos padres", "re": "cuyos padres"}, {"n": "a salvo / protegerlos", "re": "a salvo|proteger"}, {"n": "que / el cual defendía la no intervención", "re": "(que|el cual) defend[ií]a la no intervenci"}, {"n": "no quería acogerlos / recibirlos", "re": "no quer[ií]a (acoger|recibir)"}, {"n": "para que pudieran / pudiesen quedarse", "re": "para que (pudieran|pudiesen)"}], "modelo": "En mayo de 1937 llegó a Southampton un barco con unos cuatro mil niños vascos, cuyos padres querían ponerlos a salvo. El Gobierno británico, que defendía la no intervención, no quería acogerlos, pero miles de personas corrientes donaron dinero para que pudieran quedarse."}, "F": {"prompt": "«La Guerra Civil española fue, sobre todo, una guerra internacional.» ¿Hasta qué punto estás de acuerdo?", "starters": "Es cierto que… · Sin embargo, no hay que olvidar que… · Por un lado… por otro lado… · Si Alemania e Italia no hubieran…, … · Lo que más me llama la atención es… · En conclusión…", "reto": "use at least two different relative pronouns (cuyo, lo que, en el que…) and one example from each text.", "pistaSubj": "try no creo que…, si + hubiera…, para que…", "datoRe": "1936|1937|1938|guernica|legión cóndor|legion condor|35 000|35.000|cincuenta|southampton|habana|picasso|orwell", "datoEj": "unos 35 000 voluntarios de más de cincuenta países; el 26 de abril de 1937…", "lex": ["bombardeo", "brigadistas", "voluntarios", "civiles", "no intervención", "potencias", "acogida", "acoger", "alistar", "retirar", "bando"], "retos": [{"n": "two different relative pronouns", "re": "(cuy[oa]s?|lo que|en (el|la) que|los cuales|las cuales|a quien).*(cuy[oa]s?|lo que|en (el|la) que|los cuales|las cuales|a quien|donde)"}, {"n": "examples from more than one text", "re": "(guernica|picasso).*(brigad|orwell|niños|habana)|(brigad|orwell).*(niños|habana|guernica)"}], "modelo": "Es cierto que la guerra tuvo una enorme dimensión internacional. Alemania e Italia ayudaron a Franco desde el principio, y el bombardeo de Guernica, cuyos autores fueron aviones alemanes e italianos, lo demuestra. Además, unos 35 000 voluntarios de más de cincuenta países se alistaron en las Brigadas Internacionales. Sin embargo, no creo que fuera sobre todo una guerra internacional. Sus causas eran españolas: la desigualdad, el problema de la tierra y el enfrentamiento entre dos proyectos de país. Lo que la convirtió en un asunto internacional fue la intervención de las potencias, y es lógico que hoy se estudie como un prólogo de la Segunda Guerra Mundial. En conclusión, fue una guerra española con consecuencias europeas, como muestran los niños vascos que tuvieron que huir a Inglaterra."}};window.CFG=CFG;
+/* voz */
+var voz=null;
+function elegirVoz(){
+  if(!("speechSynthesis" in window))return;
+  var mejor=null,mejorP=-1;
+  speechSynthesis.getVoices().forEach(function(v){
+    if(!v.lang||v.lang.toLowerCase().indexOf("es")!==0)return;
+    var p=0,n=(v.name||"").toLowerCase();
+    if(v.lang.replace("_","-")==="es-ES")p+=40;
+    if(/natural|neural|premium|enhanced|siri/.test(n))p+=45;
+    if(/google/.test(n))p+=30;
+    if(v.localService===false)p+=20;
+    if(/espeak|compact/.test(n))p-=60;
+    if(p>mejorP){mejorP=p;mejor=v;}
+  });
+  voz=mejor;
+}
+if("speechSynthesis" in window){elegirVoz();speechSynthesis.onvoiceschanged=elegirVoz;}
+var cola=[];
+function hablar(spans){
+  if(!("speechSynthesis" in window)){alert("This browser cannot read aloud.");return;}
+  speechSynthesis.cancel();
+  document.querySelectorAll(".frase.leyendo").forEach(function(x){x.classList.remove("leyendo");});
+  cola=spans.slice();
+  (function sig(){
+    var s=cola.shift(); if(!s)return;
+    var u=new SpeechSynthesisUtterance(s.textContent);
+    if(voz)u.voice=voz; u.lang="es-ES"; u.rate=0.9;
+    s.classList.add("leyendo");
+    u.onend=function(){s.classList.remove("leyendo");setTimeout(sig,350);};
+    u.onerror=function(){s.classList.remove("leyendo");};
+    speechSynthesis.speak(u);
+  })();
+}
+/* ═════════ generic activity logic: reads CFG ═════════ */
+var TEXTOS=CFG.textos, A=CFG.A||[], B=CFG.B||[], C=CFG.C||[], D=CFG.D||[], T=CFG.T||null;
+TEXTOS.forEach(function(Tx){
+  var caja=el("div",{class:"lectura"});
+  caja.appendChild(el("div",{class:"meta-lectura"},"Texto "+Tx.t.split(" · ")[0]+" · click a sentence to hear it"));
+  caja.appendChild(el("h2",{style:"margin-bottom:10px"},Tx.t.split(" · ").slice(1).join(" · ")));
+  var p=el("p"), spans=[];
+  Tx.f.forEach(function(fr){
+    var html=esc(fr).replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g,function(_,w,g){return '<span class="gloss" tabindex="0" title="'+g+'" data-g="'+g+'">'+w+'</span>';});
+    var s=el("span",{class:"frase",html:html,role:"button",tabindex:"0"});
+    s.addEventListener("click",function(ev){ if(ev.target.classList.contains("gloss"))return; hablar([s]); });
+    spans.push(s); p.appendChild(s); p.appendChild(document.createTextNode(" "));
+  });
+  caja.appendChild(p);
+  caja.appendChild(el("div",{class:"btn-row no-print"},
+    el("button",{class:"btn small ghost",type:"button",onclick:function(){hablar(spans);}},"🔊 Escuchar el texto"),
+    el("button",{class:"btn small ghost",type:"button",onclick:function(){if("speechSynthesis" in window)speechSynthesis.cancel();}},"■ Parar")));
+  $("#textos").appendChild(caja);
+});
+document.addEventListener("click",function(e){
+  var g=e.target.closest&&e.target.closest(".gloss");
+  document.querySelectorAll(".gloss.abierta").forEach(function(x){if(x!==g)x.classList.remove("abierta");});
+  if(g)g.classList.toggle("abierta");
+});
+(CFG.glosario||[]).forEach(function(g){$("#glosario").appendChild(el("div",{class:"lex-row"},el("b",null,g[0]),el("span",{class:"def"},g[1])));});
+
+var estado={A:{},B:{},C:null,D:null,T:null,pA:0,pB:0,ensayoInfo:"",tradInfo:""};
+function banco(id,lista){var b=$(id);lista.slice().sort(function(){return Math.random()-.5;}).forEach(function(w){b.appendChild(el("span",{class:"chip"},w));});}
+
+/* A */
+(function(){var c=$("#secA");
+ A.forEach(function(it,i){
+  var box=el("div",{class:"q"}),fb=el("div",{class:"fb"}),bs=[];
+  box.appendChild(el("div",{class:"q-num"},"A"+(i+1)));
+  box.appendChild(el("div",{class:"q-text"},it.t));
+  var ops=el("div",{class:"opts"});
+  [["V","Verdadero"],["F","Falso"],["NM","No se menciona"]].forEach(function(o){
+    var b=el("button",{class:"opt",type:"button"},o[1]);
+    b.addEventListener("click",function(){
+      if(estado.A[i]!=null)return; estado.A[i]=o[0]; bs.forEach(function(x){x.disabled=true;});
+      var good=o[0]===it.r; b.classList.add(good?"good":"bad");
+      if(!good)bs.forEach(function(x,j){if(["V","F","NM"][j]===it.r)x.classList.add("good");});
+      fb.className="fb show "+(good?"good":"bad"); fb.innerHTML=(good?"<b>Correct.</b> ":"<b>Not quite.</b> ")+esc(it.x);
+      actualizar();
+    });
+    bs.push(b); ops.appendChild(b);
+  });
+  box.appendChild(ops); box.appendChild(fb); c.appendChild(box);
+ });})();
+
+/* B */
+(function(){var c=$("#secB");
+ B.forEach(function(it,i){
+  var box=el("div",{class:"q"}),ta=el("textarea",{class:"typed",rows:"3",id:"b"+i,placeholder:"Responde en español…"}),fb=el("div",{class:"fb"});
+  it._inp=ta;
+  box.appendChild(el("div",{class:"q-num"},"B"+(i+1)+" · 2 points"));
+  box.appendChild(el("div",{class:"q-text"},it.q));
+  box.appendChild(ta);
+  box.appendChild(el("div",{class:"btn-row"},el("button",{class:"btn small",type:"button",onclick:function(){
+    var v=ta.value.toLowerCase(), pts=0, lineas=[];
+    if(v.trim().split(/\s+/).length<5){fb.className="fb show bad";fb.innerHTML="<b>Write a full answer first</b> — at least one complete sentence.";return;}
+    it.k.forEach(function(k){var ok=new RegExp(k.re,"i").test(v); if(ok)pts++; lineas.push((ok?"✓ ":"✗ ")+esc(k.n));});
+    estado.B[i]=pts;
+    fb.className="fb show "+(pts===2?"good":"info");
+    fb.innerHTML="<b>"+pts+"/2 key ideas found.</b><br>"+lineas.join("<br>")+"<br><br><b>Model answer:</b> <i>"+esc(it.m)+"</i>";
+    actualizar();
+  }},"Comprobar")));
+  box.appendChild(fb); c.appendChild(box);
+ });})();
+
+/* C */
+banco("#bancoC",CFG.bancoC||[]);
+(function(){var c=$("#secC");
+ C.forEach(function(it,i){c.appendChild(el("div",{class:"linea"},el("span",{class:"q-num"},"C"+(i+1)+" "),it.a,el("input",{class:"hueco",id:"c"+i,autocomplete:"off","aria-label":"C"+(i+1)}),it.b));});})();
+$("#btnC").addEventListener("click",function(){
+  var ok=0,fall=[];
+  C.forEach(function(it,i){var inp=$("#c"+i),v=exact(inp.value),good=it.r.indexOf(v)>=0;
+    inp.classList.remove("good","bad"); inp.classList.add(good?"good":"bad"); if(good)ok++; else fall.push("C"+(i+1)+": "+it.r[0]);});
+  estado.C=ok; var fb=$("#fbC");
+  fb.className="fb show "+(ok===C.length?"good":"info");
+  fb.innerHTML=ok===C.length?"<b>All correct.</b>":"<b>"+ok+" of "+C.length+" correct.</b> Answers: "+esc(fall.join(" · "))+".";
+  actualizar();
+});
+
+/* D — select items (o) or typed items (r) */
+(function(){var c=$("#secD");
+ D.forEach(function(it,i){
+  var ctl= it.o ? el("select",{class:"typed sel",id:"d"+i,"aria-label":"D"+(i+1)},el("option",{value:""},"…"),it.o.map(function(o,j){return el("option",{value:String(j)},o);}))
+                : el("input",{class:"hueco",id:"d"+i,autocomplete:"off","aria-label":"D"+(i+1),placeholder:it.h||""});
+  c.appendChild(el("div",{class:"linea"},el("span",{class:"q-num"},"D"+(i+1)+" "),it.a,ctl,it.b,el("div",{class:"fb",id:"fd"+i})));});})();
+function dOk(it,i){var v=$("#d"+i).value; if(it.o) return v!==""&&+v===it.r; return it.r.map(exact).indexOf(exact(v))>=0;}
+function dAns(it){return it.o?it.o[it.r]:it.r[0];}
+$("#btnD").addEventListener("click",function(){
+  var ok=0;
+  D.forEach(function(it,i){var s=$("#d"+i),f=$("#fd"+i);
+    if(!String(s.value).trim()){f.className="fb";return;}
+    var good=dOk(it,i); if(good)ok++;
+    s.classList.remove("good","bad"); s.classList.add(good?"good":"bad");
+    f.className="fb show "+(good?"good":"bad"); f.innerHTML=(good?"✓ ":"✗ <b>"+esc(dAns(it))+"</b> — ")+esc(it.x);});
+  estado.D=ok; var fb=$("#fbD");
+  fb.className="fb show "+(ok===D.length?"good":"info");
+  fb.innerHTML="<b>"+ok+" of "+D.length+" correct.</b> "+(CFG.reglaD||"");
+  actualizar();
+});
+
+/* E · traducción */
+if(T){
+ $("#btnT").addEventListener("click",function(){
+  var v=$("#trad").value.toLowerCase().replace(/\s+/g," "), fb=$("#fbT"), ok=0, L=[];
+  if(v.trim().split(" ").length<12){fb.className="fb show bad";fb.innerHTML="<b>Translate the whole passage first.</b>";return;}
+  T.claves.forEach(function(k){var g=new RegExp(k.re,"i").test(v); if(g)ok++; L.push((g?"✓ ":"✗ ")+esc(k.n));});
+  estado.T=ok; estado.tradInfo=L.join("\n");
+  fb.className="fb show "+(ok===T.claves.length?"good":"info");
+  fb.innerHTML="<b>"+ok+" of "+T.claves.length+" key structures found</b> (other correct wordings exist — compare with the model).<br>"+L.join("<br>")+"<br><br><b>Model:</b> <i>"+esc(T.modelo)+"</i>";
+  actualizar();
+ });
+}
+
+/* F · redacción */
+var ensayo=$("#ensayo");
+function palabras(t){return t.trim().split(/\s+/).filter(function(w){return w.length;}).length;}
+ensayo.addEventListener("input",function(){var n=palabras(ensayo.value),w=$("#wc");w.textContent=n+" palabras";w.className="wc"+(n>=90&&n<=140?" ok":"");});
+var CONECT=["sin embargo","por un lado","por otro lado","además","en cambio","mientras que","aunque","por tanto","no obstante","en primer lugar","en conclusión","dado que","ya que","por eso","es decir","a pesar de","por lo tanto","así que"];
+var SUBJ=/(^|[^a-záéíóúñ])(que|ojalá|aunque|si|como si|cuando)\s+(\S+\s+){0,5}?(\S+(iera|ieran|ara|aran|uera|ueran|iese|iesen|ase|asen)|hubiera|hubieran|sea|sean|haya|hayan|tenga|tengan|pueda|puedan|esté|estén|vuelva|vuelvan|olvide|olviden|conozca|conozcan|sepa|sepan|exista|existan|estudie|estudien|recuerde|recuerden|olvide|olviden|entienda|entiendan|siga|sigan|gane|ganen|cambie|cambien|mejore|mejoren|ayude|ayuden|luche|luchen|muestre|muestren|demuestre|demuestren|reconozca|reconozcan|pida|pidan|haga|hagan|diga|digan|vaya|vayan|venga|vengan|quiera|quieran|deba|deban|conozca|conozcan|sepa|sepan|vuelva|vuelvan|acepte|acepten|supere|superen|cierre|cierren|abra|abran|repita|repitan)(?=[\s.,;:!?]|$)/gi;
+$("#btnE").addEventListener("click",function(){
+  var t=ensayo.value, tl=t.toLowerCase(), n=palabras(t), fb=$("#fbE"), L=[];
+  if(n<20){fb.className="fb show bad";fb.innerHTML="<b>Write your paragraph first</b> — aim for 90–140 words.";return;}
+  L.push((n>=90&&n<=140?"✓ ":"✗ ")+n+" words"+(n<90?" — develop your argument further.":n>140?" — cut to the strongest points.":"."));
+  var con=CONECT.filter(function(c){return tl.indexOf(c)>=0;});
+  L.push((con.length>=2?"✓ ":"✗ ")+"Connectives: "+(con.length?esc(con.join(", ")):"none found")+(con.length<2?" — add at least two (sin embargo, por un lado…).":""));
+  var sub=(t.match(SUBJ)||[]).length;
+  L.push((sub>=2?"✓ ":"✗ ")+"Subjunctives spotted: about "+sub+(sub<2?" — "+(CFG.F.pistaSubj||"try no creo que…, si + imperfect subjunctive…"):"")+" (an automatic check: re-read them yourself).");
+  var dato=new RegExp(CFG.F.datoRe,"i").test(tl);
+  L.push((dato?"✓ ":"✗ ")+"A precise fact from the texts (date, name, figure)"+(dato?"":" — e.g. "+CFG.F.datoEj));
+  var lex=(CFG.F.lex||[]).filter(function(w){return tl.indexOf(w)>=0;});
+  L.push((lex.length>=3?"✓ ":"✗ ")+"Topic vocabulary: "+(lex.length?esc(lex.join(", ")):"none from the texts")+".");
+  (CFG.F.retos||[]).forEach(function(r){var g=new RegExp(r.re,"i").test(tl); L.push((g?"✓ ":"○ ")+"Reto: "+r.n);});
+  estado.ensayoInfo=L.join("\n");
+  fb.className="fb show info"; fb.innerHTML="<b>Checklist</b><br>"+L.join("<br>");
+});
+$("#btnModelo").addEventListener("click",function(){var m=$("#modelo");m.className="fb show info";m.innerHTML="<b>Model:</b><br><i>"+esc(CFG.F.modelo)+"</i>";});
+
+/* resultados */
+function cuenta(o){var n=0;for(var k in o)n++;return n;}
+function actualizar(){
+  estado.pA=0; A.forEach(function(it,i){if(estado.A[i]===it.r)estado.pA++;});
+  estado.pB=0; for(var k in estado.B)estado.pB+=estado.B[k];
+  $("#kA").textContent=cuenta(estado.A)?estado.pA+"/"+A.length:"–";
+  $("#kB").textContent=cuenta(estado.B)?estado.pB+"/"+(B.length*2):"–";
+  $("#kC").textContent=estado.C!=null?estado.C+"/"+C.length:"–";
+  $("#kD").textContent=estado.D!=null?estado.D+"/"+D.length:"–";
+  if(T)$("#kT").textContent=estado.T!=null?estado.T+"/"+T.claves.length:"–";
+  function fila(nom,p,m,hecho){var pc=hecho?Math.round(100*p/m):0;
+    return '<div class="dom"><span>'+nom+'</span><div class="bar"><i class="'+(pc>=80?"":pc>=50?"warn":"low")+'" style="width:'+pc+'%"></i></div><b>'+(hecho?pc+" %":"–")+'</b></div>';}
+  var gm=D.length+(T?T.claves.length:0);
+  $("#dominio").innerHTML="<p class='hint' style='margin:0 0 6px'>How much you have mastered:</p>"+
+    fila("Content (A, B)",estado.pA+estado.pB,A.length+B.length*2,cuenta(estado.A)||cuenta(estado.B))+
+    fila("Vocabulary (C)",estado.C||0,C.length,estado.C!=null)+
+    fila("Grammar"+(T?" (D, E)":" (D)"),(estado.D||0)+(estado.T||0),gm,estado.D!=null||estado.T!=null);
+}
+actualizar();
+/* ═════════ teclado flotante ═════════ */
+var ACENTOS=["á","é","í","ó","ú","ñ","ü","¡","¿"],padTarget=null;
+var pad=el("div",{class:"accent-pad hidden",role:"toolbar","aria-label":"Spanish accents"});
+ACENTOS.forEach(function(ch){
+  var b=el("button",{type:"button",tabindex:"-1"},ch);
+  b.addEventListener("mousedown",function(ev){ev.preventDefault();});
+  b.addEventListener("click",function(){ if(!padTarget)return;
+    var st=padTarget.selectionStart,en=padTarget.selectionEnd;
+    padTarget.value=padTarget.value.slice(0,st)+ch+padTarget.value.slice(en);
+    padTarget.selectionStart=padTarget.selectionEnd=st+ch.length;
+    padTarget.dispatchEvent(new Event("input",{bubbles:true})); padTarget.focus(); });
+  pad.appendChild(b);
+});
+var cerrar=el("button",{type:"button",class:"cerrar",tabindex:"-1","aria-label":"Hide"},"✕");
+cerrar.addEventListener("mousedown",function(ev){ev.preventDefault();});
+cerrar.addEventListener("click",function(){pad.classList.add("hidden");document.body.classList.remove("pad-on");});
+pad.appendChild(cerrar); document.body.appendChild(pad);
+document.addEventListener("focusin",function(e){
+  var t=e.target; if(t.matches&&t.matches("input.typed,input.hueco,textarea.typed")&&t.id!=="nombre"){padTarget=t;pad.classList.remove("hidden");document.body.classList.add("pad-on");}
+});
+
+/* descarga */
+$("#btnDescargar").addEventListener("click",function(){
+  var nombre=$("#nombre").value.trim()||"(no name)", f=new Date(), L=[];
+  L.push("A-LEVEL SPANISH · BBA — "+CFG.tag+" · "+CFG.titulo);
+  L.push("Student: "+nombre);
+  L.push("Date: "+f.toLocaleDateString("en-GB")+" "+f.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}));
+  L.push("");
+  L.push("SCORES   A: "+$("#kA").textContent+"   B: "+$("#kB").textContent+"   C: "+$("#kC").textContent+"   D: "+$("#kD").textContent+(T?"   E: "+$("#kT").textContent:""));
+  L.push("  "+$("#dominio").innerText.replace(/\n+/g,"  ").replace("How much you have mastered:","Mastered:"));
+  L.push("");
+  L.push("A · TRUE / FALSE / NOT MENTIONED");
+  var NOM={V:"verdadero",F:"falso",NM:"no se menciona"};
+  A.forEach(function(it,i){var d=estado.A[i];L.push("  A"+(i+1)+". "+it.t+" — "+(d?NOM[d]:"—")+(d&&d!==it.r?"  (correct: "+NOM[it.r]+")":d?"  ✓":""));});
+  L.push("");
+  L.push("B · COMPREHENSION");
+  B.forEach(function(it,i){L.push("  B"+(i+1)+". "+it.q);L.push("      "+(it._inp.value.trim()||"—"));L.push("      key ideas: "+(estado.B[i]!=null?estado.B[i]+"/2":"not checked"));L.push("      model: "+it.m);});
+  L.push("");
+  L.push("C · VOCABULARY");
+  C.forEach(function(it,i){var v=$("#c"+i).value.trim();L.push("  C"+(i+1)+". "+it.a+"["+(v||"—")+"]"+it.b+(it.r.indexOf(exact(v))>=0?"  ✓":"  (→ "+it.r[0]+")"));});
+  L.push("");
+  L.push("D · GRAMMAR");
+  D.forEach(function(it,i){var v=$("#d"+i).value, sh=it.o?(v!==""?it.o[+v]:"—"):(v.trim()||"—");L.push("  D"+(i+1)+". "+it.a+"["+sh+"]"+it.b+(dOk(it,i)?"  ✓":"  (→ "+dAns(it)+")"));});
+  if(T){L.push("");L.push("E · TRANSLATION");L.push($("#trad").value.trim()||"—");if(estado.tradInfo){L.push("Key structures:");L.push(estado.tradInfo);}L.push("Model: "+T.modelo);}
+  L.push("");
+  L.push("WRITING ("+palabras(ensayo.value)+" words)");
+  L.push(ensayo.value.trim()||"—");
+  if(estado.ensayoInfo){L.push("");L.push("Checklist:");L.push(estado.ensayoInfo);}
+  var blob=new Blob([L.join("\n")],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url; a.download="Guerra_desde_fuera_"+nombre.replace(/[^\wáéíóúñÁÉÍÓÚÑ]+/g,"_")+".txt";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function(){URL.revokeObjectURL(url);},1500);
+});
+$("#btnReiniciar").addEventListener("click",function(){ if(confirm("Clear all your answers and start again?")) location.reload(); });
+})();
+</script>
+<script>window.BBA_KIT = {check:false, name:false, download:false};</script>
 <script src="bba-kit-es.js" defer></script>
 <script src="bba-send-strip.js" defer></script>
-<script>/* BBA progress hookup: counter + saved score for the hub tile (Oct 2026) */
+<script>/* BBA progress hookup: counter + saved score for the hub tile */
 window.BBA_HOOKED=true;
 window.addEventListener("load",function(){
   if(!window.BBAMeter)return;
   var NAMEISH=/(^|[-_\s])(name|nom|nombre|prenom|apellido|student|eleve|alumno|candidate)([-_\s]|$)/i;
-  function bbaFields(scope){
-    var root=(scope&&document.querySelector(scope))||document.body, groups={}, list=[];
-    Array.prototype.forEach.call(root.querySelectorAll("input,select,textarea"),function(e){
+  function bbaFields(){
+    var groups={},list=[];
+    Array.prototype.forEach.call(document.body.querySelectorAll("input,select,textarea"),function(e){
       var t=(e.type||"").toLowerCase();
-      if(e.closest("#bba-kit,#bba-howto,.bba-meter,#bba-resume")) return;
-      if(["hidden","button","submit","reset","file","range","color","search"].indexOf(t)>=0||e.disabled||e.readOnly) return;
-      if(NAMEISH.test(e.id||"")||NAMEISH.test(e.name||"")||NAMEISH.test(e.placeholder||"")) return;
-      if(t==="radio"||t==="checkbox"){ var k=t+":"+(e.name||e.id||Math.random()); if(!groups[k]){groups[k]=[];list.push(groups[k]);} groups[k].push(e); }
+      if(e.closest("#bba-kit,#bba-howto,.bba-meter,#bba-resume"))return;
+      if(["hidden","button","submit","reset","file","range","color","search"].indexOf(t)>=0||e.disabled||e.readOnly)return;
+      if(NAMEISH.test(e.id||"")||NAMEISH.test(e.name||"")||NAMEISH.test(e.placeholder||""))return;
+      if(t==="radio"||t==="checkbox"){var k=t+":"+(e.name||e.id);if(!groups[k]){groups[k]=[];list.push(groups[k]);}groups[k].push(e);}
       else list.push([e]);
     });
     return list;
   }
-  function bbaFilled(g){ var e=g[0], t=(e.type||"").toLowerCase();
-    if(t==="radio"||t==="checkbox") return g.some(function(x){return x.checked;});
-    if(e.tagName==="SELECT") return e.selectedIndex>0;
-    return !!String(e.value||"").trim(); }
-
-  var OKC=/(^|[\s_-])(correct|right|ok|bien|is-correct|success|good|acierto|juste|valid)([\s_-]|$)/i,
-      BADC=/(^|[\s_-])(incorrect|wrong|bad|error|mal|is-wrong|fallo|faux|invalid|almost|near|partial)([\s_-]|$)/i;
-  function green(el){ var cs=getComputedStyle(el), c=(cs.borderTopColor||"")+" "+(cs.backgroundColor||"");
-    var m=(cs.borderTopColor||"").match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/); if(!m) return false;
-    var r=+m[1],g=+m[2],b=+m[3]; return g>120&&g>r+40&&g>b+10; }
-  function verdict(g){ var e=g[0], t=(e.type||"").toLowerCase(), nodes=[];
-    if(t==="radio"||t==="checkbox"){ var ch=g.filter(function(x){return x.checked;})[0]; if(!ch) return 0; nodes=[ch, ch.parentElement, ch.closest("label")]; }
-    else nodes=[e];
-    var ok=false,bad=false; nodes.forEach(function(n){ if(!n) return; var cl=n.className&&typeof n.className==="string"?n.className:""; if(BADC.test(cl)) bad=true; else if(OKC.test(cl)) ok=true; });
-    if(!ok&&!bad&&t!=="radio"&&t!=="checkbox"&&e.tagName!=="TEXTAREA"&&green(e)) ok=true;
-    return bad?-1:(ok?1:0); }
-  var marked=false, lastSig="", INIT=new Map(), CHECKED=false;
-  document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.closest("button,input[type=button],input[type=submit],a.btn,.btn");
-    if(b&&!b.closest("#bba-kit")&&/v[ée]rifi|verifica|check|corrig|correg|comprob|valid|submit|soumet|[ée]valu|score|puntuaci|r[ée]sultat|resultado|terminer|finish/i.test(b.textContent||b.value||"")){ CHECKED=true; setTimeout(calc,400); } },true);
-  var RSEL=null||'[id*="score" i],[class*="score" i],[id*="result" i],[class*="result" i],[id*="puntu" i],[class*="puntu" i],[id*="acierto" i],[id*="total" i]';
-  function resultEls(){ return Array.prototype.filter.call(document.querySelectorAll(RSEL),function(e){ return !e.closest("#bba-kit,.bba-meter,.bba-strip,#bba-howto")&&!/(^|\s)bba-/.test(e.className||""); }); }
-  resultEls().forEach(function(e){ INIT.set(e,(e.textContent||"").replace(/\s+/g," ")); });
-  function pageMark(){ var best=null; resultEls().forEach(function(e){ if(best) return; var tx=(e.textContent||"").replace(/\s+/g," ");
-      if(tx.length>160||(tx===INIT.get(e)&&!CHECKED)) return; if(e.offsetParent===null&&getComputedStyle(e).position!=="fixed") return;
-      var m=tx.match(/(\d+(?:[.,]\d+)?)\s*\/\s*(\d+(?:[.,]\d+)?)/); if(!m) return; var x=parseFloat(m[1].replace(",",".")), y=parseFloat(m[2].replace(",","."));
-      if(y>0&&x<=y) best={s:x,m:y}; }); return best; }
-  function calc(){ var L=bbaFields(null); if(!L.length) return;
-    var a=0,c=0,anyMark=false; L.forEach(function(g){ if(bbaFilled(g)) a++; var v=verdict(g); if(v){ anyMark=true; if(v>0) c++; } });
-    if(anyMark) marked=true;
-    var pm=pageMark(), sig=a+"/"+c+"/"+L.length+"/"+(pm?pm.s+"/"+pm.m:""); var rec=(sig!==lastSig); lastSig=sig;
-    if(pm){ BBAMeter.points(a, L.length, pm.s, pm.m, {record:rec&&a>0}); return; }
-    BBAMeter.set(a, marked?c:null, L.length, {record:rec&&a>0}); }
-  var t=null, sched=function(){ clearTimeout(t); t=setTimeout(calc,120); };
-  new MutationObserver(function(ms){ for(var i=0;i<ms.length;i++){ var n=ms[i].target; if(n.closest&&n.closest("#bba-kit,.bba-meter")) continue; sched(); return; } })
-    .observe(document.body,{subtree:true,attributes:true,attributeFilter:["class","style"],childList:true,characterData:true});
-  ["input","change"].forEach(function(ev){ document.addEventListener(ev,function(e){ if(!(e.target.closest&&e.target.closest("#bba-kit"))) sched(); }); });
-  calc();
+  function filled(g){var e=g[0];if(e.tagName==="SELECT")return e.selectedIndex>0;return !!String(e.value||"").trim();}
+  var IDS=["kA","kB","kC","kD","kT"],any=false;
+  function calc(rec){var s=0,m=0;IDS.forEach(function(id){var e=document.getElementById(id),t=e?(e.textContent||""):"";var k=t.match(/(\d+(?:[.,]\d+)?)\s*\/\s*(\d+)/);if(k){s+=parseFloat(k[1].replace(",","."));m+=+k[2];}});
+    /* buttons-only questions (chart, A) count as answered when clicked */
+    var L=bbaFields(),a=L.filter(filled).length, extra=document.querySelectorAll("#secA .q").length;
+    var resp=document.querySelectorAll("#secA .fb.show").length;
+    if(s>0)any=true;
+    BBAMeter.points(a+resp,L.length+extra,any?s:null,any?m:null,{record:!!rec});}
+  var mo=new MutationObserver(function(){clearTimeout(mo.t);mo.t=setTimeout(function(){calc(true);},60);});
+  IDS.forEach(function(id){var e=document.getElementById(id);if(e)mo.observe(e,{childList:true,characterData:true,subtree:true});});
+  ["input","change","click"].forEach(function(ev){document.addEventListener(ev,function(e){if(!(e.target.closest&&e.target.closest("#bba-kit")))setTimeout(function(){calc(false);},0);});});
+  calc(false);
 });
 </script>
 </body>
