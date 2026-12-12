@@ -59,6 +59,7 @@ textarea.open-ta:focus{border-color:#7F77DD}
 .word-chip{font-size:14px;padding:4px 12px;background:#fff;border:0.5px solid rgba(0,0,0,.15);border-radius:20px;color:#1a1a18}
 .word-chip.used{opacity:.35;text-decoration:line-through}
 </style>
+<style id="bba-onepad">.kbd{display:none!important}</style>
 </head>
 <body>
 <div class="app" id="app">
@@ -440,7 +441,8 @@ function downloadBlob(){
 render();
   </script>
 <script>window.BBA_KIT = {check:false, name:false};</script>
-  <script src="bba-kit-es.js" defer></script>
+  <script>window.BBA_KIT=Object.assign(window.BBA_KIT||{},{pad:true});</script>
+<script src="bba-kit-es.js" defer></script>
 <script src="bba-send-strip.js" defer></script>
 <script>/* BBA progress hookup: counter + saved score for the hub tile (Oct 2026) */
 window.BBA_HOOKED=true;
@@ -452,5 +454,7 @@ window.addEventListener("load",function(){
   report();
 });
 </script>
+<script>/* no name screen (Dec 2026): the activity opens straight away; the name is optional, in the bar at the bottom */
+window.addEventListener("load",function(){try{startActivity()}catch(e){}});</script>
 </body>
 </html>

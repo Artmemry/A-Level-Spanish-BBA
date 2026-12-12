@@ -832,7 +832,6 @@ function showScreen(id) {
 // ══════════════════════════════════════════════════════════════════
 function goToUnits() {
   const n = document.getElementById('nameInput').value.trim();
-  if (!n) { document.getElementById('nameInput').focus(); return; }
   studentName = n;
   buildUnitGrid();
   showScreen('units');
@@ -1239,5 +1238,7 @@ window.addEventListener("load",function(){
   report();
 });
 </script>
+<script>/* no name screen (Dec 2026): the activity opens straight away; the name is optional, in the bar at the bottom */
+window.addEventListener("load",function(){try{goToUnits()}catch(e){}});</script>
 </body>
 </html>

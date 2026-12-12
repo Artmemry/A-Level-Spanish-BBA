@@ -796,11 +796,10 @@ function goHome() {
 function goToThemes() {
   if (!studentName) {
     const n = document.getElementById('studentName').value.trim();
-    if (!n) { document.getElementById('studentName').focus(); return; }
     studentName = n;
   }
   document.getElementById('greetingMsg').textContent =
-    "Hola, " + studentName + " — ¿qué unidad vas a practicar hoy?";
+    (studentName ? "Hola, " + studentName + " — " : "") + "¿Qué unidad vas a practicar hoy?";
   renderGrid();
   show('screen2');
 }
@@ -880,5 +879,7 @@ document.getElementById('studentName').addEventListener('keydown', e => {
 <script>window.BBA_KIT = {name:false};</script>
 <script src="bba-kit-es.js" defer></script>
 <script src="bba-send-strip.js" defer></script>
+<script>/* no name screen (Dec 2026): the activity opens straight away; the name is optional, in the bar at the bottom */
+window.addEventListener("load",function(){try{goToThemes()}catch(e){}});</script>
 </body>
 </html>

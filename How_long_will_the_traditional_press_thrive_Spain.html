@@ -91,6 +91,9 @@
   .progress-fill{height:100%;background:linear-gradient(90deg,#b91c1c,#f87171);border-radius:99px;transition:.5s}
   @media(max-width:600px){.syn-word{min-width:130px}}
 </style>
+<style id="bba-onepad">#accentKb,#kbToggle{display:none!important}</style>
+<script>window.BBA_SKIN={"hide": ["#accentKb", "#kbToggle"]};</script>
+<script src="bba-legacy-skin.js" defer></script>
 </head>
 <body>
 
@@ -778,7 +781,10 @@ function downloadResults(){
 }
 </script>
 <script>window.BBA_KIT = {check:false, download:false, name:false};</script>
+<script>window.BBA_KIT=Object.assign(window.BBA_KIT||{},{pad:true});</script>
 <script src="bba-kit-es.js" defer></script>
 <script src="bba-send-strip.js" defer></script>
+<script>/* no name screen (Dec 2026): the activity opens straight away; the name is optional, in the bar at the bottom */
+window.addEventListener("load",function(){try{startActivities()}catch(e){}});</script>
 </body>
 </html>
