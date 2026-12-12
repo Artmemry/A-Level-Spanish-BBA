@@ -60,6 +60,10 @@ var OPT   = window.BBA_KIT || {};
 var ON    = function(k){ return OPT[k] !== false; };
 var TRIES = (typeof OPT.tries === "number") ? OPT.tries : 2;
 
+/* v3.2 — content mode is the default: accents, articles and small slips
+   never stop a student who knows the answer. Grammar, accuracy and
+   translation pages opt out with window.BBA_KIT = {strict:true}. */
+var LENIENT = !(OPT.strict === true || OPT.lenient === false);
 var LANG  = "es";                 // switches the shared engine onto the Spanish accent rules
 var PAD   = ["á", "é", "í", "ó", "ú", "ü", "ñ", "¿", "¡", "«", "»"];
 var PADUP = ["Á", "É", "Í", "Ó", "Ú", "Ü", "Ñ", "¿", "¡", "«", "»"];
@@ -73,6 +77,7 @@ var T = {
   "accOk": "An accent is missing or extra. No penalty here, but correct it.",
   "accGram": "This accent changes the word or the tense: it has to be written exactly.",
   "typo": "Small typing slip accepted: the ending is right.",
+  "close": "Accepted: the right word, with a small slip. Check the spelling.",
   "wrong": "Not yet.", "blank": "No answer yet.",
   "exact": "exact", "accSlip": "accent slips", "typoSlip": "typing slips", "wrongN": "wrong", "blankN": "blank",
   "nameFirst": "Downloaded without a name. Type your name in the name box and download again before you hand it in.",
@@ -134,21 +139,29 @@ function keep(s){                        // lowercase + tidy, accents KEPT
       .replace(/[’‘`´]/g,"'").replace(/[«»“”"]/g,"")
       .replace(/[.,;:!?¿¡()\[\]]/g,"").replace(/\s+/g," ").trim();
 }
+/* v3.2 — Damerau–Levenshtein (optimal string alignment): swapping two
+   neighbouring letters ("marhce") is ONE slip, not two. */
 function lev(a,b){
   if(a===b) return 0;
-  var m=a.length,n=b.length,i,j,prev,tmp,row=[];
+  var m=a.length,n=b.length,i,j,d=[];
   if(!m) return n; if(!n) return m;
-  for(j=0;j<=n;j++) row[j]=j;
+  for(i=0;i<=m;i++){ d[i]=[i]; }
+  for(j=0;j<=n;j++){ d[0][j]=j; }
   for(i=1;i<=m;i++){
-    prev=row[0]; row[0]=i;
     for(j=1;j<=n;j++){
-      tmp=row[j];
-      row[j]=Math.min(row[j]+1, row[j-1]+1, prev+(a.charAt(i-1)===b.charAt(j-1)?0:1));
-      prev=tmp;
+      var c=(a.charAt(i-1)===b.charAt(j-1))?0:1;
+      d[i][j]=Math.min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1]+c);
+      if(i>1&&j>1&&a.charAt(i-1)===b.charAt(j-2)&&a.charAt(i-2)===b.charAt(j-1)) d[i][j]=Math.min(d[i][j], d[i-2][j-2]+1);
     }
   }
-  return row[n];
+  return d[m][n];
 }
+/* How many slips a word of this length may carry: none under 4 letters,
+   one up to 7, two from 8 letters on. */
+function slipAllowance(len){ return len<4 ? 0 : (len<8 ? 1 : 2); }
+/* Leading articles and determiners, on normalised text. */
+var ARTS = /^(le |la |les |l'|un |une |des |du |de la |de l'|de |d'|au |aux |sa |son |ses |leur |leurs |ce |cet |cette |ces |el |los |las |lo |unos |unas |del |al |su |sus )/;
+function stripArt(s){ var t=s, k=0; while(ARTS.test(t) && k<2){ t=t.replace(ARTS,""); k++; } return t.trim(); }
 /* An accent that carries grammar or changes the word must be exact.
    One that is merely decorative costs no mark in the Edexcel scheme. */
 function accentIsGrammatical(given, want){
@@ -164,7 +177,8 @@ function accentIsGrammatical(given, want){
   }
   return false;
 }
-/* One slip inside a long word is tolerated; the ending never is. */
+/* Strict mode (grammar drills): slips inside a word are tolerated, scaled
+   to its length, but the ending — where the grammar lives — must be exact. */
 function typoOnly(g,w){
   var A=g.split(" "), B=w.split(" "), i, a, b;
   if(A.length!==B.length) return false;
@@ -172,12 +186,26 @@ function typoOnly(g,w){
   for(i=0;i<A.length;i++){
     a=A[i]; b=B[i];
     if(a===b) continue;
-    if(b.length<5) return false;
+    if(b.length<4) return false;
     if(a.slice(-2)!==b.slice(-2)) return false;
-    if(lev(a.slice(0,-2), b.slice(0,-2))>1) return false;
-    if(++slips>1) return false;
+    if(lev(a,b)>slipAllowance(b.length)) return false;
+    slips++;
   }
-  return slips===1;
+  return slips>0 && slips<=Math.max(1, Math.floor(B.length/2));
+}
+/* Content mode (window.BBA_KIT.lenient): comprehension, not spelling, is
+   being tested. Articles are ignored, and a slip anywhere in a word —
+   ending included (plural, gender) — is accepted within the allowance. */
+function typoLoose(g,w){
+  var A=g.split(" "), B=w.split(" "), i, a, b, slips=0;
+  if(A.length!==B.length) return false;
+  for(i=0;i<A.length;i++){
+    a=A[i]; b=B[i];
+    if(a===b) continue;
+    if(lev(a,b)>slipAllowance(Math.max(b.length,4))) return false;
+    slips++;
+  }
+  return slips>0;
 }
 /* ------------------------------------------------------------- marking */
 /* Variants are written "a | b" or "a // b". Some older pages use "a,b" —
@@ -197,10 +225,15 @@ function judge(given, expected){
     if (!keep(given)) return {code:"empty", note:T.blank, want:wants[0]};
     if (keep(given)===keep(w))  return {code:"ok",   note:T.right, want:w};
     if (norm(given)===norm(w)){
-      if (accentIsGrammatical(given,w)) { best = {code:"no", note:T.accGram, want:w}; continue; }
+      if (!LENIENT && accentIsGrammatical(given,w)) { best = {code:"no", note:T.accGram, want:w}; continue; }
       return {code:"accent", note:T.accOk, want:w};
     }
-    if (typoOnly(norm(given), norm(w))) { if(best.code!=="accent") best={code:"typo", note:T.typo, want:w}; }
+    if (typoOnly(norm(given), norm(w))) { if(best.code!=="accent") best={code:"typo", note:T.typo, want:w}; continue; }
+    if (LENIENT){
+      var g2=stripArt(norm(given)), w2=stripArt(norm(w));
+      if (g2 && g2===w2) return (stripArt(keep(given))===stripArt(keep(w))) ? {code:"ok", note:T.right, want:w} : {code:"accent", note:T.accOk, want:w};
+      if (g2 && typoLoose(g2,w2) && best.code!=="accent") best={code:"typo", note:T.close, want:w};
+    }
   }
   return best;
 }
