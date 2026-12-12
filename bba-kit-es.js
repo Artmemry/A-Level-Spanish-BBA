@@ -18,6 +18,7 @@
      · spoken feedback          aria-live, so marking is announced
      · score hand-off           real scores stored for the hub to read
      · no duplicate pads        the kit's pad hides if the page has its own
+   v3.1 (12 Dec 2026): one accent pad and one name box per page — see the end of the file.
    v3.0 (11 Dec 2026): the download is a one-side Word revision sheet
      (bba-docx.js): what to revise first with the reasons, the answers not
      yet found, key language, the texts in one line, a model answer. Pages
@@ -597,7 +598,7 @@ function build(){
   /* The kit's pad steps aside when the page already has one of its own. */
   var ownPad = !!document.querySelector(
     "#accentPad,#padToggle,#padtoggle,#pad,#teclado,#clavier,#keyboard,#accentKeyboard,#virtualKeyboard,.accent-pad,.accent-row,#accent-row-primary,.accent-key,.accent-btn,.btn-accent,.accent-keyboard,.accent-buttons,.keyboard,.keyboard-btn,.keyboard-keys,.floating-keyboard,[data-accent-pad]");
-  var wantPad = (OPT.pad === true) || (ON("pad") && !ownPad);
+  var wantPad = (OPT.pad === true) || ON("pad");   /* v3.1: the bar's pad always shows; a page's own pad is hidden below */
 
   var pad=document.createElement("div"); pad.className="pad";
   var up=false, keys=[];
@@ -1692,4 +1693,95 @@ function meterRecordPts(answered, prevAnswered, score, max){
     all[f] = rec; localStorage.setItem("bba-scores", JSON.stringify(all)); MREC.started = true;
   }catch(e){}
 }
+})();
+
+/* =====================================================================
+   v3.1 (12 Dec 2026) — one of each.
+   · one accent pad: the bar's keys stay; a page's own pad (floating or
+     inline) and its show/hide button are hidden
+   · one name box: the bar's name box stays; a page's own name box is
+     hidden and filled from the bar, so pages that read it still work
+   Pages that switch the bar's pad or name box off (pad:false / name:false)
+   keep their own.
+   ===================================================================== */
+(function () {
+  "use strict";
+  var OPT = window.BBA_KIT || {};
+  var ACC = /^[éèêëàâîïôûùçœáíóúñü¿¡ÉÈÊËÀÂÎÏÔÛÙÇŒÁÍÓÚÑÜ«»]$/;
+  var TOGGLE = /^\W*(accents?|clavier( des accents)?|clavier fran[cç]ais|teclado|acentos( espa[ñn]oles)?|keyboard|french accents|spanish accents)\W*$/i;
+  var NAMEISH = /(^|[-_\s])(name|nom|nombre|prenom|prénom|apellido)([-_\s]|$)|^nom$|^sname$|student-?name|name-?input|input-name|candidate-?name|house-?name/i;
+  function out(el) { return !el.closest("#bba-kit,#bba-howto,#bba-resume,[data-bba-keep]"); }
+  function vis(el) { return el.offsetWidth > 0 || el.offsetHeight > 0; }
+  function hide(el, why) { if (el && !el.dataset.bbaOne) { el.dataset.bbaOne = why; el.style.setProperty("display", "none", "important"); } }
+
+  function onePad() {
+    if (OPT.pad === false || !document.querySelector("#bba-kit .pad")) return;
+    var keys = Array.prototype.filter.call(document.querySelectorAll("button,span,a,div,td,kbd"), function (b) {
+      return out(b) && b.children.length === 0 && ACC.test((b.textContent || "").trim()) && vis(b);
+    });
+    var done = [];
+    keys.forEach(function (k) {
+      if (done.some(function (d) { return d.contains(k); })) return;
+      var c = k.parentElement, n = 0;
+      while (c && c !== document.body) {
+        n = Array.prototype.filter.call(keys, function (x) { return c.contains(x); }).length;
+        if (n >= 4) break;
+        c = c.parentElement;
+      }
+      if (!c || c === document.body || n < 4) return;
+      if (c.querySelector("input,textarea,select") && !/pad|kb|key|clav|tecl|accent/i.test(c.id + " " + c.className)) return;   /* not a pad: a question block */
+      var t = c, up = 0;                                    /* a floating pad: hide its whole panel */
+      for (var p = c; p && p !== document.body && up < 4; p = p.parentElement, up++) {
+        if (getComputedStyle(p).position === "fixed") {
+          var other = Array.prototype.some.call(p.querySelectorAll("button,a,input,select,textarea"), function (x) {
+            return !c.contains(x) && !TOGGLE.test((x.textContent || "").replace(/[⌨️🔤⌨]/g, "").trim()) && !/^[-–×✕▾▴+]$|^$/.test((x.textContent || "").trim()); });
+          t = other ? c : p;                                /* a bar with other controls: hide only the keys */
+          break;
+        }
+      }
+      hide(t, "pad"); done.push(t);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("button,a,div[onclick],span[onclick]"), function (b) {
+      if (!out(b)) return;
+      var tx = (b.textContent || "").trim(), lab = (b.getAttribute("aria-label") || b.title || "").trim();
+      if ((tx.length < 30 && TOGGLE.test(tx.replace(/[⌨️🔤⌨]/g, "").trim())) || (tx.length <= 2 && TOGGLE.test(lab))) hide(b, "pad toggle");
+    });
+  }
+
+  function oneName() {
+    if (OPT.name === false) return;
+    var kn = document.querySelector("#bba-kit input.nm"); if (!kn) return;
+    Array.prototype.forEach.call(document.querySelectorAll("input[type=text],input:not([type])"), function (el) {
+      if (!out(el) || el.dataset.bbaOne) return;
+      if (el.hasAttribute("data-answer") || el.hasAttribute("data-a") || el.hasAttribute("data-ans") || el.hasAttribute("data-correct") || el.hasAttribute("data-model")) return;   /* an answer box, not a name box */
+      var key = (el.id || "") + " " + (el.name || "");
+      var ph = el.placeholder || "";
+      if (!(NAMEISH.test(key) || /votre nom|your name|tu nombre|nom et pr|nombre y apellido|prénom|first name|full name/i.test(ph))) return;
+      if (el.closest("form") && el.closest("form").querySelectorAll("input,textarea,select").length > 1) return;
+      var w = el;                                           /* hide the row that holds only this box and its label */
+      while (w.parentElement && w.parentElement !== document.body &&
+             w.parentElement.querySelectorAll("input,textarea,select").length === 1 &&
+             (w.parentElement.textContent || "").trim().length < 220 &&
+             !w.parentElement.querySelector("h1,h2,h3")) w = w.parentElement;
+      el.dataset.bbaOne = "name";
+      w.style.setProperty("display", "none", "important");
+      var sync = function () { el.value = kn.value.trim(); el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); };
+      if (!el.value) sync(); else if (!kn.value) { kn.value = el.value; kn.dispatchEvent(new Event("input", { bubbles: true })); }
+      kn.addEventListener("input", sync);
+    });
+  }
+
+  function readyText() {      /* pages whose answers are checked by the page itself: the bar does not promise a check button */
+    var m = document.querySelector("#bba-kit .msg");
+    if (OPT.check === false && m && /Check my answers/.test(m.textContent) && !document.querySelector("#bba-kit .chk:not([style*=none])"))
+      m.innerHTML = "<b>1</b> Do the activity on the page. <b>2</b> <b>Download my revision sheet</b> saves a Word file with your answers, the key language and the model answers — with your name on it to hand in. Your work is saved on this device as you go.";
+  }
+  function run() { try { onePad(); } catch (e) {} try { oneName(); } catch (e) {} try { readyText(); } catch (e) {} }
+  function start() {
+    var n = 0, t = setInterval(function () { if (document.getElementById("bba-kit") || ++n > 40) { clearInterval(t); run(); setTimeout(run, 800); setTimeout(run, 2500); } }, 100);
+    var timer = null;
+    new MutationObserver(function () { clearTimeout(timer); timer = setTimeout(run, 300); })
+      .observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

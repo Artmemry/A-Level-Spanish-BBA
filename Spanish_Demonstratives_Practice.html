@@ -143,6 +143,7 @@ footer.site{max-width:940px;margin:0 auto;padding:8px 20px 30px;font-family:var(
 @media print{.dock,button{display:none!important}body{background:#fff;padding-bottom:0!important}
   section.task{break-inside:avoid;box-shadow:none}}
 </style>
+<style id="bba-onebar">.dock{display:none!important}</style>
 </head>
 <body>
 <header class="top"><div class="top-in">
@@ -619,7 +620,7 @@ function boot(){
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",boot); else boot();
 })();
 </script>
-<script>window.BBA_KIT = {check:false, download:false};</script>
+<script>window.BBA_KIT = {};   /* Dec 2026: the shared bar now marks and downloads; the old dock is hidden */</script>
 <script src="bba-kit-es.js" defer></script>
 <script src="bba-send-strip.js" defer></script>
 <script>/* BBA progress hookup: counter + saved score for the hub tile (Oct 2026) */
@@ -678,5 +679,7 @@ window.addEventListener("load",function(){
   calc();
 });
 </script>
+<script>/* one bar (Dec 2026): the shared bar marks these boxes, so the page's old dock is hidden */
+document.querySelectorAll("[data-a]").forEach(function(e){ if(!e.hasAttribute("data-answer")) e.setAttribute("data-answer", e.getAttribute("data-a")); });</script>
 </body>
 </html>

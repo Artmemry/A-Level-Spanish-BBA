@@ -737,7 +737,7 @@ window.HOUSE = { noPad:true };
     var bar = document.createElement('div');
     bar.id = 'houseNameBar';
     bar.innerHTML =
-      '<label for="houseName">Tu nombre / Your name — necesario para descargar tu trabajo</label>' +
+      '<label for="houseName">Tu nombre / Your name (optional)</label>' +
       '<input type="text" id="houseName" placeholder="Nombre y apellido — p. ej. Lucía Martín" autocomplete="name" maxlength="60">' +
       '<div id="houseNameWarn">⚠ Escribe tu nombre antes de descargar: aparecerá en la cabecera del archivo.</div>';
     var host = document.querySelector('main, .page, .container, .wrap, body');
@@ -764,7 +764,7 @@ window.HOUSE = { noPad:true };
     if (!b || b.id === 'housePadToggle') return;
     var t = (b.textContent || '').toLowerCase();
     if (!/descarg|download|export|\.txt|\.pdf/.test(t)) return;
-    if (!studentName()) { e.preventDefault(); e.stopImmediatePropagation(); demandName(); }
+    /* name optional (Dec 2026) */
     else { var w = document.getElementById('houseNameWarn'); if (w) w.style.display = 'none'; }
   }, true);
 
@@ -831,7 +831,7 @@ window.HOUSE = { noPad:true };
 
     btn.addEventListener('click', function () {
       var name = studentName();
-      if (!name) { demandName(); return; }
+      if (!name) name = '(sin nombre)';
       var L = [], now = new Date();
       L.push((CFG.title || document.title).toUpperCase());
       L.push(''.padEnd(64, '='));

@@ -894,8 +894,7 @@ function csvCell(v){ return '"' + String(v === null || v === undefined ? '' : v)
 
 document.getElementById('dl').onclick = function(){
   var name = document.getElementById('student').value.trim();
-  if (!name){ alert('Please type your name at the top of the page first.');
-               document.getElementById('student').focus(); return; }
+  /* name optional (Dec 2026): no block */
   var total = results.reduce(function(s,r){ return s + r.mark; }, 0);
   var selfTotal = results.reduce(function(s,r){ return s + r.mark + (r.selfMark||0); }, 0);
   var flagged = results.filter(function(r){ return r.selfMark; }).length;

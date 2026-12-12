@@ -338,7 +338,7 @@ input[type=text].vin, .vin {
 <body>
 <header><h1>Unidad 12 — La Transición a la democracia (1975-1986)</h1><div class="meta">Guía de estudio y cuaderno de ejercicios A-Level · Edexcel Tema 4</div></header>
 <main>
-<div class="namebar"><label for="studentName">Tu nombre / Your name — necesario para descargar tu trabajo</label><input type="text" id="studentName" maxlength="60" autocomplete="name" placeholder="Nombre y apellido — p. ej. Lucía Martín"><div id="nameWarning">⚠ Escribe tu nombre antes de descargar: aparecerá en la cabecera del archivo.</div></div>
+<div class="namebar"><label for="studentName">Tu nombre / Your name (optional)</label><input type="text" id="studentName" maxlength="60" autocomplete="name" placeholder="Nombre y apellido — p. ej. Lucía Martín"><div id="nameWarning">⚠ Escribe tu nombre antes de descargar: aparecerá en la cabecera del archivo.</div></div>
 <div class="scorebar"><span class="pill">Aciertos: <b id="score">0</b> / 115</span><span class="pill">Hechos: <b id="done">0</b></span><progress id="prog" max="115" value="0"></progress><button class="btn primary" id="downloadBtn">📥 Descargar mi trabajo</button></div>
 <div class="tabs"><button class="tab active" data-tab="cron">Cronología</button><button class="tab" data-tab="conc">Conceptos</button><button class="tab" data-tab="pers">Personajes</button><button class="tab" data-tab="voc">Vocabulario</button><button class="tab" data-tab="prac">Práctica</button><button class="tab" data-tab="escr">Escritura</button><button class="tab" data-tab="ens">Ensayos</button><button class="tab" data-tab="res">Resumen</button></div>
 <div class="section active" data-tab="cron">
@@ -1280,12 +1280,7 @@ function studentName() { return (document.getElementById('studentName').value ||
 document.getElementById('downloadBtn').addEventListener('click', function () {
   var name = studentName();
   if (!name) {
-    document.getElementById('nameWarning').style.display = 'block';
-    var i = document.getElementById('studentName');
-    i.style.borderColor = '#922B21';
-    i.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    i.focus();
-    return;
+    name = '(sin nombre)';
   }
   document.getElementById('nameWarning').style.display = 'none';
   var L = [], now = new Date(), keys = Object.keys(SC), good = 0;

@@ -957,12 +957,7 @@ function construirInforme(){
 }
 
 document.getElementById('btnInforme').addEventListener('click',()=>{
-  if(!S.nombre){
-    campoNombre.focus();
-    campoNombre.scrollIntoView({block:'center'});
-    document.getElementById('notaGuardado').textContent='Escribe tu nombre antes de descargar: el informe lo lleva en la primera línea.';
-    return;
-  }
+  /* name optional (Dec 2026): no block */
   const blob = new Blob([construirInforme()],{type:'text/plain;charset=utf-8'});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
