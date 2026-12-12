@@ -241,7 +241,7 @@ function wItem(sec, id, n, Q){
     fb.className="fb ui show "+(k>=Q.points.length-1?"okb":"hint");
     fb.innerHTML='<span class="tag '+(k>=Q.points.length-1?"okt":"ht")+'">Comentarios</span>'+k+' of '+cv.length+' key points ('+words+' words).<ul class="check">'+cv.map(function(x){return '<li class="'+(x.ok?"on":"")+'">'+esc(x.label)+'</li>';}).join("")+'</ul><div class="why">The check looks for the key words of each point: a guide, not a mark.</div>'+(Q.model?'<details style="margin-top:8px"><summary>Una respuesta posible</summary><p style="margin:6px 0 0">'+fmt(Q.model)+'</p></details>':"");
   });
-  WRITES.push({sec:sec,q:Q.q,get:function(){return t.value.trim();}});
+  WRITES.push({sec:sec,q:Q.q,model:Q.model||"",points:Q.points||[],get:function(){return t.value.trim();}});
   return card;
 }
 var main=document.getElementById("main"), tabs=document.getElementById("tabs");
@@ -260,7 +260,7 @@ D.sections.forEach(function(sx, si){
     ITEMS.filter(function(it){return it.sec===id;}).forEach(function(it){ delete S.it[it.id]; }); save(); location.reload(); });
   l.appendChild(document.createTextNode(" ")); l.appendChild(rs);
   if(si<D.sections.length-1) r.appendChild(h("button",{"class":"b",type:"button","data-go":"s"+(si+2)},"Siguiente →"));
-  else { var dl=h("button",{"class":"b",type:"button"},"Descargar mis respuestas"); dl.addEventListener("click",download); r.appendChild(dl); }
+  else { var dl=h("button",{"class":"b",type:"button"},"Download my revision sheet (Word)"); dl.addEventListener("click",download); r.appendChild(dl); }
   f.appendChild(l); f.appendChild(r); s.appendChild(f);
   main.appendChild(s);
   var tb=h("button",{type:"button",role:"tab","data-go":id},esc(sx.tab)+' <span class="n"></span>'); tabs.appendChild(tb);
@@ -281,7 +281,24 @@ function publish(){
     all[f]=rec; localStorage.setItem("bba-scores",JSON.stringify(all)); S.pub=true; S.pubDone=T.done; save(); }catch(e){}
 }
 function studentName(){ var nm=document.querySelector("#bba-kit .nm"); var v=nm&&nm.value.trim(); if(!v){ try{ v=localStorage.getItem("bba-name")||""; }catch(e){} } return v||""; }
+/* the revision sheet (bba-kit v3): this page hands its own items to the kit */
+window.BBA_REVISION = function(){
+  var out = {items:[]};
+  SECS.forEach(function(s){ var h = s.el.querySelector("h2").textContent;
+    ITEMS.filter(function(it){return it.sec===s.id;}).forEach(function(it){ var st = it.state||{}, g = it.given(), typed = String(g||"").replace(/[\s|]/g,"") !== "", code;
+      if(st.st==="ok") code = "ok"; else if(st.st==="rev") code = "no";
+      else if(!typed) code = "empty";
+      else { var r = "no"; try{ r = it.res ? (function(x){ return x.every(function(v){return v==="ok";}) ? "ok" : x.every(function(v){return v==="ok"||v==="accent";}) ? "accent" : "no"; })(it.res()) : it.check(); }catch(e){} code = (r==="blank") ? "no" : r; }
+      out.items.push({h:h, q:it.q, a:typed?String(g).replace(/ \| /g," … "):"", want:String(it.ans||"").replace(/ \| /g," … "), why:it.why||"", code:code, tries: st.tries||1 }); });
+    WRITES.filter(function(w){return w.sec===s.id;}).forEach(function(w){ var txt = w.get(), cv = (txt && w.points && w.points.length) ? covered(w.points, txt) : [];
+      out.items.push({h:h, q:w.q, a:txt, open:true, model:w.model||"",
+        missing: cv.filter(function(x){return !x.ok;}).map(function(x){return x.label;}),
+        found: cv.filter(function(x){return x.ok;}).map(function(x){return x.label;}) }); });
+  });
+  return out;
+};
 function download(){
+  if(window.BBAKitDownload){ window.BBAKitDownload(); return; }
   var T=totals(), name=studentName(), L=[];
   L.push(D.dlhead); L.push("Nombre: "+(name||"(sin nombre)")); L.push("Fecha: "+new Date().toLocaleString("es-ES")); L.push("Puntos: "+T.sc+" / "+T.tot+"  ·  a la primera: "+T.first); L.push("");
   SECS.forEach(function(s){ L.push("== "+s.el.querySelector("h2").textContent+" ==");

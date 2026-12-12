@@ -18,6 +18,10 @@
      · spoken feedback          aria-live, so marking is announced
      · score hand-off           real scores stored for the hub to read
      · no duplicate pads        the kit's pad hides if the page has its own
+   v3.0 (11 Dec 2026): the download is a one-side Word revision sheet
+     (bba-docx.js): what to revise first with the reasons, the answers not
+     yet found, key language, the texts in one line, a model answer. Pages
+     with their own .txt/.csv download get it too. PDF only as fallback.
      · phone fixes              loads bba-mobile.css and bba-mobile.js
 
    It also speaks Spanish. The previous version's interface was in
@@ -60,10 +64,10 @@ var PAD   = ["á", "é", "í", "ó", "ú", "ü", "ñ", "¿", "¡", "«", "»"];
 var PADUP = ["Á", "É", "Í", "Ó", "Ú", "Ü", "Ñ", "¿", "¡", "«", "»"];
 
 var T = {
-  "name": "Your name", "nameTitle": "Your name goes on the PDF you download", "caps": "Capitals",
-  "check": "Check my answers", "download": "Download my work (PDF)",
+  "name": "Your name", "nameTitle": "Your name goes on the revision sheet you download", "caps": "Capitals",
+  "check": "Check my answers", "download": "Download my revision sheet (Word)",
   "hide": "Make this bar smaller",
-  "ready": "<b>1</b> Type your answers. <b>2</b> Press <b>Check my answers</b> to see what is right. <b>3</b> <b>Download my work</b> saves a PDF with your name on it to hand in. Your work is saved on this device as you go.",
+  "ready": "<b>1</b> Type your answers. <b>2</b> Press <b>Check my answers</b> to see what is right. <b>3</b> <b>Download my revision sheet</b> saves a Word file to keep: your corrections with the reasons, the key language, the texts and the model answers — with your name on it to hand in. Your work is saved on this device as you go.",
   "right": "Correct.",
   "accOk": "An accent is missing or extra. No penalty here, but correct it.",
   "accGram": "This accent changes the word or the tense: it has to be written exactly.",
@@ -71,10 +75,10 @@ var T = {
   "wrong": "Not yet.", "blank": "No answer yet.",
   "exact": "exact", "accSlip": "accent slips", "typoSlip": "typing slips", "wrongN": "wrong", "blankN": "blank",
   "nameFirst": "Downloaded without a name. Type your name in the name box and download again before you hand it in.",
-  "downloaded": "Downloaded: a PDF of your answers and marks. Hand that file in.",
+  "downloaded": "Downloaded: your revision sheet (Word). Keep it for revision — and hand it in if your teacher asks.",
   "noName": "(no name)",
   "noKeyTitle": "This page has no answer key.",
-  "noKey": "Your answers are saved as you wrote them. Download my work gives you a PDF of them for your teacher to mark.",
+  "noKey": "Your answers are saved as you wrote them. Download my revision sheet gives you a Word file with the texts, the key language and your answers.",
   "noKeyCsv": "This page has no answer key: to be marked by the teacher.",
   "hStudent": "Student", "hActivity": "Activity", "hLink": "Link", "hDate": "Date",
   "hScore": "Score", "hBreak": "Breakdown", "hReview": "To review",
@@ -1132,6 +1136,243 @@ function pdfReport(name, msg, F, R){
   doc.save((name?name+" - ":"")+title.replace(/[\\\/:*?"<>|]/g,"-")+" - "+stamp+".pdf");
   msg.innerHTML = name ? T.downloaded : "<b>"+T.nameFirst+"</b>"; say(name ? T.downloaded : T.nameFirst);
 }
+/* =========================================================  v3.0: REVISION SHEET */
+/* The download is a Word revision sheet the student keeps: what to revise
+   first (their answer, the right one and why), the key language of the page,
+   the full texts, the model answers, then everything they answered. The
+   teacher's check is one line at the top: name, date, score. PDF stays as
+   the fallback when bba-docx.js cannot load. */
+function loadDocx(cb){
+  if(window.BBADocx) return cb(true);
+  var s=document.createElement("script");
+  s.src = KITSRC ? KITSRC.replace(/[^\/?#]*([?#].*)?$/, "bba-docx.js") : "bba-docx.js";
+  s.onload=function(){ cb(!!window.BBADocx); };
+  s.onerror=function(){ cb(false); };
+  (document.head||document.documentElement).appendChild(s);
+}
+function cleanText(node){
+  var c = node.cloneNode(true);
+  Array.prototype.slice.call(c.querySelectorAll("button,script,style,audio,video,input,select,textarea,.no-print,.bba-tip,template,svg")).forEach(function(n){ n.remove(); });
+  Array.prototype.slice.call(c.querySelectorAll("br")).forEach(function(n){ n.replaceWith("\n"); });
+  Array.prototype.slice.call(c.querySelectorAll("p,li,div,h1,h2,h3,h4,h5,tr,blockquote")).forEach(function(n){ n.insertAdjacentText("afterend","\n"); });
+  return (c.textContent||"").replace(/[ \t ]+/g," ").replace(/ *\n */g,"\n").replace(/\n{3,}/g,"\n\n").trim();
+}
+function pageTexts(){
+  var sel = ".texte,.text,.lu,.reading,.passage,.extrait,.article,.document,.lecture,.source-text,.doc-text,.rule,.quote,.citation,blockquote,article";
+  var nodes = Array.prototype.filter.call(document.querySelectorAll(sel), function(n){
+    if(n.closest("#bba-kit")) return false;
+    if(n.querySelector("input,select,textarea")) return false;
+    var p = n.parentElement; while(p){ if(p.matches && p.matches(sel)) return false; p = p.parentElement; }
+    return (n.textContent||"").replace(/\s+/g," ").trim().length >= 80;
+  });
+  if(!nodes.length){
+    nodes = Array.prototype.filter.call(document.querySelectorAll("p"), function(n){
+      return !n.closest("#bba-kit") && !n.querySelector("input,select,textarea") && !/consigne|note|meta|q\b|hint|tip/.test(n.className||"")
+        && (n.textContent||"").replace(/\s+/g," ").trim().length >= 180; });
+  }
+  var hs = Array.prototype.filter.call(document.querySelectorAll("h2,h3,.lu-head"), function(h){ return !h.closest("#bba-kit"); });
+  return nodes.map(function(n){
+    var head = n.querySelector(".lu-head,h3,h4"); var h = head ? cleanText(head) : headingOf(n, hs);
+    var t = cleanText(n); if(head){ var ht = cleanText(head); if(t.indexOf(ht)===0) t = t.slice(ht.length).trim(); }
+    return {h:h, t:t};
+  });
+}
+function pageGlossary(){
+  var out = [], seen = {};
+  Array.prototype.forEach.call(document.querySelectorAll(".gloss,.glose,.gl,.glossed,abbr[title],[data-gloss],[data-tip],[data-def]"), function(n){
+    if(n.closest("#bba-kit")) return;
+    var term = (n.getAttribute("data-term") || n.childNodes[0] && n.childNodes[0].nodeType===3 && n.childNodes[0].nodeValue || n.textContent || "").replace(/\s+/g," ").trim();
+    var tip = n.querySelector(".tip,.def,.gloss-text,.bulle");
+    var def = (n.getAttribute("data-gloss") || n.getAttribute("data-def") || n.getAttribute("data-tip") || n.getAttribute("title") || (tip && tip.textContent) || "").replace(/\s+/g," ").trim();
+    if(tip && term.indexOf(tip.textContent.trim())>0) term = term.replace(tip.textContent.trim(),"").trim();
+    if(!term || !def || term.length > 80) return;
+    var k = norm(term); if(seen[k]) return; seen[k] = 1; out.push([term, def]);
+  });
+  return out;
+}
+function pageModels(){
+  return Array.prototype.map.call(document.querySelectorAll("template.modele,template.model,.modele-box,.model-answer,.modele"), function(n){
+    if(n.closest("#bba-kit")) return null;
+    var src = n.tagName==="TEMPLATE" ? (function(){ var d=document.createElement("div"); d.appendChild(n.content.cloneNode(true)); return d; })() : n;
+    var t = cleanText(src); if(t.length < 40) return null;
+    var hs = Array.prototype.filter.call(document.querySelectorAll("h2,h3"), function(h){ return !h.closest("#bba-kit"); });
+    return {h: headingOf(n, hs), t: t};
+  }).filter(Boolean);
+}
+/* a gap in a sentence with several gaps: the sentence, this gap shown as [ … ] */
+function gapQuestion(el){
+  var ty=(el.type||"").toLowerCase(); if(ty==="radio"||ty==="checkbox") return "";
+  var box = el.parentElement, hop = 0;
+  while(box && hop < 4 && box.querySelectorAll("input,select,textarea").length < 2){ box = box.parentElement; hop++; }
+  if(!box || box === document.body || box.querySelectorAll("input,select,textarea").length > 40) return "";
+  el.setAttribute("data-bba-here","1");
+  var c = box.cloneNode(true); el.removeAttribute("data-bba-here");
+  Array.prototype.slice.call(c.querySelectorAll("input,select,textarea")).forEach(function(i){
+    i.replaceWith(i.getAttribute("data-bba-here") ? " [ … ] " : " ___ "); });
+  var t = cleanText(c).replace(/\s+/g," ").trim();
+  if(t.length > 260){   /* a gapped paragraph: keep the sentence with this gap */
+    var ss = t.split(/(?<=[.!?…»])\s+(?=[A-ZÀ-ÖØ-Þ«])/), k;
+    for(k=0;k<ss.length;k++) if(ss[k].indexOf("[ … ]")>=0){ t = ss[k]; break; }
+  }
+  return (t.length >= 10 && t.length <= 400 && t.indexOf("[ … ]") >= 0) ? t : "";
+}
+function cleanHead(h){ return String(h||"").replace(/\s*\d+\s*\/\s*\d+\s*$/,"").replace(/\s*\(\d+\s*points?\)\s*$/i,"").trim(); }
+function docxReport(name, msg, F, R){
+  var D = null;
+  var title = (document.title||"Activity").trim();
+  var d = new Date(), p2=function(n){return (n<10?"0":"")+n;};
+  var stamp = d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());
+  var byKey = {}; if(R) R.rows.forEach(function(r){ if(r.key) byKey[r.key] = r; });
+  var hs = Array.prototype.filter.call(document.querySelectorAll("h2,h3"), function(h){ return !h.closest("#bba-kit"); });
+  var seenRadio = {}, items = [], nMarked=0, nRight=0, nOpen=0, nOpenDone=0;
+  F = F.slice().sort(function(a,b){ if(a.el===b.el) return 0; return (a.el.compareDocumentPosition(b.el) & 4) ? -1 : 1; });
+  F.forEach(function(f){
+    var el=f.el, ty=(el.type||"").toLowerCase();
+    if(/name|nom\b|nombre|student|eleve/i.test((el.id||"")+" "+(el.name||"")) && ty!=="radio" && ty!=="checkbox" && f.want==null && !f.open) return;
+    if(ty==="radio"){ if(seenRadio[el.name]) return; seenRadio[el.name]=1; }
+    if(ty==="checkbox" && f.want==null && !el.checked) return;
+    var it = {h:headingOf(el,hs), q:(gapQuestion(el)||questionOf(el)), a:String(f.value||"").trim(), kind:"plain", why:f.why||""};
+    if(ty==="checkbox"){ var lab=(el.closest("label")||el.parentNode); it.q += " [" + (lab.textContent||"").replace(/\s+/g," ").trim().slice(0,80) + "]"; }
+    if(f.want!=null){
+      var r = byKey[f.key] || {code: it.a ? "no" : "empty", want: variants(f.want)[0]};
+      it.kind="marked"; it.code=r.code; it.tries=r.tries; it.want=shownValue(el, r.want||variants(f.want)[0]);
+      it.a = (f.blank || r.code==="empty") ? "" : String(shownValue(el, f.value)||"").trim();
+      if(el.tagName==="SELECT" && (!el.value || (el.selectedIndex===0 && /^[—–\-\s]*(choisi|elige|escoge|choose|select|\?)/i.test(it.a)))) it.a = "";
+      nMarked++; if(r.code==="ok"||r.code==="accent"||r.code==="typo") nRight++;
+    } else if(f.open){
+      it.kind="open"; it.model=f.open.model||""; it.why=f.open.why||it.why; nOpen++;
+      if(it.a){ nOpenDone++; it.ideas=ideaScan(f.open, it.a); }
+    } else { it.a = String(shownValue(el, f.value)||"").trim(); }
+    items.push(it);
+  });
+  var HOOK = null; try{ if(typeof window.BBA_REVISION==="function") HOOK = window.BBA_REVISION(); }catch(e){ HOOK = null; }
+  if(HOOK && HOOK.items){
+    items = []; nMarked = 0; nRight = 0; nOpen = 0; nOpenDone = 0;
+    HOOK.items.forEach(function(x){
+      var it = {h:x.h||"", q:String(x.q||"").replace(/\*\*/g,""), a:String(x.a||"").trim(), why:x.why||""};
+      if(x.open){ it.kind="open"; it.model=x.model||""; nOpen++; if(it.a){ nOpenDone++; it.ideas=(x.missing||[]).map(function(m){return {label:m,hit:false};}).concat((x.found||[]).map(function(m){return {label:m,hit:true};})); } }
+      else { it.kind="marked"; it.want=x.want||""; it.code = x.code || (!it.a ? "empty" : x.ok ? "ok" : "no"); it.tries=x.tries||1; nMarked++; if(it.code==="ok"||it.code==="accent"||it.code==="typo") nRight++; }
+      items.push(it);
+    });
+  }
+  var GREEN="1D5A3A", RED="A5281B", GREY="6E6E6E", NAVY="14283F";
+  /* ONE side of A4: a line budget, dense tables, everything cut to fit */
+  var W = 10772, BUD = 86, used = 0;
+  var cut = function(t, n){ t = String(t||"").replace(/\s+/g," ").trim(); return t.length > n ? t.slice(0, n-1).replace(/\s+\S*$/,"")+"…" : t; };
+  var lines = function(t, chars){ return Math.max(1, Math.ceil(String(t||"").length / chars)); };
+  var head = function(t){ D.p([{t:t, b:1, color:NAVY, size:9.5}], {before:70, after:10, keepNext:true}); used += 1.4; };
+  D = window.BBADocx.create({size:8.5, margin:567, line:228});
+  var score = [];
+  if(nMarked) score.push(nRight+" / "+nMarked+" correct");
+  if(nOpen) score.push(nOpenDone+" / "+nOpen+" written");
+  D.p([{t:cut(title,95), b:1, size:12, color:NAVY}, {t:"   "+(name||"Name: ……………")+"  ·  "+stamp+(score.length?"  ·  "+score.join("  ·  "):""), size:8.5, color:GREY}], {after:20}); used += 2;
+  items.forEach(function(it){ it.h = cleanHead(it.h); });
+  var blank = items.filter(function(it){ return !it.a && (it.kind==="marked" || it.kind==="open"); });
+  var weak = items.filter(function(it){ return blank.indexOf(it) < 0 && ((it.kind==="marked" && it.code!=="ok") || (it.kind==="marked" && it.tries>1) || (it.kind==="open" && it.ideas && it.ideas.some(function(i){return !i.hit;}))); });
+  var good = items.filter(function(it){ return blank.indexOf(it) < 0 && weak.indexOf(it) < 0 && it.a; });
+  /* a page with its own engine: its own report (caught at download) gives the marking */
+  var PR = String(window.__bbaPageReport||""); window.__bbaPageReport = "";
+  if(!nMarked && !nOpen && PR){
+    if(/^\s*[{\[]/.test(PR)) PR = "";
+    var NEG = /✘|✗|❌|✖|×|à revoir|a revisar|incorrect|wrong|faux|fausse|erreur|error|mal\b|expected|attendu|correct answer|bonne réponse|respuesta correcta|solution|corrigé|corrección|→/i;
+    var blocks = PR.replace(/\r/g,"").split(/\n\s*\n+/).map(function(b){ return b.split("\n").map(function(l){ return l.replace(/^[=\-_#*\s]+$/,"").trim(); }).filter(Boolean).join("  ·  "); }).filter(function(b){ return b.length > 3; });
+    var bad = blocks.filter(function(b){ return NEG.test(b); });
+    var headB = blocks.slice(0, 1);
+    head("1 · Revise these first — your marking from this page" + (bad.length ? " ("+bad.length+")" : ""));
+    var room1 = Math.floor(BUD*0.5) - used, out1 = 0;
+    (bad.length ? bad : blocks.slice(1)).forEach(function(b){ if(room1 <= 0) return; var t = cut(b, 300); D.p(t, {after:6, size:8.5}); var l = lines(t, 135); room1 -= l; used += l; out1++; });
+    var rest = (bad.length ? bad : blocks.slice(1)).length - out1;
+    if(rest > 0){ D.p("+ "+rest+" more on the page.", {size:8, color:GREY, after:10}); used += 1; }
+    if(headB.length){ D.p(cut(headB[0], 200), {size:8, color:GREY, after:10}); used += 1; }
+  }
+  /* 1 · revise first: question | you wrote | answer — why */
+  var marked = weak.filter(function(it){ return it.kind==="marked"; }), opens = weak.filter(function(it){ return it.kind==="open"; });
+  if(nMarked || nOpen) head("1 · Revise these first" + (weak.length ? " ("+weak.length+")" : " — nothing: all right first time"));
+  else if(!PR){
+    var typed = items.filter(function(it){ return it.a; });
+    if(typed.length){ head("1 · Your answers — check them against the page");
+      var tr = []; typed.slice(0, 14).forEach(function(it, i){ if(i) tr.push({t:"  ·  ", color:GREY}); tr.push({t:cut(it.q, 70)+" → "}, {t:cut(it.a, 60), b:1}); });
+      D.p(tr, {after:10}); used += Math.min(14, typed.length) * 0.7; }
+  }
+  if(marked.length){
+    var rows = [["Question","You wrote","Answer — why"]], shown = 0; used += 1;
+    for(var k=0;k<marked.length;k++){
+      var it = marked[k], q = cut(it.q, 120), a = it.code==="ok" ? "right on 2nd try" : cut(it.a||"—", 45), w = it.want + (it.why ? " — " + cut(it.why, 110) : "");
+      var h = Math.max(lines(q, 52), lines(a, 22), lines(w, 46));
+      if(used + h > BUD*0.55 && shown) break;
+      rows.push([q, [{t:a, color: it.code==="ok" ? GREEN : RED}], [{t:it.want, b:1, color:GREEN}].concat(it.why ? [{t:" — "+cut(it.why,110), color:GREY}] : [])]);
+      used += h; shown++;
+    }
+    D.table(rows, {head:true, widths:[46,18,36], size:8.5, total:W});
+    if(shown < marked.length) { D.p("+ "+(marked.length-shown)+" more: use Check my answers on the page to see them.", {size:8, color:GREY, after:10}); used += 1; }
+  }
+  opens.slice(0,1).forEach(function(it){
+    var miss = it.ideas.filter(function(i){return !i.hit;}).map(function(i){return i.label;});
+    D.p([{t:cut(it.q,110)+"  ", b:1}, {t:"Still missing: ", color:GREY}, {t:miss.join(" ; "), color:RED}], {after:10}); used += 2;
+  });
+  /* 2 · not answered: the answers, inline */
+  if(blank.length){
+    var bl = blank.filter(function(it){ return it.kind==="marked"; }).map(function(it){ return [{t:cut(it.q.replace(/^\s*\d+\s*[.)·]\s*/,""), 60)+" → "}, {t:cut(it.want,110), b:1}]; });
+    if(bl.length){
+      head("2 · Not answered yet — cover the answers, try from memory");
+      var runs = [], len = 0, room = Math.max(3, Math.min(10, BUD*0.68 - used)) * 135, n2 = 0;
+      for(var b2=0;b2<bl.length;b2++){ var t2 = bl[b2][0].t + bl[b2][1].t; if(len + t2.length > room && n2) break; if(n2) runs.push({t:"  ·  ", color:GREY}); runs.push(bl[b2][0], bl[b2][1]); len += t2.length + 5; n2++; }
+      if(n2 < bl.length) runs.push({t:"  (+ "+(bl.length-n2)+" more)", color:GREY});
+      D.p(runs, {after:10}); used += Math.ceil(len/135);
+    }
+  }
+  /* 3 · key language: term = meaning, inline */
+  var gl = pageGlossary();
+  if(gl.length){
+    head("3 · Key language");
+    var gr = [], gl2 = 0, groom = Math.max(3, Math.min(9, BUD*0.82 - used)) * 135, gn = 0;
+    for(var g=0; g<gl.length; g++){ var gt = gl[g][0]+" = "+cut(gl[g][1],60); if(gl2 + gt.length > groom && gn) break; if(gn) gr.push({t:"  ·  ", color:GREY}); gr.push({t:gl[g][0], b:1}, " = "+cut(gl[g][1],60)); gl2 += gt.length+5; gn++; }
+    D.p(gr, {after:10}); used += Math.ceil(gl2/135);
+  }
+  /* 4 · the texts in one line each */
+  var tx = pageTexts();
+  if(tx.length && used < BUD - 6){
+    head("4 · The texts in one line each — reread them on the page");
+    tx.slice(0, Math.min(tx.length, Math.floor((BUD - used - 3)/1.6))).forEach(function(t){
+      var first = (t.t.split(/(?<=[.!?…])\s+/)[0]||"");
+      D.p([{t:cut(t.h,70)+": ", b:1}, cut(first, 200)], {after:10}); used += lines(t.h + first, 135);
+    });
+  }
+  /* 5 · one model answer */
+  var md = opens.concat(items.filter(function(it){ return it.kind==="open" && it.model && opens.indexOf(it)<0; }))[0];
+  if(md && md.model && used < BUD - 4){
+    head("5 · Model answer");
+    var room5 = Math.max(200, (BUD - used - 2) * 130);
+    D.p([{t:cut(md.model, room5), color:GREEN}], {after:10}); used += lines(md.model, 135);
+  }
+  if(good.length && used < BUD - 1) D.p("Right first time: "+good.length+" answer"+(good.length>1?"s":"")+".  "+location.href.split("?")[0].split("/").pop(), {size:7.5, color:GREY, before:40, after:0});
+  D.save((name?name+" - ":"")+title.replace(/[\\\/:*?"<>|]/g,"-")+" - revision - "+stamp+".docx");
+  msg.innerHTML = name ? T.downloaded : "<b>"+T.nameFirst+"</b>"; say(name ? T.downloaded : T.nameFirst);
+}
+window.BBAKitDownload = function(){
+  var nm = document.querySelector("#bba-kit .nm"), m = document.querySelector("#bba-kit .msg") || document.createElement("div");
+  var v = nm && nm.value.trim(); if(!v){ try{ v = localStorage.getItem("bba-name")||""; }catch(e){} }
+  download(v||"", m);
+};
+/* Pages with their own "download my answers" button (.txt / .csv) now give
+   the revision sheet instead: their old file is caught at the moment it is
+   clicked, so those pages need no edit. Teacher exports are left alone. */
+(function(){ try{
+  var orig = HTMLAnchorElement.prototype.click;
+  HTMLAnchorElement.prototype.click = function(){
+    try{
+      if(!this.__bbaOK && this.download && /^blob:/.test(this.href||"") && /\.(txt|csv)$/i.test(this.download)
+         && !/cohort|roster|teacher|profe|class|groupe|grupo/i.test(this.download) && window.BBAKitDownload){
+        var self = this;   /* keep what the page wrote: its own marking goes on the sheet */
+        fetch(self.href).then(function(r){ return r.text(); }).catch(function(){ return ""; }).then(function(txt){
+          window.__bbaPageReport = txt || ""; try{ URL.revokeObjectURL(self.href); }catch(e){}
+          window.BBAKitDownload(); });
+        return;
+      }
+    }catch(e){}
+    return orig.apply(this, arguments);
+  };
+}catch(e){} })();
 function download(name, msg){
   if(!name){   /* the page's own name box counts too */
     try{ var own = Array.prototype.filter.call(document.querySelectorAll("input[type=text],input:not([type])"), function(e){
@@ -1141,9 +1382,12 @@ function download(name, msg){
   var F = fields();
   var R = LAST_RESULT;
   if(!R && F.__withAnswers) R = check(msg);
-  loadPdf(function(ok){
-    if(!ok){ downloadCsv(name, msg); return; }
-    try{ pdfReport(name, msg, F, R); }catch(e){ downloadCsv(name, msg); }
+  loadDocx(function(okD){
+    if(okD){ try{ docxReport(name, msg, F, R); return; }catch(e){ if(window.console) console.error(e); } }
+    loadPdf(function(ok){
+      if(!ok){ downloadCsv(name, msg); return; }
+      try{ pdfReport(name, msg, F, R); }catch(e){ downloadCsv(name, msg); }
+    });
   });
 }
 /* ------------------------------------------------------------ download */
@@ -1190,7 +1434,7 @@ function downloadCsv(name, msg){
   var a=document.createElement("a");
   a.href=URL.createObjectURL(blob);
   a.download=(name?name+" - ":"")+title+" - "+stamp+".csv";
-  document.body.appendChild(a); a.click();
+  a.__bbaOK = true; document.body.appendChild(a); a.click();
   setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },0);
   if(!name){ msg.innerHTML="<b>"+T.nameFirst+"</b>"; say(T.nameFirst); }
 }
