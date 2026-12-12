@@ -1,313 +1,150 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Spanish Writing Accuracy Bootcamp</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 20px; max-width: 900px; background: #f7f7f7; }
-        .question { margin-bottom: 15px; padding: 10px; background: #fff; border-radius: 5px; }
-        .result { margin-top: 30px; border-top: 2px solid #ccc; padding-top: 20px; background: white; }
-        .hidden { display: none; }
-        input[type="text"] { width: 320px; padding: 5px; margin-left: 10px; }
-        .correct { border: 2px solid green; background: #eaffea; }
-        .incorrect { border: 2px solid red; background: #ffeaea; }
-        .feedback { display: inline-block; margin-left: 10px; font-weight: bold; }
-        button { padding: 10px 15px; font-size: 16px; margin-top: 20px; background: #007bff; color: white; border: none; border-radius: 5px; }
-        button:hover { background: #0056b3; }
-        label { display: inline-block; width: 240px; }
-        .progress { text-align: center; font-size: 1.2em; margin-bottom: 20px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Precisión escrita — Volver y La casa de Bernarda Alba</title>
+<style>
+  :root{--paper:#FBFAF6;--card:#fff;--ink:#1A2440;--soft:#4A5570;--bleu:#2B4C9B;--pale:#EDF1FA;--accent:#C60B1E;--line:#E5E2D8}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:17px;line-height:1.75;padding:24px 16px 150px}
+  .wrap{max-width:880px;margin:0 auto}
+  h1{font-size:1.7rem;margin:0 0 4px;color:var(--bleu)}
+  .sub{color:var(--soft);margin:0 0 18px}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:22px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:22px}
+  h2{font-size:1.2rem;color:var(--bleu);margin:0 0 4px}
+  .focus{font-size:.95rem;color:var(--soft);margin:0 0 10px}
+  .rule{background:var(--pale);border-left:4px solid var(--bleu);padding:8px 12px;border-radius:0 6px 6px 0;font-size:.95rem;margin:0 0 12px}
+  .bank{border:1px dashed var(--bleu);border-radius:6px;padding:6px 12px;margin:0 0 12px;font-size:.95rem}
+  .bank b{color:var(--bleu)}
+  p.txt{margin:0 0 10px}
+  input.g{font:inherit;font-size:.98em;border:none;border-bottom:2px solid var(--bleu);background:#F6F8FD;padding:1px 6px;width:9.5em;text-align:center;color:var(--ink);border-radius:3px 3px 0 0}
+  input.g.s{width:6em} input.g.xs{width:4em}
+  input.g:focus{outline:2px solid #9DB3E6;background:#fff}
+  .hint{color:var(--soft);font-size:.9em}
+  p.txt .bba-tip{display:inline!important;margin:0 4px 0 2px!important;font-size:.82em!important;line-height:1.4;background:#F3F6FB;padding:1px 6px!important;border-radius:4px}
+  .defi{border:2px dashed var(--accent);border-radius:10px;padding:14px 18px;background:#FDF7F8}
+  .defi h2{color:var(--accent)}
+  textarea{width:100%;font:inherit;border:1.5px solid var(--line);border-radius:6px;padding:10px;min-height:120px;background:#fff;color:inherit}
+</style>
 </head>
 <body>
+<div class="wrap">
+  <h1>Precisión escrita — Volver y La casa de Bernarda Alba</h1>
+  <p class="sub">Paper 2 accuracy bootcamp · the slips that cost marks in essays, practised on the two works</p>
 
-<h1>Spanish Writing Accuracy Bootcamp</h1>
-<p>Fill each box. Press Enter to check a box, or click "Check All". Immediate feedback. At the end, print or download your errors for revision.</p>
-<div class="progress" id="progress">Loading questions...</div>
-<div id="quiz"></div>
-<button onclick="submitAnswers()">Check All</button>
-<button onclick="resetQuiz()">Try Again</button>
+  <div class="intro">
+    Six short texts about <em>Volver</em> and <em>La casa de Bernarda Alba</em>. Each one trains one family of errors that examiners see again and again.
+    Type the missing words and press <b>Return</b> to check a box, or <b>Check my answers</b> in the bar at the bottom for all of them: you get a clue first and the answer only after a second try, with the reason.
+    The verb, adjective or English meaning to use is given in brackets just before each box. The accent keys are in the bar.
+  </div>
 
-<div id="result" class="result hidden">
-    <h2>Results</h2>
-    <p id="score"></p>
-    <h3>Incorrect Answers</h3>
-    <ul id="errors"></ul>
-    <button onclick="window.print()">Print / Save as PDF</button>
+  <!-- 1 -->
+  <section>
+    <h2>1. Pretérito o imperfecto</h2>
+    <p class="focus">Volver — what happens, and what was going on</p>
+    <div class="rule">The <b>imperfect</b> sets the scene and describes what used to happen or was going on; the <b>preterite</b> moves the story forward with completed actions.</div>
+    <p class="txt">Raimunda <span class="hint">(vivir)</span> <input class="g" data-answer="vivía" data-why="background situation: imperfect, vivía."> en un barrio obrero de Madrid con su marido Paco y su hija Paula, que
+      <span class="hint">(ser)</span> <input class="g" data-answer="era" data-why="description in the past: imperfect, era."> todavía una adolescente.
+      Una noche, Paco <span class="hint">(intentar)</span> <input class="g" data-answer="intentó" data-why="one completed action that moves the plot: preterite, intentó."> abusar de Paula, y ella lo
+      <span class="hint">(matar)</span> <input class="g" data-answer="mató" data-why="completed action: preterite, mató."> con un cuchillo.
+      Cuando Raimunda <span class="hint">(volver)</span> <input class="g" data-answer="volvió" data-why="a single event (coming home) interrupting the scene: preterite, volvió."> a casa, el cuerpo
+      <span class="hint">(estar)</span> <input class="g" data-answer="estaba" data-why="describes the state she found: imperfect, estaba."> en el suelo de la cocina.</p>
+    <p class="txt">Raimunda <span class="hint">(esconder)</span> <input class="g" data-answer="escondió" data-why="completed action: preterite, escondió."> el cadáver en el congelador del restaurante de su vecino Emilio, que
+      <span class="hint">(estar)</span> <input class="g" data-answer="estaba" data-why="the restaurant was closed at that time: background state, imperfect, estaba."> cerrado.
+      Mientras ella <span class="hint">(cocinar)</span> <input class="g" data-answer="cocinaba" data-why="mientras + an action in progress: imperfect, cocinaba."> para un equipo de rodaje, su hermana Sole
+      <span class="hint">(descubrir)</span> <input class="g" data-answer="descubrió" data-why="a sudden completed event: preterite, descubrió."> que su madre Irene, a quien todos
+      <span class="hint">(creer)</span> <input class="g" data-answer="creían" data-why="what everyone believed (a state over time): imperfect, creían."> muerta en un incendio, estaba viva.</p>
+  </section>
+
+  <!-- 2 -->
+  <section>
+    <h2>2. Ser o estar</h2>
+    <p class="focus">La casa de Bernarda Alba — characters, places, states</p>
+    <div class="rule"><b>Ser</b>: identity, nature, origin, time, and the passive (ser + participle). <b>Estar</b>: location, temporary states, and the result of an action (estar + participle). Some adjectives change meaning: <em>ser listo</em> (clever) / <em>estar listo</em> (ready).</div>
+    <p class="txt">Bernarda <span class="hint">(ser/estar)</span> <input class="g s" data-answer="es" data-why="her nature, what she is: ser."> una mujer autoritaria que impone ocho años de luto a sus cinco hijas.
+      La casa <span class="hint">(ser/estar)</span> <input class="g s" data-answer="está" data-why="location: estar (la casa está en un pueblo)."> en un pueblo andaluz y sus muros
+      <span class="hint">(ser/estar)</span> <input class="g s" data-answer="son" data-why="permanent characteristic of the walls: ser (son gruesos y blancos)."> gruesos y blancos.
+      Angustias, la mayor, <span class="hint">(ser/estar)</span> <input class="g s" data-answer="está" data-why="being engaged is a state: estar prometida."> prometida con Pepe el Romano, pero Adela
+      <span class="hint">(ser/estar)</span> <input class="g s" data-answer="está" data-why="being in love is a state: estar enamorada."> enamorada de él.</p>
+    <p class="txt">María Josefa, la abuela, <span class="hint">(ser/estar)</span> <input class="g s" data-answer="está" data-why="the result of an action (locked up): estar + participle."> encerrada porque quiere casarse y huir.
+      Al final, Adela <span class="hint">(ser/estar)</span> <input class="g s" data-answer="está" data-why="the result of her action: estar muerta (estar is always used with muerto)."> muerta, y Bernarda exige que todos digan que murió virgen.
+      Las órdenes de Bernarda <span class="hint">(ser/estar)</span> <input class="g s" data-answer="son" data-why="passive voice (ser + participle): las órdenes son obedecidas."> obedecidas por miedo, no por respeto.
+      Para Bernarda, lo importante <span class="hint">(ser/estar)</span> <input class="g s" data-answer="es" data-why="lo importante es…: identification, ser."> el qué dirán.</p>
+  </section>
+
+  <!-- 3 -->
+  <section>
+    <h2>3. El subjuntivo después de un disparador</h2>
+    <p class="focus">La casa de Bernarda Alba — orders, fears and wishes</p>
+    <div class="rule">After verbs of wanting, ordering, forbidding, fearing and feeling (<em>querer que, ordenar que, prohibir que, temer que, molestar que</em>) and after <em>para que, antes de que, es posible que</em>, the second verb goes into the <b>subjunctive</b>. In a past context, use the imperfect subjunctive (<em>-ara / -iera</em>).</div>
+    <p class="txt">Bernarda no quiere que sus hijas <span class="hint">(salir)</span> <input class="g" data-answer="salgan" data-why="querer que + present subjunctive: salgan."> de casa durante el luto.
+      Le molesta que la Poncia <span class="hint">(hablar)</span> <input class="g" data-answer="hable" data-why="molestar que + present subjunctive: hable."> demasiado.
+      Martirio esconde el retrato de Pepe para que Angustias no lo <span class="hint">(tener)</span> <input class="g" data-answer="tenga" data-why="para que + subjunctive: tenga.">.
+      La Poncia teme que <span class="hint">(ocurrir)</span> <input class="g" data-answer="ocurra" data-why="temer que + subjunctive: ocurra."> una desgracia.</p>
+    <p class="txt">En el tercer acto, Bernarda ordenó a sus hijas que se <span class="hint">(acostar)</span> <input class="g" data-answer="acostaran|acostasen" data-why="past context (ordenó) + que: imperfect subjunctive, acostaran or acostasen."> temprano.
+      Era imposible que Adela <span class="hint">(aceptar)</span> <input class="g" data-answer="aceptara|aceptase" data-why="past context (era imposible que): imperfect subjunctive, aceptara or aceptase."> una vida sin libertad.
+      Lorca escribió la obra antes de que <span class="hint">(estallar)</span> <input class="g" data-answer="estallara|estallase" data-why="antes de que always takes the subjunctive; past context: estallara or estallase."> la Guerra Civil.</p>
+  </section>
+
+  <!-- 4 -->
+  <section>
+    <h2>4. Por o para</h2>
+    <p class="focus">Volver — reasons, purposes, places and time</p>
+    <div class="rule"><b>Por</b>: cause, through/along, exchange, the agent of a passive, a period of time. <b>Para</b>: purpose (in order to), destination, deadline, the person something is for, opinion (<em>para Almodóvar</em>).</div>
+    <div class="bank">Word bank: <b>por · para · por · para · por · para · por · para</b></div>
+    <p class="txt">Raimunda trabaja muchísimo <input class="g xs" data-answer="para" data-why="purpose (in order to): para sacar adelante a su hija."> sacar adelante a su hija.
+      Acepta cocinar <input class="g xs" data-answer="para" data-why="the people the food is for: para el equipo de rodaje."> el equipo de rodaje de una película
+      y lo hace <input class="g xs" data-answer="por" data-why="exchange (in return for money): por dinero."> dinero, sin decir que el restaurante no es suyo.
+      Sole viaja sola al pueblo <input class="g xs" data-answer="por" data-why="cause: because of the funeral, por el entierro."> el entierro de la tía Paula.</p>
+    <p class="txt">Irene se esconde en casa de Sole y se hace pasar <input class="g xs" data-answer="por" data-why="hacerse pasar por = to pass oneself off as: por."> rusa.
+      La película fue dirigida <input class="g xs" data-answer="por" data-why="agent of a passive: dirigida por Almodóvar."> Pedro Almodóvar en 2006.
+      <input class="g xs" data-answer="Para|para" data-why="opinion (for/in the view of): para Almodóvar."> Almodóvar, el regreso al pueblo es un regreso a la infancia.
+      El viento solano sopla <input class="g xs" data-answer="por" data-why="through/along a place: por las calles."> las calles del pueblo y, según la tradición, vuelve loca a la gente.</p>
+  </section>
+
+  <!-- 5 -->
+  <section>
+    <h2>5. Las tildes que cambian el sentido</h2>
+    <p class="focus">An essay paragraph on La casa de Bernarda Alba — choose the right spelling</p>
+    <div class="rule"><b>él</b> (he) / el (the) · <b>tú</b> (you) / tu (your) · <b>más</b> (more) / mas (but, literary) · <b>sí</b> (yes, himself) / si (if) · <b>sé</b> (I know) / se (pronoun) · <b>qué, cómo, dónde</b> in questions and exclamations, also indirect ones · <b>aún</b> (still) / aun (even).</div>
+    <p class="txt">Pepe el Romano no aparece nunca en escena, pero <span class="hint">(el/él)</span> <input class="g xs" data-answer="él" data-why="él = he, a pronoun: needs the accent."> es el motor de la tragedia.
+      Bernarda repite que <span class="hint">(el/él)</span> <input class="g xs" data-answer="el" data-why="el before a noun = the article: no accent."> qué dirán es lo que importa;
+      no le importa <span class="hint">(que/qué)</span> <input class="g s" data-answer="qué" data-why="indirect question (no le importa qué piensan): qué with accent."> piensan sus hijas.
+      Adela es la <span class="hint">(mas/más)</span> <input class="g s" data-answer="más" data-why="más = more/most: accent."> rebelde: ¿<span class="hint">(que/qué)</span> <input class="g s" data-answer="qué|Qué" data-why="direct question: qué with accent."> futuro le espera si obedece?</p>
+    <p class="txt"><span class="hint">(Si/Sí)</span> <input class="g xs" data-answer="Si|si" data-why="si = if (a condition): no accent."> Adela se queda, seguirá encerrada;
+      por eso piensa en <span class="hint">(si/sí)</span> <input class="g xs" data-answer="sí" data-why="sí after a preposition = herself: accent (piensa en sí misma)."> misma y desafía a su madre.
+      Martirio <span class="hint">(aun/aún)</span> <input class="g s" data-answer="aún" data-why="aún = still (todavía): accent."> guarda el retrato de Pepe; no <span class="hint">(se/sé)</span> <input class="g xs" data-answer="sé" data-why="sé = I know (saber): accent."> si actúa por celos o por envidia, y Lorca deja la duda abierta.
+      Al final, Bernarda grita: «¡Silencio!», y la obra <span class="hint">(se/sé)</span> <input class="g xs" data-answer="se" data-why="se is a pronoun here (se cierra): no accent."> cierra con esa palabra.</p>
+  </section>
+
+  <!-- 6 -->
+  <section>
+    <h2>6. Los verbos del análisis</h2>
+    <p class="focus">Essay sentences on both works — the verbs that carry an analysis, in the present</p>
+    <div class="rule">Analysis is written in the present. Vary the verb: <em>muestra, refleja, subraya, pone de manifiesto, denuncia, retrata, simboliza…</em> Several answers are accepted for each English meaning.</div>
+    <p class="txt">El bastón de Bernarda <span class="hint">(symbolises)</span> <input class="g" data-answer="simboliza|representa|encarna" data-why="symbolises: simboliza (also representa, encarna)."> su poder absoluto.
+      Lorca <span class="hint">(criticises)</span> <input class="g" data-answer="critica|denuncia|censura" data-why="criticises: critica (also denuncia, censura)."> una sociedad que encierra a las mujeres.
+      El color verde del vestido de Adela <span class="hint">(reflects)</span> <input class="g" data-answer="refleja|representa|simboliza" data-why="reflects: refleja (also representa, simboliza)."> su deseo de vivir.
+      El final <span class="hint">(highlights)</span> <input class="g" data-answer="subraya|destaca|resalta|pone de relieve|pone de manifiesto|enfatiza" data-why="highlights: subraya (also destaca, resalta, pone de relieve, pone de manifiesto)."> la hipocresía del qué dirán.</p>
+    <p class="txt">En <em>Volver</em>, Almodóvar <span class="hint">(portrays)</span> <input class="g" data-answer="retrata|presenta|describe|representa" data-why="portrays: retrata (also presenta, describe, representa)."> la solidaridad entre mujeres.
+      La escena del tango <span class="hint">(reveals)</span> <input class="g" data-answer="revela|desvela|pone de manifiesto|muestra" data-why="reveals: revela (also desvela, pone de manifiesto)."> el pasado de Raimunda.
+      El director <span class="hint">(uses)</span> <input class="g" data-answer="utiliza|usa|emplea|se sirve de" data-why="uses: utiliza (also usa, emplea, se sirve de)."> el humor para tratar temas trágicos.
+      La película <span class="hint">(shows)</span> <input class="g" data-answer="muestra|enseña|demuestra|pone de manifiesto" data-why="shows: muestra (also enseña, demuestra, pone de manifiesto)."> que el pasado siempre vuelve,
+      y <span class="hint">(raises)</span> <input class="g" data-answer="plantea|suscita|cuestiona" data-why="raises (a question): plantea (also suscita)."> la cuestión del perdón.</p>
+  </section>
+
+  <section class="defi">
+    <h2>Desafío</h2>
+    <p class="txt">Escribe tres frases sobre un momento clave de <em>Volver</em> o de <em>La casa de Bernarda Alba</em>: una que combine pretérito e imperfecto, una con un subjuntivo después de un disparador, y una con un verbo de análisis en presente.</p>
+    <textarea data-model="Cuando Bernarda disparó contra Pepe, Adela creía que él estaba muerto. Bernarda no quiere que nadie sepa la verdad. Lorca denuncia así una sociedad que prefiere la apariencia a la vida."
+      data-ideas="preterite + imperfect::ó |aba|ía |ió |aron|ían;subjunctive after a trigger::que sepa|que salga|que tenga|para que|antes de que|quiere que|teme que|ara |iera ;analysis verb::muestra|refleja|denuncia|critica|subraya|simboliza|retrata|revela|pone de manifiesto"
+      placeholder="Tus tres frases…"></textarea>
+  </section>
 </div>
-
-<script>
-    // 80 English→Spanish, 20 Spanish→English
-    // Format: [English, "Spanish1/Spanish2/Spanish3"]
-    const pairs = [
-        ["shows", "muestra/enseña/demuestra"],
-        ["represents", "representa/simboliza"],
-        ["highlights", "destaca/subraya/resalta"],
-        ["underlines", "subraya/destaca"],
-        ["symbolises", "simboliza/representa"],
-        ["reveals", "revela/desvela"],
-        ["emphasises", "enfatiza/subraya/destaca"],
-        ["criticises", "critica/censura"],
-        ["reflects", "refleja/representa"],
-        ["denounces", "denuncia/critica"],
-        ["illustrates", "ilustra/ejemplifica"],
-        ["describes", "describe/explica"],
-        ["explores", "explora/indaga"],
-        ["develops", "desarrolla/evoluciona"],
-        ["uses", "utiliza/usa/emplea"],
-        ["employs", "emplea/usa/utiliza"],
-        ["portrays", "retrata/presenta/describe"],
-        ["suggests", "sugiere/propone/insinua"],
-        ["creates", "crea/genera"],
-        ["evokes", "evoca/recuerda"],
-        ["questions", "cuestiona/pregunta/interroga"],
-        ["manipulates", "manipula/controla"],
-        ["narrates", "narra/cuenta/relata"],
-        ["presents", "presenta/expone"],
-        ["conveys", "transmite/comunica"],
-        ["generates", "genera/produce"],
-        ["provokes", "provoca/genera"],
-        ["brings to light", "pone de manifiesto/saca a la luz"],
-        ["places emphasis on", "hace hincapié en/enfatiza"],
-        ["exposes / makes evident", "pone en evidencia/expone"],
-        ["shows how", "muestra cómo/enseña cómo"],
-        ["demonstrates that", "demuestra que/prueba que"],
-        ["one observes / it is observed", "se observa/se nota"],
-        ["one can see / it can be seen", "se puede ver/es visible"],
-        ["we can see", "podemos ver/observamos"],
-        ["we see", "vemos/observamos"],
-        ["draws attention to", "llama la atención sobre/destaca"],
-        ["they have", "tienen/poseen"],
-        ["they suffer", "sufren/padecen"],
-        ["they experience", "experimentan/viven"],
-        ["they act", "actúan/obran"],
-        ["they behave", "se comportan/actúan"],
-        ["they rebel", "se rebelan/se sublevan"],
-        ["they oppress", "oprimen/someten"],
-        ["they express", "expresan/manifiestan"],
-        ["they reveal", "revelan/desvelan"],
-        ["they adopt", "adoptan/asumen"],
-        ["they hide", "esconden/ocultan"],
-        ["they confront", "se enfrentan/afrontan"],
-        ["they live", "viven/habitan"],
-        ["they die", "mueren/fallecen"],
-        ["they struggle", "luchan/pelean"],
-        ["they reflect", "reflejan/representan"],
-        ["they manipulate", "manipulan/controlan"],
-        ["they try", "intentan/procuran"],
-        ["they commit", "cometen/realizan"],
-        ["they justify", "justifican/excusan"],
-        ["they affect", "afectan/influyen"],
-        ["they influence / condition", "condicionan/influyen"],
-        ["they seek", "buscan/persiguen"],
-        ["they control", "controlan/dirigen"],
-        ["they challenge", "desafían/retán"],
-        ["they use", "usan/emplean/utilizan"],
-        ["they are trapped", "están atrapados/encerrados/encerradas/atrapadas"],
-        ["they are victims", "son víctimas/padecen"],
-        ["is manifested", "se manifiesta/se muestra"],
-        ["contributes to", "contribuye a/aporta a"],
-        ["gives rise to", "da lugar a/produce"],
-        ["aims to", "tiene como objetivo/pretende"],
-        ["focuses on", "se centra en/se enfoca en"],
-        // Spanish→English (20 for variety)
-        ["muestra", "shows/demonstrates"],
-        ["representa", "represents/stands for"],
-        ["destaca", "highlights/emphasizes"],
-        ["subraya", "underlines/highlights"],
-        ["simboliza", "symbolises/represents"],
-        ["revela", "reveals/discloses"],
-        ["enfatiza", "emphasises/stresses"],
-        ["critica", "criticises/censures"],
-        ["refleja", "reflects/depicts"],
-        ["denuncia", "denounces/condemns"],
-        ["ilustra", "illustrates/depicts"],
-        ["describe", "describes/portrays"],
-        ["explora", "explores/investigates"],
-        ["desarrolla", "develops/unfolds"],
-        ["utiliza", "uses/employs"],
-        ["emplea", "employs/uses"],
-        ["retrata", "portrays/depicts"],
-        ["sugiere", "suggests/implies"],
-        ["crea", "creates/makes"],
-        ["evoca", "evokes/recalls"]
-    ];
-
-    let allQuestions = [];
-    function generateQuestions() {
-        allQuestions = [];
-        // 80 English→Spanish, 20 Spanish→English
-        let engToSpa = pairs.slice(0, 80);
-        let spaToEng = pairs.slice(80, 100);
-        engToSpa.forEach(pair => {
-            allQuestions.push({
-                prompt: pair[0],
-                answers: pair[1].split("/").map(a => normalize(a)),
-                direction: "toSpanish"
-            });
-        });
-        spaToEng.forEach(pair => {
-            allQuestions.push({
-                prompt: pair[0],
-                answers: pair[1].split("/").map(a => normalize(a)),
-                direction: "toEnglish"
-            });
-        });
-        shuffle(allQuestions);
-    }
-
-    function shuffle(array) {
-        for (let i = array.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [array[i], array[j]] = [array[j], array[i]];
-        }
-    }
-
-    function normalize(text) {
-        return text
-            .toLowerCase()
-            .replace(/[áàâä]/gi, "a")
-            .replace(/[éèêë]/gi, "e")
-            .replace(/[íìîï]/gi, "i")
-            .replace(/[óòôö]/gi, "o")
-            .replace(/[úùûü]/gi, "u")
-            .replace(/[ñ]/gi, "n")
-            .replace(/[ç]/gi, "c")
-            .replace(/[ß]/gi, "ss")
-            .replace(/[^a-z0-9]/gi, "")
-            .trim();
-    }
-
-    function createQuestionElement(question, idx) {
-        const dir = question.direction === "toSpanish" ? "→ Spanish" : "→ English";
-        const div = document.createElement("div");
-        div.className = "question";
-        div.innerHTML = `
-            <label>${idx+1}. ${question.prompt} <span style="color:#888;font-size:0.9em;">${dir}</span></label>
-            <input type="text" id="q${idx}" 
-                   onkeydown="checkAnswer(event, this, ${idx})" 
-                   autocomplete="off"
-                   data-answers="${question.answers.join(',')}">
-            <span class="feedback" id="f${idx}"></span>
-        `;
-        return div;
-    }
-
-    window.checkAnswer = function(event, input, idx) {
-        if (event.key === "Enter") {
-            const userAnswer = normalize(input.value);
-            const correctAnswers = input.dataset.answers.split(",");
-            const isCorrect = correctAnswers.includes(userAnswer);
-
-            const feedbackSpan = document.getElementById("f"+idx);
-            input.classList.remove("correct", "incorrect");
-            if (isCorrect) {
-                input.classList.add("correct");
-                feedbackSpan.textContent = "✓ Correct!";
-                feedbackSpan.style.color = "green";
-            } else {
-                input.classList.add("incorrect");
-                feedbackSpan.textContent = "✗ Try again";
-                feedbackSpan.style.color = "red";
-            }
-            // Focus next box
-            const nextInput = document.getElementById("q" + (idx + 1));
-            nextInput ? nextInput.focus() : input.blur();
-        }
-    };
-
-    function submitAnswers() {
-        let correctCount = 0;
-        const errors = [];
-        allQuestions.forEach((q, idx) => {
-            const input = document.getElementById("q"+idx);
-            const userAnswer = normalize(input.value);
-            const isCorrect = input.dataset.answers.split(",").includes(userAnswer);
-            if (isCorrect) correctCount++;
-            else errors.push({
-                prompt: input.previousElementSibling.textContent,
-                correct: input.dataset.answers.replace(/,/g, " / "),
-                user: input.value
-            });
-        });
-
-        document.getElementById("score").innerHTML =
-            `<strong>Final Score:</strong> ${correctCount}/${allQuestions.length}`;
-
-        const errorList = document.getElementById("errors");
-        errorList.innerHTML = errors.map(e => `
-            <li>
-                <strong>${e.prompt}</strong><br>
-                Your answer: <em>${e.user}</em><br>
-                Possible answers: ${e.correct}
-            </li>
-        `).join("");
-
-        document.getElementById("result").classList.remove("hidden");
-    }
-
-    function resetQuiz() {
-        document.getElementById("result").classList.add("hidden");
-        document.getElementById("quiz").innerHTML = "";
-        generateQuestions();
-        allQuestions.forEach((q, idx) => {
-            document.getElementById("quiz").appendChild(createQuestionElement(q, idx));
-        });
-        document.getElementById("progress").textContent =
-            `Total questions: ${allQuestions.length}`;
-        document.getElementById("q0").focus();
-    }
-
-    // Initialize
-    generateQuestions();
-    allQuestions.forEach((q, idx) => {
-        document.getElementById("quiz").appendChild(createQuestionElement(q, idx));
-    });
-    document.getElementById("progress").textContent =
-        `Total questions: ${allQuestions.length}`;
-    document.getElementById("q0").focus();
-</script>
-<script>window.BBA_KIT = {check:false};</script>
+<script>window.BBA_KIT = Object.assign(window.BBA_KIT || {}, {});</script>
 <script src="bba-kit-es.js" defer></script>
 <script src="bba-send-strip.js" defer></script>
-<script>/* BBA progress hookup: counter + saved score for the hub tile (Oct 2026) */
-window.BBA_HOOKED=true;
-window.addEventListener("load",function(){
-  if(!window.BBAMeter)return;
-  var NAMEISH=/(^|[-_\s])(name|nom|nombre|prenom|apellido|student|eleve|alumno|candidate)([-_\s]|$)/i;
-  function bbaFields(scope){
-    var root=(scope&&document.querySelector(scope))||document.body, groups={}, list=[];
-    Array.prototype.forEach.call(root.querySelectorAll("input,select,textarea"),function(e){
-      var t=(e.type||"").toLowerCase();
-      if(e.closest("#bba-kit,#bba-howto,.bba-meter,#bba-resume")) return;
-      if(["hidden","button","submit","reset","file","range","color","search"].indexOf(t)>=0||e.disabled||e.readOnly) return;
-      if(NAMEISH.test(e.id||"")||NAMEISH.test(e.name||"")||NAMEISH.test(e.placeholder||"")) return;
-      if(t==="radio"||t==="checkbox"){ var k=t+":"+(e.name||e.id||Math.random()); if(!groups[k]){groups[k]=[];list.push(groups[k]);} groups[k].push(e); }
-      else list.push([e]);
-    });
-    return list;
-  }
-  function bbaFilled(g){ var e=g[0], t=(e.type||"").toLowerCase();
-    if(t==="radio"||t==="checkbox") return g.some(function(x){return x.checked;});
-    if(e.tagName==="SELECT") return e.selectedIndex>0;
-    return !!String(e.value||"").trim(); }
-
-  var SEL="#score", MAX=null, SCOPE=null, NOF=false, last=null;
-  function read(){ var e=document.querySelector(SEL); if(!e) return null; var tx=(e.textContent||"").replace(/\s+/g," ");
-    var m=tx.match(/(\d+(?:[.,]\d+)?)\s*\/\s*(\d+(?:[.,]\d+)?)/);
-    if(m) return {s:parseFloat(m[1].replace(",",".")), m:parseFloat(m[2].replace(",","."))};
-    if(MAX){ var k=tx.match(/(\d+(?:[.,]\d+)?)/); if(k) return {s:parseFloat(k[1].replace(",",".")), m:MAX}; }
-    return null; }
-  function show(rec){ var L=NOF?[]:bbaFields(SCOPE), a=L.filter(bbaFilled).length; if(NOF&&!last){ if(MAX) BBAMeter.set(0,0,MAX,{record:false}); return; }
-    BBAMeter.points(a, L.length, last?last.s:null, last?last.m:null, {record:!!rec}); }
-  var target=document.querySelector(SEL);
-  if(target){ var mo=new MutationObserver(function(){ clearTimeout(mo.t); mo.t=setTimeout(function(){
-      var r=read(); var vis=target.offsetParent!==null||getComputedStyle(target).display!=="none";
-      if(r&&vis){ last=r; show(true); } },80); });
-    mo.observe(target,{childList:true,subtree:true,characterData:true,attributes:true});
-    var p=target.parentElement; if(p) mo.observe(p,{attributes:true,attributeFilter:["style","class"]}); }
-  ["input","change"].forEach(function(ev){ document.addEventListener(ev,function(e){ if(!(e.target.closest&&e.target.closest("#bba-kit"))) setTimeout(function(){show(false);},0); }); });
-  show(false);
-});
-</script>
 </body>
 </html>

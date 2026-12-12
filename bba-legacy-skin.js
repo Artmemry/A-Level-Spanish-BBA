@@ -84,7 +84,11 @@
     }
   }
 
-  var t = null, mo = new MutationObserver(function () { clearTimeout(t); t = setTimeout(run, 60); });
+  var HID = (OPT.hide || []).join(",");
+  var t = null, mo = new MutationObserver(function (recs) {
+    if (HID && recs.every(function (r) { var n = r.target.nodeType === 1 ? r.target : r.target.parentElement;
+      return n && n.closest && n.closest(HID); })) return;          /* a hidden clock ticking is not a reason to repaint */
+    clearTimeout(t); t = setTimeout(run, 60); });
   function watch() { mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["style", "class", "hidden"] }); }
   function run() { mo.disconnect(); try { fix(); } catch (e) {} mo.takeRecords(); watch(); }   /* our own changes do not re-trigger */
   function start() { run(); }
