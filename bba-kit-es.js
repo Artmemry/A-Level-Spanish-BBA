@@ -74,10 +74,10 @@ var T = {
   "hide": "Make this bar smaller",
   "ready": "<b>1</b> Type your answers. <b>2</b> Press <b>Check my answers</b> to see what is right. <b>3</b> <b>Download my revision sheet</b> saves a Word file to keep: your corrections with the reasons, the key language, the texts and the model answers — with your name on it to hand in. Your work is saved on this device as you go.",
   "right": "Correct.",
-  "accOk": "An accent is missing or extra. No penalty here, but correct it.",
+  "accOk": "Right. Spelling: « {w} ».",
   "accGram": "This accent changes the word or the tense: it has to be written exactly.",
-  "typo": "Small typing slip accepted: the ending is right.",
-  "close": "Accepted: the right word, with a small slip. Check the spelling.",
+  "typo": "Right. Spelling: « {w} ».",
+  "close": "Right. Spelling: « {w} ».",
   "wrong": "Not yet.", "blank": "No answer yet.",
   "exact": "exact", "accSlip": "accent slips", "typoSlip": "typing slips", "wrongN": "wrong", "blankN": "blank",
   "nameFirst": "Downloaded without a name. Type your name in the name box and download again before you hand it in.",
@@ -158,6 +158,8 @@ function lev(a,b){
 }
 /* How many slips a word of this length may carry: none under 4 letters,
    one up to 7, two from 8 letters on. */
+/* Fill the accepted spelling into a feedback line. */
+function W(t,w){ return String(t).replace("{w}", w); }
 function slipAllowance(len){ return len<4 ? 0 : (len<8 ? 1 : 2); }
 /* Leading articles and determiners, on normalised text. */
 var ARTS = /^(le |la |les |l'|un |une |des |du |de la |de l'|de |d'|au |aux |sa |son |ses |leur |leurs |ce |cet |cette |ces |el |los |las |lo |unos |unas |del |al |su |sus )/;
@@ -226,13 +228,13 @@ function judge(given, expected){
     if (keep(given)===keep(w))  return {code:"ok",   note:T.right, want:w};
     if (norm(given)===norm(w)){
       if (!LENIENT && accentIsGrammatical(given,w)) { best = {code:"no", note:T.accGram, want:w}; continue; }
-      return {code:"accent", note:T.accOk, want:w};
+      return {code:"accent", note:W(T.accOk,w), want:w};
     }
-    if (typoOnly(norm(given), norm(w))) { if(best.code!=="accent") best={code:"typo", note:T.typo, want:w}; continue; }
+    if (typoOnly(norm(given), norm(w))) { if(best.code!=="accent" && best.code!=="typo") best={code:"typo", note:W(T.typo,w), want:w}; continue; }
     if (LENIENT){
       var g2=stripArt(norm(given)), w2=stripArt(norm(w));
-      if (g2 && g2===w2) return (stripArt(keep(given))===stripArt(keep(w))) ? {code:"ok", note:T.right, want:w} : {code:"accent", note:T.accOk, want:w};
-      if (g2 && typoLoose(g2,w2) && best.code!=="accent") best={code:"typo", note:T.close, want:w};
+      if (g2 && g2===w2) return (stripArt(keep(given))===stripArt(keep(w))) ? {code:"ok", note:T.right, want:w} : {code:"accent", note:W(T.accOk,w), want:w};
+      if (g2 && typoLoose(g2,w2) && best.code!=="accent" && best.code!=="typo") best={code:"typo", note:W(T.close,w), want:w};
     }
   }
   return best;
@@ -903,7 +905,7 @@ function checkOne(el, want, blank){
 
   if(v.code === "ok" || v.code === "accent" || v.code === "typo"){
     S.done[k] = 1; saveState();
-    paint(el, v.code === "ok" ? "bba-ok" : "bba-warn");
+    paint(el, "bba-ok");
     if(v.code === "ok"){ var t = tipFor(el); if(t) t.remove(); if(why) setTip(el, why, "good"); }
     else setTip(el, v.note + (why ? "  " + why : ""), "good");
     say(v.code === "ok" ? T.right : v.note);
