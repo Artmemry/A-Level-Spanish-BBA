@@ -78,7 +78,8 @@ function joinKit(act) {
   sendEl = document.createElement("a");
   sendEl.className = "bba-send";
   sendEl.href = HUB + "?send=1";
-  sendEl.textContent = T.send;
+  sendEl.innerHTML = 'Send<span class="lg">\u00a0to your teacher</span>\u00a0\u2192';
+  sendEl.title = "Send to your teacher";
 
   /* before the minimise button, so the order reads left to right and the
      send survives the bar being collapsed */

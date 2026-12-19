@@ -559,7 +559,13 @@ var CSS = ""
 + "#bba-kit .msg{padding:0 12px 9px;max-width:1180px;margin:0 auto;font-size:12.5px;color:#cfe0f5}"
 + "#bba-kit .msg b{color:#fff}"
 + "#bba-kit .sv{font-size:11px;color:rgba(255,255,255,.5);white-space:nowrap}"
-+ "#bba-kit.small .bar .pad,#bba-kit.small .bar .nm,#bba-kit.small .msg,#bba-kit.small .sv{display:none}"
++ "#bba-kit.small .bar .pad,#bba-kit.small .bar .nm,#bba-kit.small .msg,#bba-kit.small .sv,#bba-kit.small .act .dl,#bba-kit.small .act .rs{display:none!important}"
++ "#bba-kit.small .bar{flex-wrap:nowrap;padding:6px 10px}#bba-kit.small .act{flex-wrap:nowrap;gap:6px}"
++ "#bba-kit.small .bba-meter{padding-top:6px}"
++ "@media (max-width:640px){#bba-kit.small .lg{display:none}#bba-kit.small .act button,#bba-kit.small .act .bba-send{padding:0 10px!important}}"
++ "#bba-kit .home{color:#cfe0f5;text-decoration:none;font-size:13px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;height:32px;padding:0 8px;border:1px solid rgba(255,255,255,.3);border-radius:6px}"
++ "#bba-kit .home:hover{background:rgba(255,255,255,.14);color:#fff}"
++ "#bba-kit .act .bba-send{display:inline-flex;align-items:center;height:32px;padding-top:0!important;padding-bottom:0!important}"
 /* resume prompt */
 + "#bba-resume{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:2147483001;"
 + "max-width:min(560px,94vw);background:#fff;color:#14283f;border:1px solid #cfd8e6;border-left:5px solid #b8860b;"
@@ -577,6 +583,13 @@ var CSS = ""
 + "margin-top:4px;color:#7a5c00}"
 + ".bba-tip.bad{color:#a5281b}.bba-tip.good{color:#1d5a3a}"
 + ".bba-tip{flex-basis:100%}"
++ ".bba-tip .bba-ctx{display:block;margin-top:3px;color:#3d4a5c;font-style:normal}.bba-tip .bba-ctx i{font-style:normal;font-weight:600}"
++ ".bba-tip .bba-ctx b{background:#fff1c2;color:#14283f;padding:0 2px;border-radius:2px}"
++ ".bba-tip .bba-claim{display:inline-block;margin:4px 0 0 0;font-weight:600}"
+/* vocabulary tables on a phone: the word column must stay visible beside the answer box */
++ "@media (max-width:640px){table.vocab{display:table!important;table-layout:fixed!important;width:100%!important}"
++ "table.vocab td{display:table-cell!important}table.vocab td.es{width:40%!important;overflow-wrap:anywhere}"
++ "table.vocab input[type=text],table.vocab input:not([type]){min-width:0!important;width:100%!important;box-sizing:border-box}}"
 + ".bba-tip.open{color:#2b3a55;background:#eef2f8;border-left:3px solid #5a6f8f;padding:6px 10px;margin-top:6px;border-radius:4px}"
 + ".bba-tip .bba-ideas{display:block;margin:3px 0}.bba-tip .bba-ideas span{display:inline-block;margin-right:12px}"
 + ".bba-tip .bba-ideas .hit{color:#1d5a3a}.bba-tip .bba-ideas .miss{color:#6b5b3e}"
@@ -628,6 +641,12 @@ function build(){
     try{ localStorage.setItem("bba-name", S.name); }catch(e){}
     saveState();
   });
+  var here=(location.pathname.split("/").pop()||"index.html").toLowerCase();
+  if(!/^(index|teacher)[^/]*\.html$/.test(here) && here!==""){
+    var home=document.createElement("a"); home.className="home"; home.href="index.html"; home.title="All activities";
+    home.setAttribute("aria-label","All activities"); home.innerHTML='\u2190<span class="lg">\u00a0All activities</span>';
+    bar.appendChild(home);
+  }
   if(ON("name")) bar.appendChild(nm);
 
   /* The kit's pad steps aside when the page already has one of its own. */
@@ -658,7 +677,7 @@ function build(){
   var sv=document.createElement("span"); sv.className="sv";
 
   var act=document.createElement("div"); act.className="act";
-  var chk=document.createElement("button"); chk.type="button"; chk.className="chk"; chk.textContent=T.check;
+  var chk=document.createElement("button"); chk.type="button"; chk.className="chk"; (function(){ var w=String(T.check).split(" "); chk.textContent=w.shift(); if(w.length){ var lg=document.createElement("span"); lg.className="lg"; lg.textContent="\u00a0"+w.join(" "); chk.appendChild(lg); } })();
   var dl =document.createElement("button"); dl.type="button";  dl.className="dl";  dl.textContent=T.download;
   var rs =document.createElement("button"); rs.type="button";  rs.className="rs";  rs.textContent=T.reset;
   var min=document.createElement("button"); min.type="button"; min.className="min"; min.textContent="–";
@@ -888,6 +907,117 @@ function paint(el, cls){
   el.classList.remove("bba-ok","bba-warn","bba-bad");
   if(cls) el.classList.add(cls);
 }
+/* ------------------------------------------------- vocabulary in context
+   For a word asked on its own (a vocabulary row, a short prompt), a wrong
+   answer also shows the sentence on this page where the word is used, with
+   the word in bold, so the meaning comes from its context. When the answer
+   is expected in English, the student can count an answer that means the
+   same: English has too many good translations to list them all. Each such
+   claim is kept in the student's record. */
+function vFold(s){ return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’‘]/g,"'"); }
+function vPrompt(el){
+  var tr = el.closest("tr");
+  if (tr){
+    var cells = Array.prototype.filter.call(tr.children, function(c){ return !c.querySelector("input,select,textarea"); });
+    if (cells.length){ var t = cells[0].textContent.replace(/\s+/g," ").trim(); if (t && t.split(" ").length <= 6) return t; }
+  }
+  var q = el.getAttribute("data-q") || "";
+  var m = /—\s*([^—]+)$/.exec(q);
+  if (m){ var t2 = m[1].trim(); if (t2 && !/^\d+$/.test(t2) && t2.split(" ").length <= 6) return t2; }
+  return "";
+}
+var V_ART = /^(?:(?:le|la|les|un|une|des|du|de la|se|el|los|las|lo|unos|unas|al|del)\s+|(?:l|s|de l)['’]\s*)/i;
+function vTerm(prompt){ return String(prompt||"").replace(/\(.*?\)/g,"").replace(V_ART,"").replace(/^(to|être|estar|ser)\s+/i,"").trim(); }
+function vIntoEnglish(want, prompt){
+  if (!prompt || !/[A-Za-zÀ-ÿ]{3,}/.test(prompt)) return false;          /* "1a", "7b": a numbered gap, not a word */
+  var pt = vFold(vTerm(prompt));
+  /* "hermoso" → "hermosa", "inglés" → "ingleses": a changed form of the same word, not a translation */
+  var same = String(want||"").split(/\s*[|;]\s*/).some(function(a){ var fa = vFold(a); return fa.length >= 3 && pt.length >= 3 && fa.slice(0,4) === pt.slice(0,4) && Math.abs(fa.length - pt.length) <= 4; });
+  if (same) return false;
+  var alts = String(want||"").split(/\s*[|;]\s*/).filter(Boolean);
+  if (!alts.length) return false;
+  return alts.every(function(a){ return /^[A-Za-z][A-Za-z '’\-(),\/.]*$/.test(a) && !/^(le|la|les|l'|un|une|des|du|el|los|las|unos|unas)\b/i.test(a); })
+         && vFold(alts[0]) !== vFold(prompt);
+}
+var V_SENT = null;
+function vSentences(){
+  if (V_SENT) return V_SENT;
+  V_SENT = [];
+  var nodes = document.querySelectorAll("p,li,td,blockquote,.ev,.frase,.s,.texte,.texto,.lectura,.reading,.text");
+  Array.prototype.forEach.call(nodes, function(n){
+    if (n.closest("#bba-kit,#bba-parts,.bba-tip,table.vocab,header,nav,footer,script,style")) return;
+    if (n.querySelector("input,select,textarea")) return;
+    if (n.querySelector("p,li,td")) return;                 /* leaves only, so each sentence counts once */
+    var t = (n.textContent||"").replace(/\s+/g," ").trim();
+    if (t.length < 25) return;
+    t.split(/(?<=[.!?…»])\s+(?=[A-ZÀ-ÖØ-Þ«¿¡])/).forEach(function(s){ if (s.length >= 20) V_SENT.push(s); });
+  });
+  return V_SENT;
+}
+function vContext(el, prompt){
+  var term = vTerm(prompt); if (!term || term.length < 3) return null;
+  var ft = vFold(term), words = ft.split(/\s+/);
+  var esc = function(x){ return x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"); };
+  var tries = [new RegExp("(^|[^a-z0-9])(" + esc(ft) + ")(?=[^a-z0-9]|$)")];
+  /* an inflected form: the same stem with a different ending */
+  if (words.length === 1 && ft.length >= 5) tries.push(new RegExp("(^|[^a-z0-9])(" + esc(ft.slice(0, ft.length - 2)) + "[a-z]{0,4})(?=[^a-z0-9]|$)"));
+  /* a phrase not found as such: its longest word, then that word's stem */
+  if (words.length > 1){
+    var lw = words.slice().sort(function(a,b){ return b.length - a.length; })[0];
+    if (lw.length >= 5){
+      tries.push(new RegExp("(^|[^a-z0-9])(" + esc(lw) + ")(?=[^a-z0-9]|$)"));
+      tries.push(new RegExp("(^|[^a-z0-9])(" + esc(lw.slice(0, lw.length - 2)) + "[a-z]{0,4})(?=[^a-z0-9]|$)"));
+    }
+  }
+  var own = el.closest("tr,li,.item") || el;
+  var S0 = vSentences();
+  for (var r = 0; r < tries.length; r++){
+    for (var i = 0; i < S0.length; i++){
+      var s = S0[i], fs = vFold(s), m = tries[r].exec(fs);
+      if (!m) continue;
+      if (own.textContent && own.textContent.indexOf(s) >= 0) continue;
+      var at = m.index + m[1].length, len = m[2].length;
+      /* folding keeps the length for these scripts, so positions carry over */
+      var a = Math.max(0, at - 70), b = Math.min(s.length, at + len + 70);
+      while (a > 0 && s[a-1] !== " ") a--; while (b < s.length && s[b] !== " ") b++;
+      return {pre:(a > 0 ? "…" : "") + s.slice(a, at), hit:s.slice(at, at + len), post:s.slice(at + len, b) + (b < s.length ? "…" : "")};
+    }
+  }
+  return null;
+}
+function vAddContext(el, tip){
+  if (!tip || tip.querySelector(".bba-ctx")) return;
+  var prompt = vPrompt(el); if (!prompt) return;
+  var c = vContext(el, prompt); if (!c) return;
+  var box = document.createElement("span"); box.className = "bba-ctx";
+  var lab = document.createElement("i"); lab.textContent = "On this page: ";
+  var q = document.createElement("span");
+  q.appendChild(document.createTextNode("« " + c.pre)); var b = document.createElement("b"); b.textContent = c.hit; q.appendChild(b);
+  q.appendChild(document.createTextNode(c.post + " »"));
+  box.appendChild(lab); box.appendChild(q); tip.appendChild(box);
+}
+function vAddClaim(el, tip, val, want, k){
+  if (!tip || !String(val||"").trim()) return;
+  var prompt = vPrompt(el); if (!vIntoEnglish(want, prompt)) return;
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "rv bba-claim"; b.textContent = "Same meaning? Count it";
+  b.title = "If your English means the same as the answer shown, count it as right.";
+  b.addEventListener("click", function(){
+    S.done[k] = 1; S.claim = S.claim || {}; S.claim[k] = String(val).slice(0, 80); saveState();
+    paint(el, "bba-ok");
+    var t = setTip(el, "Counted as right: " + String(val).trim() + " (" + want.split(/\s*[|;]\s*/)[0] + ").", "good");
+    try{ livePublish(0); }catch(e){}
+    try{ meterKit(); }catch(e){}
+    /* kept apart from the score record, which other parts of the kit rewrite */
+    try{
+      var cl = JSON.parse(localStorage.getItem("bba-claims") || "{}"), f = decodeURIComponent(location.pathname.split("/").pop() || "index");
+      cl[f] = Object.keys(S.claim).length; localStorage.setItem("bba-claims", JSON.stringify(cl));
+    }catch(e){}
+    say("Counted as right.");
+  });
+  tip.appendChild(b);
+}
+
 /* Marks a single field, honouring the two-attempt rule.
    Returns the verdict, or null when the field has no answer key. */
 function checkOne(el, want, blank){
@@ -918,14 +1048,16 @@ function checkOne(el, want, blank){
   var reveal = function(){
     S.shown[k] = 1; saveState();
     paint(el, "bba-bad");
-    setTip(el, (ty==="checkbox" ? shown : T.answerIs + " " + shown) + (v.note && v.note !== T.wrong ? "  —  " + v.note : "") + (why ? "  " + T.fbWhy + " " + why : ""), "bad");
+    var tipR = setTip(el, (ty==="checkbox" ? shown : T.answerIs + " " + shown) + (v.note && v.note !== T.wrong ? "  —  " + v.note : "") + (why ? "  " + T.fbWhy + " " + why : ""), "bad");
     say(T.answerIs + " " + shown);
+    if (ty !== "checkbox" && ty !== "radio" && el.tagName !== "SELECT"){ try{ vAddContext(el, tipR); vAddClaim(el, tipR, val, v.want, k); }catch(e){} }
   };
   if(TRIES > 0 && n < TRIES && !S.shown[k]){
     paint(el, "bba-warn");
     var msg = (v.note && v.note !== T.wrong ? v.note + "  " : T.tryAgain + "  ") + ((isChoice(el)||el.tagName==="SELECT") ? "" : clueFor(val, v.want));
-    setTip(el, msg, "", reveal);
+    var tipW = setTip(el, msg, "", reveal);
     say(msg);
+    try{ if (el.tagName !== "SELECT" && !isChoice(el)) vAddContext(el, tipW); }catch(e){}
   } else {
     reveal();
   }
@@ -1663,6 +1795,178 @@ var check0 = check;
 check = function(msg){ LIVE.inCheck = true; try { return check0(msg); } finally { LIVE.inCheck = false; LIVE.started = true; meterKit(); } };
 var clearState0 = clearState; clearState = function(){ clearState0(); meterKit(); };
 
+/* ------------------------------------------------------------ parts
+   A long activity is shown as a few parts, each with its own question
+   count: a short list at the top ("Partie 2 · Le rationnement · 8
+   questions") and, in the bottom bar, the part the student is in. Nothing
+   on the page is moved or hidden; the parts are found from where the
+   questions sit. Pages can switch it off with BBA_KIT = {parts:false}. */
+var PT = (LANG === "fr") ? {part:"Partie", q:"questions", one:"question", ans:"réponses", done:"fait"}
+                         : {part:"Parte", q:"preguntas", one:"pregunta", ans:"respuestas", done:"hecho"};
+var PARTS = null;
+function partFields(){
+  var items = [];
+  try { items = meterItems(); } catch(e){}
+  if (items.length >= 8) return items;
+  var seenR = {};
+  return allFields().filter(function(el){
+    var ty = (el.type||"").toLowerCase();
+    if (ty === "checkbox") return false;
+    if (/nom|name|nombre|candidat/i.test((el.placeholder||"") + " " + (el.id||"") + " " + (el.name||"")) && ty !== "radio") return false;
+    if (ty === "radio"){ if (seenR[el.name]) return false; seenR[el.name] = 1; }
+    return true;
+  });
+}
+function partAnswered(el){
+  var ty = (el.type||"").toLowerCase();
+  if (ty === "radio") return !!document.querySelector('input[type=radio][name="' + (el.name||"").replace(/"/g,'\\"') + '"]:checked');
+  if (el.tagName === "SELECT") return el.selectedIndex > 0;
+  return String(el.value||"").trim() !== "";
+}
+function headText(h){
+  var c = h.cloneNode(true);
+  Array.prototype.forEach.call(c.querySelectorAll(".bba-sec,.badge,.pill,.score,small"), function(x){ x.remove(); });
+  return (c.textContent || "").replace(/\s+/g," ").trim();
+}
+function visibleHeads(sel){
+  return Array.prototype.filter.call(document.querySelectorAll(sel), function(h){
+    return !h.closest("#bba-kit,#bba-parts,header,nav,footer") && h.getClientRects().length && headText(h);
+  });
+}
+function mergeSmall(gs, MIN){
+  for (var i = 0; i < gs.length; i++){
+    if (gs[i].f.length < MIN && gs.length > 1){
+      var j = (i === 0) ? 1 : i - 1;
+      if (j > i){ gs[j].f = gs[i].f.concat(gs[j].f); gs[j].at = gs[i].at; gs[j].label = gs[i].label || gs[j].label; }
+      else      { gs[j].f = gs[j].f.concat(gs[i].f); }
+      gs.splice(i, 1); i = -1;
+    }
+  }
+  while (gs.length > 10){
+    var k = 0, best = Infinity;
+    for (var m = 0; m < gs.length - 1; m++){ var s = gs[m].f.length + gs[m+1].f.length; if (s < best){ best = s; k = m; } }
+    gs[k].f = gs[k].f.concat(gs[k+1].f); gs.splice(k+1, 1);
+  }
+  return gs;
+}
+function byHeadings(fs){
+  var levels = ["h2", "h3", "h2,h3", "h4"];
+  for (var L = 0; L < levels.length; L++){
+    var hs = visibleHeads(levels[L]); if (hs.length < 2) continue;
+    var gs = [], cur = null;
+    hs.forEach(function(h){ gs.push({at:h, label:headText(h), f:[]}); });
+    fs.forEach(function(el){
+      var g = null;
+      for (var i = gs.length - 1; i >= 0; i--){ if (gs[i].at === el || (gs[i].at.compareDocumentPosition(el) & 4)){ g = gs[i]; break; } }
+      (g || gs[0]).f.push(el);
+    });
+    gs = gs.filter(function(g){ return g.f.length; });
+    if (gs.length < 2) continue;
+    gs = mergeSmall(gs, 3);
+    var big = Math.max.apply(null, gs.map(function(g){ return g.f.length; }));
+    if (gs.length >= 2 && big <= 0.7 * fs.length) return gs;
+  }
+  return null;
+}
+function byBlocks(fs){
+  var node = document.body, guard = 0;
+  function groupsOf(nd){
+    var g = [];
+    Array.prototype.forEach.call(nd.children, function(c){
+      if (c.id === "bba-kit" || c.id === "bba-parts") return;
+      var f = fs.filter(function(x){ return c.contains(x); });
+      if (f.length) g.push({at:c, f:f, label:""});
+    });
+    return g;
+  }
+  var gs = groupsOf(node);
+  while (gs.length && guard++ < 25){
+    var top = gs.reduce(function(a,b){ return a.f.length >= b.f.length ? a : b; });
+    if (top.f.length >= 0.85 * fs.length && top.at.children.length){ node = top.at; gs = groupsOf(node); }
+    else break;
+  }
+  gs = mergeSmall(gs, 4);
+  if (gs.length < 2) return null;
+  var hs = visibleHeads("h1,h2,h3,h4,legend");
+  gs.forEach(function(g){
+    var inside = g.at.querySelector("h1,h2,h3,h4,legend");
+    if (inside && headText(inside)) { g.label = headText(inside); return; }
+    for (var i = hs.length - 1; i >= 0; i--) if (hs[i].compareDocumentPosition(g.at) & 4){ g.label = headText(hs[i]); return; }
+  });
+  /* the same label twice says nothing */
+  var seen = {}; gs.forEach(function(g){ if (seen[g.label]) g.label = ""; seen[g.label] = 1; });
+  return gs;
+}
+function findParts(){
+  var fs = partFields(); if (fs.length < 25) return null;
+  var gs = byHeadings(fs) || byBlocks(fs);
+  if (!gs || gs.length < 2 || gs.length > 10) return null;
+  gs.forEach(function(g, n){ g.n = n + 1; if (g.label && g.label.length > 60) g.label = g.label.slice(0, 57) + "…"; });
+  /* parts without names help nobody: then the page is left as it is */
+  var named = gs.filter(function(g){ return g.label && !/^(advice|conseils?|consejos?)$/i.test(g.label); }).length;
+  if (named * 2 < gs.length) return null;
+  return gs;
+}
+function partsCss(){
+  var st = document.createElement("style");
+  st.textContent =
+    "#bba-parts{margin:14px 0 18px;padding:12px 14px;border:1.5px solid #c9d2df;border-radius:10px;background:rgba(255,255,255,.7);" +
+    "font:14px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#14283f}" +
+    "#bba-parts .h{font-weight:700;margin:0 0 2px}#bba-parts .s{font-size:12.5px;color:#5a6470;margin:0 0 8px}" +
+    "#bba-parts ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}" +
+    "#bba-parts button{all:unset;box-sizing:border-box;display:flex;gap:10px;align-items:baseline;width:100%;cursor:pointer;" +
+    "padding:8px 10px;border-radius:7px;background:#eef2f8;color:#14283f;font:inherit}" +
+    "#bba-parts button:hover,#bba-parts button:focus-visible{background:#dde6f3}" +
+    "#bba-parts .n{font-weight:700;white-space:nowrap}#bba-parts .n:empty{display:none}#bba-parts .l{flex:1 1 auto;min-width:0;white-space:normal}" +
+    "#bba-parts .c{font-size:12.5px;color:#5a6470;white-space:nowrap}#bba-parts li.full .c{color:#1d5a3a;font-weight:600}" +
+    ".bba-meter .t{flex:0 0 auto}.bba-meter .pt{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right;color:#fff;font-weight:600}" +
+    "@media (max-width:640px){.bba-meter.has-pt .trk{display:none}}" +
+    "html[data-theme=dark] #bba-parts{background:transparent}";
+  document.head.appendChild(st);
+}
+function partsPaint(){
+  if (!PARTS) return;
+  PARTS.forEach(function(g){
+    var d = g.f.filter(partAnswered).length, n = g.f.length, li = g.li;
+    li.querySelector(".c").textContent = d ? (d + " / " + n + " " + PT.ans + (d >= n ? " ✓" : "")) : (n + " " + (n === 1 ? PT.one : PT.q));
+    li.classList.toggle("full", d >= n);
+  });
+}
+function partsNow(){
+  if (!PARTS) return;
+  var y = window.innerHeight * 0.35, cur = PARTS[0];
+  PARTS.forEach(function(g){ if (g.at.getBoundingClientRect().top <= y) cur = g; });
+  var row = document.querySelector(".bba-meter"); if (!row) return;
+  var pt = row.querySelector(".pt");
+  if (!pt){ pt = document.createElement("span"); pt.className = "pt"; row.appendChild(pt); row.classList.add("has-pt"); }
+  var nm = cur.label ? (cur.label.length > 26 ? cur.label.slice(0, 25) + "…" : cur.label) : PT.part + " " + cur.n;
+  pt.textContent = nm + " · " + cur.f.length + " " + (cur.f.length === 1 ? PT.one : PT.q);
+}
+function buildParts(){
+  if (OPT.parts === false || PARTS || document.getElementById("bba-parts")) return;
+  var gs = findParts(); if (!gs) return;
+  PARTS = gs; partsCss();
+  var box = document.createElement("nav"); box.id = "bba-parts"; box.setAttribute("aria-label", "Parts");
+  box.innerHTML = '<p class="h"></p><p class="s"></p><ol></ol>';
+  box.querySelector(".h").textContent = gs.length + " " + (LANG === "fr" ? "parties" : "partes");
+  box.querySelector(".s").textContent = "Take it one part at a time. Tap a part to go straight to it.";
+  var ol = box.querySelector("ol");
+  gs.forEach(function(g){
+    var li = document.createElement("li"), b = document.createElement("button"); b.type = "button";
+    b.innerHTML = '<span class="n"></span><span class="l"></span><span class="c"></span>';
+    b.querySelector(".n").textContent = g.label ? "" : PT.part + " " + g.n;
+    b.querySelector(".l").textContent = g.label || "";
+    b.addEventListener("click", function(){ g.at.scrollIntoView({behavior:"smooth", block:"start"}); });
+    li.appendChild(b); ol.appendChild(li); g.li = li;
+  });
+  var first = gs[0].at; first.parentNode.insertBefore(box, first);
+  partsPaint(); partsNow();
+  document.addEventListener("input", partsPaint, true);
+  document.addEventListener("change", function(){ partsPaint(); }, true);
+  window.addEventListener("scroll", function(){ partsNow(); }, {passive:true});
+  setInterval(function(){ partsPaint(); partsNow(); }, 3000);
+}
+
 function boot(){
   loadState();
   build();
@@ -1671,6 +1975,7 @@ function boot(){
   // Let a page's own restore logic run first; the kit only fills the gaps.
   setTimeout(offerResume, 350);
   setTimeout(meterKit, 450);
+  setTimeout(function(){ try{ buildParts(); }catch(e){} }, 900);
 }
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",boot);
 else boot();

@@ -65,6 +65,15 @@
     'padding:8px 12px;border-radius:999px;border:1px solid rgba(0,0,0,.18);background:#fff;color:#1A2440;' +
     'box-shadow:0 2px 8px rgba(0,0,0,.15);cursor:pointer;opacity:.9}' +
   '#bba-theme-btn:hover,#bba-theme-btn:focus-visible{opacity:1}' +
+  /* small screens: a round icon in the corner, so it never sits on the text */
+  '@media (max-width:900px){#bba-theme-btn{left:auto;right:10px;bottom:10px;padding:0;width:38px;height:38px;justify-content:center;font-size:16px}#bba-theme-btn .tl{display:none}footer.site,footer{padding-right:58px!important}}' +
+  /* on activity pages it lives inside the bottom bar */
+  '#bba-kit #bba-theme-btn{background:transparent!important;color:rgba(255,255,255,.85)!important;border:1px solid rgba(255,255,255,.3)!important;border-radius:6px!important;height:32px!important;width:34px!important;padding:0!important;font-size:15px!important;opacity:1}' +
+  '#bba-kit #bba-theme-btn .tl{display:none}' +
+  'html[data-theme=dark][data-theme-mode=filter] #bba-kit #bba-theme-btn{filter:none}' +
+  '.bba-strip #bba-theme-btn{position:static;width:34px;height:34px;padding:0;justify-content:center;box-shadow:none;font-size:15px;flex:0 0 auto}' +
+  '.bba-strip #bba-theme-btn .tl{display:none}' +
+  '@media (max-width:640px){.bba-strip{gap:8px!important;padding:8px 10px!important}.bba-strip a.bba-send{padding:9px 11px!important}}' +
   'html[data-theme=dark][data-theme-mode=vars] #bba-theme-btn{background:#1B202B;color:#E7E9EF;border-color:#3F4759}' +
   '@media print{html[data-theme=dark]{filter:none!important;color-scheme:light}#bba-theme-btn{display:none!important}}';
 
@@ -77,7 +86,8 @@
     else { root.removeAttribute("data-theme"); clearFix(); }
     var b = document.getElementById("bba-theme-btn");
     if (b){
-      b.textContent = v === "dark" ? "☀ Light mode" : "☾ Dark mode";
+      b.innerHTML = (v === "dark" ? "☀" : "☾") + '<span class="tl">\u00a0' + (v === "dark" ? "Light mode" : "Dark mode") + '</span>';
+      b.setAttribute("aria-label", v === "dark" ? "Light mode" : "Dark mode");
       b.setAttribute("aria-pressed", v === "dark" ? "true" : "false");
       b.title = v === "dark" ? "Switch back to the light pages" : "Switch to dark pages (remembered on this device)";
     }
@@ -154,6 +164,16 @@
     b.addEventListener("click", function(){ var v = get() === "dark" ? "light" : "dark"; set(v); apply(v); });
     document.body.appendChild(b);
     apply(get());
+    /* where an activity's bottom bar exists (it is built a moment later), sit in it */
+    var tries = 0;
+    (function dock(){
+      var act = document.querySelector("#bba-kit .act"), min = act && act.querySelector(".min");
+      if (act){ b.style.bottom = ""; delete b.dataset.bbaBottom; delete b.dataset.bbaSet;
+                if (min) act.insertBefore(b, min); else act.appendChild(b); return; }
+      var own = document.querySelector(".bba-strip");
+      if (own && tries > 9){ b.style.bottom = ""; own.insertBefore(b, own.querySelector(".bba-hub") || null); return; }
+      if (++tries < 30) setTimeout(dock, 100);
+    })();
   }
   addStyle();
   if (get() === "dark") apply("dark");           /* as early as possible, to avoid a white flash */
