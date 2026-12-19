@@ -1,843 +1,136 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Práctica Interactiva: Jóvenes de Origen Migratorio en España</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            padding: 20px;
-            line-height: 1.6;
-        }
-        
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-        
-        .header {
-            background: white;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            margin-bottom: 20px;
-            text-align: center;
-        }
-        
-        .header h1 {
-            color: #667eea;
-            margin-bottom: 10px;
-        }
-        
-        .content-box {
-            background: white;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            margin-bottom: 20px;
-        }
-        
-        .reading-text {
-            background: #f8f9fa;
-            padding: 25px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            border-left: 5px solid #667eea;
-        }
-        
-        .reading-text h2 {
-            color: #667eea;
-            margin-bottom: 15px;
-            font-size: 24px;
-        }
-        
-        .reading-text h3 {
-            color: #764ba2;
-            margin: 20px 0 10px 0;
-            font-size: 18px;
-        }
-        
-        .reading-text p {
-            margin-bottom: 15px;
-            text-align: justify;
-        }
-        
-        .reading-text ul {
-            margin-left: 30px;
-            margin-bottom: 15px;
-        }
-        
-        .reading-text li {
-            margin-bottom: 8px;
-        }
-        
-        .tabs {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-        }
-        
-        .tab {
-            padding: 12px 20px;
-            background: #667eea;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 14px;
-            transition: all 0.3s;
-        }
-        
-        .tab:hover {
-            background: #5568d3;
-            transform: translateY(-2px);
-        }
-        
-        .tab.active {
-            background: #764ba2;
-        }
-        
-        .activity-section {
-            display: none;
-        }
-        
-        .activity-section.active {
-            display: block;
-        }
-        
-        .question {
-            background: #f8f9fa;
-            padding: 20px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            border-left: 4px solid #667eea;
-        }
-        
-        .question-text {
-            font-weight: bold;
-            margin-bottom: 15px;
-            font-size: 16px;
-        }
-        
-        .options {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        
-        .option {
-            padding: 12px 15px;
-            border: 2px solid #ddd;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.3s;
-            background: white;
-        }
-        
-        .option:hover {
-            border-color: #667eea;
-            background: #f0f4ff;
-        }
-        
-        .option.selected {
-            border-color: #667eea;
-            background: #e8eeff;
-        }
-        
-        .option.correct {
-            border-color: #28a745;
-            background: #d4edda;
-        }
-        
-        .option.incorrect {
-            border-color: #dc3545;
-            background: #f8d7da;
-        }
-        
-        .explanation {
-            margin-top: 10px;
-            padding: 10px;
-            background: #fff3cd;
-            border-radius: 5px;
-            font-size: 14px;
-            border-left: 3px solid #ffc107;
-        }
-        
-        .gap-fill-text {
-            font-size: 16px;
-            line-height: 2;
-        }
-        
-        .gap-input {
-            display: inline-block;
-            min-width: 120px;
-            padding: 5px 10px;
-            border: none;
-            border-bottom: 2px solid #667eea;
-            margin: 0 5px;
-            font-size: 16px;
-        }
-        
-        .gap-input.correct {
-            background: #d4edda;
-            border-bottom-color: #28a745;
-        }
-        
-        .gap-input.incorrect {
-            background: #f8d7da;
-            border-bottom-color: #dc3545;
-        }
-        
-        .answers-box {
-            margin-top: 20px;
-            padding: 15px;
-            background: #e3f2fd;
-            border-radius: 8px;
-        }
-        
-        .buttons {
-            display: flex;
-            gap: 15px;
-            margin-top: 20px;
-            flex-wrap: wrap;
-        }
-        
-        .btn {
-            padding: 12px 25px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 16px;
-            font-weight: bold;
-            transition: all 0.3s;
-        }
-        
-        .btn-check {
-            background: #28a745;
-            color: white;
-            flex: 1;
-        }
-        
-        .btn-check:hover {
-            background: #218838;
-        }
-        
-        .btn-reset {
-            background: #ff9800;
-            color: white;
-        }
-        
-        .btn-reset:hover {
-            background: #e68900;
-        }
-        
-        .btn-back {
-            background: #6c757d;
-            color: white;
-        }
-        
-        .btn-back:hover {
-            background: #5a6268;
-        }
-        
-        .score-box {
-            padding: 20px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border-radius: 10px;
-            text-align: center;
-            font-size: 20px;
-        }
-        
-        .score-box .score {
-            font-size: 32px;
-            font-weight: bold;
-            margin: 10px 0;
-        }
-        
-        /* Image styling */
-        .image-container {
-            text-align: center;
-            margin: 20px 0;
-        }
-        
-        .content-image {
-            max-width: 100%;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            margin: 10px 0;
-        }
-        
-        .image-caption {
-            font-style: italic;
-            color: #666;
-            margin-top: 5px;
-            font-size: 14px;
-            text-align: center;
-        }
-        
-        .image-source {
-            font-size: 12px;
-            color: #888;
-            margin-top: 5px;
-            text-align: center;
-        }
-        
-        .image-source a {
-            color: #667eea;
-            text-decoration: none;
-        }
-        
-        .image-source a:hover {
-            text-decoration: underline;
-        }
-        
-        @media (max-width: 768px) {
-            .tabs {
-                flex-direction: column;
-            }
-            
-            .tab {
-                width: 100%;
-            }
-            
-            .buttons {
-                flex-direction: column;
-            }
-            
-            .btn {
-                width: 100%;
-            }
-        }
-    </style>
-<script>window.BBA_SKIN={"hide": []};</script>
-<script src="bba-legacy-skin.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La población de España: inmigración y récord</title>
+<style>
+  :root{--paper:#FBFAF6;--card:#fff;--ink:#1A2440;--soft:#4A5570;--bleu:#2B4C9B;--pale:#EDF1FA;--accent:#C0142E;--line:#E5E2D8}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:17px;line-height:1.7;padding:24px 16px 150px}
+  .wrap{max-width:900px;margin:0 auto}
+  h1{font-size:1.7rem;margin:0 0 4px;color:var(--bleu)}
+  .sub{color:var(--soft);margin:0 0 18px}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:22px}
+  .intro p{margin:0 0 8px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:22px}
+  h2{font-size:1.2rem;color:var(--bleu);margin:0 0 2px}
+  .meta{font-size:.92rem;color:var(--soft);margin:0 0 10px}
+  .ctx{background:var(--pale);border-left:4px solid var(--bleu);padding:8px 12px;border-radius:0 6px 6px 0;font-size:.96rem;margin:0 0 12px}
+  .warn{border-left-color:var(--accent);background:#FBF1F2}
+  blockquote{margin:0 0 12px;padding:10px 16px;border-left:3px solid #B9B3A3;background:#FDFCF8;font-family:Georgia,'Times New Roman',serif;font-size:1.02rem;line-height:1.65}
+  blockquote p{margin:0 0 9px} blockquote p:last-child{margin:0}
+  blockquote .who{font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:.88rem;color:var(--soft);font-weight:bold}
+  .resume{margin:0 0 12px;padding:10px 16px;border:1px dashed #B9B3A3;border-radius:6px;font-size:.98rem}
+  .resume .lab{display:block;font-size:.85rem;color:var(--soft);margin-bottom:4px}
+  .src{font-size:.82rem;color:var(--soft);margin:-4px 0 12px}
+  .src a{color:var(--bleu)}
+  .bank{border:1px dashed var(--bleu);border-radius:6px;padding:5px 12px;margin:0 0 10px;font-size:.94rem}
+  .bank b{color:var(--bleu)}
+  ol.q{margin:0;padding-left:1.4em} ol.q li{margin:0 0 10px}
+  input.g{font:inherit;font-size:.98em;border:none;border-bottom:2px solid var(--bleu);background:#F6F8FD;padding:1px 6px;width:10em;text-align:center;color:var(--ink);border-radius:3px 3px 0 0}
+  input.g.s{width:6.5em} input.g.l{width:16em}
+  input.g:focus{outline:2px solid #9DB3E6;background:#fff}
+  textarea{width:100%;font:inherit;border:1.5px solid var(--line);border-radius:6px;padding:8px 10px;min-height:84px;background:#fff;color:inherit;margin-top:4px}
+  .defi-li{color:var(--accent)} .defi-li .subq{color:var(--ink);margin:4px 0} .defi-li b{color:var(--accent)} .defi-li textarea{color:var(--ink)}
+  .gl{border-bottom:1px dotted var(--bleu);cursor:help}
+  table.qp{width:100%;border-collapse:collapse;font-size:.97rem} table.qp td{border-top:1px solid var(--line);padding:6px 4px;vertical-align:middle}
+  table.qp td:last-child{width:11em;text-align:right}
+  .defi{border:2px dashed var(--accent);border-radius:10px;padding:14px 18px;background:#FDF7F8}
+  .defi h2{color:var(--accent)}
+  nav.toc{font-size:.93rem;margin:0 0 20px} nav.toc a{color:var(--bleu);text-decoration:none;margin-right:10px;white-space:nowrap}
+  .before{font-size:.95rem;margin:0 0 6px}
+  .keys{font-size:.93rem;margin:0 0 12px;color:var(--soft)} .keys b{color:var(--ink)}
+  .starters{font-size:.9rem;color:var(--soft);background:#F5F4EE;border-left:3px solid #C9C3B3;padding:4px 10px;margin:6px 0 0;border-radius:0 4px 4px 0}
+  .starters b{color:var(--ink)} .defi-li .starters{color:var(--soft)}
+  table.rep{width:100%;border-collapse:collapse;font-size:.95rem;margin:0 0 12px} table.rep td,table.rep th{border-top:1px solid var(--line);padding:5px 6px;vertical-align:top;text-align:left} table.rep th{color:var(--bleu)}
+  p.txt{margin:6px 0 0;line-height:2}
+  h3{font-size:1.02rem;color:var(--bleu);margin:16px 0 6px}
+  nav.toc{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 20px;font-size:.92rem} nav.toc a{color:var(--bleu)}
+  button.chk{margin-top:12px;font:inherit;font-size:.95rem;background:var(--bleu);color:#fff;border:none;border-radius:6px;padding:7px 16px;cursor:pointer}
+  button.chk:hover{filter:brightness(1.1)}
+  .chkout{margin-left:12px;font-size:.95rem;color:var(--soft)}
+  select.g{font:inherit;font-size:.95em;border:1.5px solid var(--bleu);border-radius:4px;background:#F6F8FD;padding:2px 4px;color:var(--ink)}
+  .hint{font-size:.92rem;color:var(--soft);margin:8px 0}
+
+  .duo{display:grid;grid-template-columns:7.5em 1fr 1fr;gap:4px 14px;margin:0 0 10px;align-items:start}
+  .duo .lab{font-size:.82rem;font-weight:bold;color:var(--soft);padding-top:8px}
+  .duo .fr{padding:8px 12px;border-left:3px solid var(--bleu);background:#FDFCF8;font-family:Georgia,'Times New Roman',serif;font-size:1rem;line-height:1.6}
+  .duo .enq{padding:8px 12px;color:var(--soft);font-size:.95rem;line-height:1.55;font-style:italic}
+  .duo .ref{display:block;font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:.8rem;color:var(--soft);margin-top:3px}
+  .txt p{margin:0 0 .6em}
+  div.txt{padding:10px 14px;border-left:3px solid var(--bleu);background:#FDFCF8;font-family:Georgia,'Times New Roman',serif;line-height:1.65;margin-bottom:10px}
+  .srcline{font-size:.8rem;color:var(--soft);margin:-4px 0 10px}
+  .en{font-size:.86rem;color:var(--soft);font-style:italic}
+  .lyr{white-space:pre-line}
+  .trrow{margin:0 0 10px}.trsrc{margin:0 0 4px;font-family:Georgia,serif}.trrow textarea{min-height:52px}
+  @media (max-width:720px){.duo{grid-template-columns:1fr}.duo .lab{padding-top:0}}
+  button.chk{font:inherit;font-size:.95rem;background:var(--bleu);color:#fff;border:none;border-radius:6px;padding:6px 14px;cursor:pointer;margin-top:8px}
+  .chkout{margin-left:10px;font-size:.93rem;color:var(--soft)}
+  table.qp td:last-child{width:auto;min-width:14em}
+  table.qp select{max-width:100%}
+</style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>📚 Práctica Interactiva</h1>
-            <p>Jóvenes de Origen Migratorio en España</p>
-        </div>
-        
-        <div class="content-box">
-            <div class="reading-text" id="readingText">
-                <h2>DEMOGRAFÍA - Población Extranjera en España</h2>
-                <p><strong>Actualizado:</strong> Jueves, 9 mayo 2024</p>
-                
-                <p class="image-source">Fuente: <a href="https://www.elmundo.es" target="_blank">El Mundo</a></p>
-                
-                <p>La <strong>población de nacionalidad extranjera residente</strong> en España ha superado en el primer trimestre del año el <strong>récord de 6,58 millones</strong> de personas tras sumar a 85.684 entre enero y marzo, según los datos provisionales de población publicados este jueves por el INE.</p>
-                
-                <p>De esta forma, el número total de residentes en el país se situó al término de ese periodo en <strong>48.692.804 habitantes</strong>, de los que 42.111.776 (el 86,5%) son de nacionalidad española. Este grupo ha perdido 3.300 miembros en los primeros tres meses del año.</p>
-                
-                <p>El incremento de la población registrado en el primer trimestre ha sido <strong>inferior al que se produjo en el mismo periodo de 2023</strong>, cuando el país sumó 147.828 habitantes, casi el doble que ahora; y también más débil del registrado en el mismo periodo de 2022 (122.418 residentes nuevos).</p>
-                
-                <p>El INE ha explicado que "el crecimiento poblacional de España <strong>se debió casi en su totalidad al incremento de personas nacidas en el extranjero</strong>", un colectivo que dista del de nacionalidad extranjera porque ha habido parte de este grupo que ya ha adquirido la nacionalidad española. De ahí que en total residan en el país <strong>8,91 millones de personas nacidas en otros países</strong>.</p>
-                
-                <p>Si se atiende al país de nacimiento y no a la nacionalidad, España cuenta con <strong>39,77 millones de nativos</strong> y 8,91 millones de extranjeros.</p>
-                
-                <h3>Principales Nacionalidades</h3>
-                <p>El crecimiento de los residentes foráneos se debió principalmente al incremento de los ciudadanos <strong>inmigrantes</strong>, que llegaron al país en ese periodo. Sus principales nacionalidades fueron:</p>
-                <ul>
-                    <li><strong>Colombiana</strong>: 39.200 nuevos residentes</li>
-                    <li><strong>Marroquí</strong>: 26.000 nuevos residentes</li>
-                    <li><strong>Venezolana</strong>: 22.600 nuevos residentes</li>
-                    <li><strong>Perú</strong>: 15.600 nuevos residentes</li>
-                    <li><strong>Italia</strong>: 9.700 nuevos residentes</li>
-                </ul>
-                
-                <p>En cuarto lugar figura España, ya que el país recibió a 18.500 emigrantes retornados.</p>
-                
-                <p>La llegada de población de estos países estuvo compensada por la <strong>salida de residentes a otros países</strong>. En total, en el primer trimestre se fueron de España 10.000 ciudadanos nativos; 9.900 marroquíes; 8.000 rumanos; 7.800 colombianos; y 3.300 británicos, entre otros.</p>
-                
-                <h3>SEIS REGIONES PIERDEN POBLACIÓN</h3>
-                <p>Por comunidades autónomas, <strong>Madrid fue la que registró el mayor incremento</strong> de población en el primer trimestre (un 0,44% más), seguida de Melilla, la Comunidad Valenciana y Cataluña. Hubo seis que perdieron habitantes: Aragón, Extremadura, Castilla y León, el Principado de Asturias, Cantabria y Ceuta.</p>
-                
-                <h3>Evolución por Edad</h3>
-                <p>Si se analiza la evolución de la población por edad, se observa que el grupo quinquenal que más ha incrementado el número de residentes es el <strong>de 80 a 84 años</strong> (con 26.200 habitantes más), seguido del de <strong>65 a 69 años</strong> (con 25.900 personas más) y el de <strong>60 a 64 años</strong> (+22.444).</p>
-                
-                <p>Las franjas de población más joven son las que más habitantes pierden. El grupo con más pérdida es del <strong>40 a 44 años (-25.800)</strong>, seguido del de <strong>niños de 5 a 9 años (-15.300)</strong>, de 0 a 4 años (-11.700), y de 45 a 49 años (-5.000).</p>
-            </div>
-            
-            <div class="tabs">
-                <button class="tab active" onclick="showTab('reading')">📖 Lectura</button>
-                <button class="tab" onclick="showTab('activity1')">Actividad 1</button>
-                <button class="tab" onclick="showTab('activity5')">Actividad 5</button>
-                <button class="tab" onclick="showTab('activity7')">Actividad 7</button>
-                <button class="tab" onclick="showTab('activity9')">Actividad 9</button>
-            </div>
-            
-            <!-- Reading Tab -->
-            <div id="reading" class="activity-section active">
-                <p style="text-align: center; color: #667eea; font-size: 18px;">👆 Lee el texto arriba y luego practica con las actividades</p>
-            </div>
-            
-            <!-- Activity 1 -->
-            <div id="activity1" class="activity-section">
-                <h2 style="margin-bottom: 20px;">Actividad 1: Opción Múltiple</h2>
-                <div id="activity1Questions"></div>
-                <div class="buttons">
-                    <button class="btn btn-check" onclick="checkActivity('activity1')">Comprobar Respuestas</button>
-                    <button class="btn btn-reset" onclick="resetActivity('activity1')">Reintentar</button>
-                </div>
-                <div id="activity1Score"></div>
-            </div>
-            
-            <!-- Activity 5 -->
-            <div id="activity5" class="activity-section">
-                <h2 style="margin-bottom: 20px;">Actividad 5: Verdadero/Falso/No Mencionado</h2>
-                <div id="activity5Questions"></div>
-                <div class="buttons">
-                    <button class="btn btn-check" onclick="checkActivity('activity5')">Comprobar Respuestas</button>
-                    <button class="btn btn-reset" onclick="resetActivity('activity5')">Reintentar</button>
-                </div>
-                <div id="activity5Score"></div>
-            </div>
-            
-            <!-- Activity 7 -->
-            <div id="activity7" class="activity-section">
-                <h2 style="margin-bottom: 20px;">Actividad 7: Opción Múltiple (3 opciones)</h2>
-                <div id="activity7Questions"></div>
-                <div class="buttons">
-                    <button class="btn btn-check" onclick="checkActivity('activity7')">Comprobar Respuestas</button>
-                    <button class="btn btn-reset" onclick="resetActivity('activity7')">Reintentar</button>
-                </div>
-                <div id="activity7Score"></div>
-            </div>
-            
-            <!-- Activity 9 -->
-            <div id="activity9" class="activity-section">
-                <h2 style="margin-bottom: 20px;">Actividad 9: Rellenar Huecos</h2>
-                <div class="question">
-                    <div class="gap-fill-text" id="gapFillText"></div>
-                </div>
-                <div class="answers-box" id="correctAnswers" style="display: none;">
-                    <strong>Respuestas correctas:</strong>
-                    <ul id="answersList"></ul>
-                </div>
-                <div class="buttons">
-                    <button class="btn btn-check" onclick="checkActivity('activity9')">Comprobar Respuestas</button>
-                    <button class="btn btn-reset" onclick="resetActivity('activity9')">Reintentar</button>
-                </div>
-                <div id="activity9Score"></div>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        const activities = {
-            activity1: {
-                questions: [
-                    {
-                        q: '¿Qué cifra alcanzó la población de nacionalidad extranjera en el primer trimestre de 2024?',
-                        options: ['8,91 millones', '6,58 millones', '7,45 millones', '5,32 millones'],
-                        correct: 1
-                    },
-                    {
-                        q: '¿Qué nacionalidad tuvo el mayor incremento de nuevos residentes en España?',
-                        options: ['Marroquí', 'Venezolana', 'Colombiana', 'Italiana'],
-                        correct: 2
-                    },
-                    {
-                        q: '¿Qué región tuvo el mayor aumento de población en el primer trimestre?',
-                        options: ['Cataluña', 'Madrid', 'Aragón', 'Melilla'],
-                        correct: 1
-                    },
-                    {
-                        q: '¿Cuál fue el grupo de edad que más creció en población?',
-                        options: ['De 65 a 69 años', 'De 80 a 84 años', 'De 60 a 64 años', 'De 40 a 44 años'],
-                        correct: 1
-                    }
-                ]
-            },
-            activity5: {
-                questions: [
-                    {
-                        q: 'La población de nacionalidad extranjera alcanzó los 8,91 millones en 2024.',
-                        options: ['Verdadero', 'Falso', 'No mencionado'],
-                        correct: 1,
-                        explanation: 'Los 8,91 millones son personas nacidas en el extranjero. La población de nacionalidad extranjera fue de 6,58 millones.'
-                    },
-                    {
-                        q: 'La Comunidad de Madrid fue la región que más perdió población en el primer trimestre de 2024.',
-                        options: ['Verdadero', 'Falso', 'No mencionado'],
-                        correct: 1,
-                        explanation: 'Madrid tuvo el mayor incremento de población (0,44%).'
-                    },
-                    {
-                        q: 'En el primer trimestre, llegaron a España más colombianos que venezolanos.',
-                        options: ['Verdadero', 'Falso', 'No mencionado'],
-                        correct: 0,
-                        explanation: 'Llegaron 39.200 colombianos frente a 22.600 venezolanos.'
-                    },
-                    {
-                        q: 'El grupo de edad de 85 a 89 años creció significativamente en el primer trimestre.',
-                        options: ['Verdadero', 'Falso', 'No mencionado'],
-                        correct: 1,
-                        explanation: 'Este grupo disminuyó en 17.818 personas.'
-                    },
-                    {
-                        q: 'La salida de residentes extranjeros equilibró el número de llegadas a España.',
-                        options: ['Verdadero', 'Falso', 'No mencionado'],
-                        correct: 0,
-                        explanation: 'El texto menciona que la llegada estuvo compensada por la salida de residentes.'
-                    },
-                    {
-                        q: 'La Comunidad Valenciana fue una de las regiones con más crecimiento poblacional.',
-                        options: ['Verdadero', 'Falso', 'No mencionado'],
-                        correct: 0,
-                        explanation: 'Se menciona junto a Madrid, Melilla y Cataluña como regiones con crecimiento.'
-                    }
-                ]
-            },
-            activity7: {
-                questions: [
-                    {
-                        q: '¿Qué porcentaje de la población española tiene nacionalidad española?',
-                        options: ['86,5%', '90%', '79%'],
-                        correct: 0
-                    },
-                    {
-                        q: '¿Cuántos ciudadanos colombianos llegaron a España en el primer trimestre?',
-                        options: ['26.000', '22.600', '39.200'],
-                        correct: 2
-                    },
-                    {
-                        q: '¿Qué grupo de edad perdió más población?',
-                        options: ['40 a 44 años', '0 a 4 años', '10 a 14 años'],
-                        correct: 0
-                    },
-                    {
-                        q: '¿Cuántos ciudadanos nativos abandonaron España en este periodo?',
-                        options: ['10.000', '9.900', '8.000'],
-                        correct: 0
-                    },
-                    {
-                        q: '¿Cuántos emigrantes retornados llegaron a España en el primer trimestre?',
-                        options: ['18.500', '15.600', '7.400'],
-                        correct: 0
-                    },
-                    {
-                        q: '¿Qué región tuvo el segundo mayor incremento de población?',
-                        options: ['Madrid', 'Melilla', 'Cataluña'],
-                        correct: 1
-                    },
-                    {
-                        q: '¿Cuántos británicos abandonaron España en el primer trimestre?',
-                        options: ['4.500', '3.300', '3.000'],
-                        correct: 1
-                    }
-                ]
-            }
-        };
-
-        const gapFillData = {
-            text: 'En el primer trimestre de 2024, España alcanzó un récord de ___ millones de personas extranjeras, principalmente de nacionalidad ___, ___ y ___. En cuanto a la evolución por edades, el grupo de ___ registró el mayor aumento, mientras que las edades más jóvenes, especialmente entre ___ y ___, sufrieron descensos importantes.',
-            answers: ['6,58', 'colombiana', 'marroquí', 'venezolana', '80 a 84 años', '40 a 44 años', '5 a 9 años'],
-            // Flexible alternatives for age ranges
-            alternatives: [
-                ['6,58', '6.58'], 
-                ['colombiana'], 
-                ['marroquí'], 
-                ['venezolana'],
-                ['80 a 84 años', '80-84 años', '80 a 84', '80-84'],
-                ['40 a 44 años', '40-44 años', '40 a 44', '40-44'],
-                ['5 a 9 años', '5-9 años', '5 a 9', '5-9']
-            ]
-        };
-
-        let userAnswers = {};
-
-        function initActivities() {
-            // Initialize Activity 1
-            renderMultipleChoice('activity1');
-            
-            // Initialize Activity 5
-            renderTrueFalse('activity5');
-            
-            // Initialize Activity 7
-            renderMultipleChoice('activity7');
-            
-            // Initialize Activity 9
-            renderGapFill();
-        }
-
-        function renderMultipleChoice(activityId) {
-            const container = document.getElementById(activityId + 'Questions');
-            const activity = activities[activityId];
-            
-            container.innerHTML = activity.questions.map((q, qIndex) => `
-                <div class="question">
-                    <div class="question-text">${qIndex + 1}. ${q.q}</div>
-                    <div class="options">
-                        ${q.options.map((option, oIndex) => `
-                            <div class="option" onclick="selectOption('${activityId}', ${qIndex}, ${oIndex})">
-                                ${option}
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function renderTrueFalse(activityId) {
-            const container = document.getElementById(activityId + 'Questions');
-            const activity = activities[activityId];
-            
-            container.innerHTML = activity.questions.map((q, qIndex) => `
-                <div class="question">
-                    <div class="question-text">${qIndex + 1}. ${q.q}</div>
-                    <div class="options">
-                        ${q.options.map((option, oIndex) => `
-                            <div class="option" onclick="selectOption('${activityId}', ${qIndex}, ${oIndex})">
-                                ${option}
-                            </div>
-                        `).join('')}
-                    </div>
-                    <div class="explanation" id="${activityId}-explanation-${qIndex}" style="display: none;">
-                        <strong>Explicación:</strong> ${q.explanation}
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function renderGapFill() {
-            const parts = gapFillData.text.split('___');
-            let html = '';
-            
-            parts.forEach((part, i) => {
-                html += part;
-                if (i < gapFillData.answers.length) {
-                    html += `<input type="text" class="gap-input" id="gap-${i}" />`;
-                }
-            });
-            
-            document.getElementById('gapFillText').innerHTML = html;
-            
-            const answersList = document.getElementById('answersList');
-            answersList.innerHTML = gapFillData.answers.map(answer => 
-                `<li>${answer}</li>`
-            ).join('');
-        }
-
-        function selectOption(activityId, questionIndex, optionIndex) {
-            const key = `${activityId}-${questionIndex}`;
-            userAnswers[key] = optionIndex;
-            
-            // Update UI
-            const question = document.querySelectorAll(`#${activityId}Questions .question`)[questionIndex];
-            const options = question.querySelectorAll('.option');
-            options.forEach((opt, idx) => {
-                opt.classList.remove('selected');
-                if (idx === optionIndex) {
-                    opt.classList.add('selected');
-                }
-            });
-        }
-
-        function checkActivity(activityId) {
-            if (activityId === 'activity9') {
-                checkGapFill();
-                return;
-            }
-            
-            const activity = activities[activityId];
-            let correct = 0;
-            
-            activity.questions.forEach((q, qIndex) => {
-                const userAnswer = userAnswers[`${activityId}-${qIndex}`];
-                const isCorrect = userAnswer === q.correct;
-                
-                if (isCorrect) correct++;
-                
-                const question = document.querySelectorAll(`#${activityId}Questions .question`)[qIndex];
-                const options = question.querySelectorAll('.option');
-                
-                options.forEach((opt, oIndex) => {
-                    opt.onclick = null;
-                    opt.classList.remove('selected');
-                    
-                    if (oIndex === q.correct) {
-                        opt.classList.add('correct');
-                    } else if (oIndex === userAnswer && userAnswer !== q.correct) {
-                        opt.classList.add('incorrect');
-                    }
-                });
-                
-                // Show explanation for activity5
-                if (activityId === 'activity5') {
-                    const explanation = document.getElementById(`${activityId}-explanation-${qIndex}`);
-                    if (explanation) {
-                        explanation.style.display = 'block';
-                    }
-                }
-            });
-            
-            const scoreBox = document.getElementById(activityId + 'Score');
-            const percentage = Math.round((correct / activity.questions.length) * 100);
-            scoreBox.innerHTML = `
-                <div class="score-box" style="margin-top: 20px;">
-                    <div>Puntuación</div>
-                    <div class="score">${correct} / ${activity.questions.length}</div>
-                    <div>${percentage}% correcto</div>
-                </div>
-            `;
-        }
-
-        function checkGapFill() {
-            let correct = 0;
-            
-            gapFillData.answers.forEach((answer, i) => {
-                const input = document.getElementById(`gap-${i}`);
-                const userAnswer = input.value.trim().toLowerCase();
-                const correctAnswers = gapFillData.alternatives[i].map(a => a.toLowerCase());
-                
-                if (correctAnswers.includes(userAnswer)) {
-                    correct++;
-                    input.classList.add('correct');
-                    input.classList.remove('incorrect');
-                } else {
-                    input.classList.add('incorrect');
-                    input.classList.remove('correct');
-                }
-                input.disabled = true;
-            });
-            
-            document.getElementById('correctAnswers').style.display = 'block';
-            
-            const scoreBox = document.getElementById('activity9Score');
-            const percentage = Math.round((correct / gapFillData.answers.length) * 100);
-            scoreBox.innerHTML = `
-                <div class="score-box" style="margin-top: 20px;">
-                    <div>Puntuación</div>
-                    <div class="score">${correct} / ${gapFillData.answers.length}</div>
-                    <div>${percentage}% correcto</div>
-                </div>
-            `;
-        }
-
-        function resetActivity(activityId) {
-            if (activityId === 'activity9') {
-                gapFillData.answers.forEach((answer, i) => {
-                    const input = document.getElementById(`gap-${i}`);
-                    input.value = '';
-                    input.disabled = false;
-                    input.classList.remove('correct', 'incorrect');
-                });
-                document.getElementById('correctAnswers').style.display = 'none';
-                document.getElementById('activity9Score').innerHTML = '';
-            } else {
-                // Clear user answers
-                Object.keys(userAnswers).forEach(key => {
-                    if (key.startsWith(activityId)) {
-                        delete userAnswers[key];
-                    }
-                });
-                
-                // Re-render the activity
-                if (activityId === 'activity5') {
-                    renderTrueFalse(activityId);
-                } else {
-                    renderMultipleChoice(activityId);
-                }
-                
-                // Clear score
-                document.getElementById(activityId + 'Score').innerHTML = '';
-            }
-        }
-
-        function showTab(tabName) {
-            // Hide all sections
-            document.querySelectorAll('.activity-section').forEach(section => {
-                section.classList.remove('active');
-            });
-            
-            // Remove active class from all tabs
-            document.querySelectorAll('.tab').forEach(tab => {
-                tab.classList.remove('active');
-            });
-            
-            // Show selected section
-            document.getElementById(tabName).classList.add('active');
-            
-            // Add active class to clicked tab
-            event.target.classList.add('active');
-            
-            // Scroll to top
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        // Initialize on page load
-        window.onload = initActivities;
-    </script>
-<script>window.BBA_KIT = {check:false};</script>
-    <script src="bba-kit-es.js" defer></script>
-<script src="bba-send-strip.js" defer></script>
-<script>/* BBA progress hookup: counter + saved score for the hub tile (Oct 2026) */
-window.BBA_HOOKED=true;
-window.addEventListener("load",function(){
-  if(!window.BBAMeter)return;
-  var NAMEISH=/(^|[-_\s])(name|nom|nombre|prenom|apellido|student|eleve|alumno|candidate)([-_\s]|$)/i;
-  function bbaFields(scope){
-    var root=(scope&&document.querySelector(scope))||document.body, groups={}, list=[];
-    Array.prototype.forEach.call(root.querySelectorAll("input,select,textarea"),function(e){
-      var t=(e.type||"").toLowerCase();
-      if(e.closest("#bba-kit,#bba-howto,.bba-meter,#bba-resume")) return;
-      if(["hidden","button","submit","reset","file","range","color","search"].indexOf(t)>=0||e.disabled||e.readOnly) return;
-      if(NAMEISH.test(e.id||"")||NAMEISH.test(e.name||"")||NAMEISH.test(e.placeholder||"")) return;
-      if(t==="radio"||t==="checkbox"){ var k=t+":"+(e.name||e.id||Math.random()); if(!groups[k]){groups[k]=[];list.push(groups[k]);} groups[k].push(e); }
-      else list.push([e]);
+<div class="wrap">
+  <h1>España bate su récord de población</h1>
+  <p class="sub">Immigration and population — official INE figures, autumn 2026 · Theme 3 · Paper 1</p>
+  <div class="intro"><p>Three short cards built on the latest official figures from Spain's statistics office (INE). On each card: read, fill the gaps, answer the questions, then press <b>Comprobar</b>. The last card ends with a Reto for Paper 2 or the oral.</p></div>
+  <nav class="toc"><a href="#c1">1 Récord</a><a href="#c2">2 Nacionalidad</a><a href="#c3">3 Regiones</a></nav>
+<section id="c1">
+<h2>1. Un nuevo récord de población</h2>
+<p class="meta">The latest official figures (INE, November 2026)</p>
+<div class="txt"><p>A 1 de octubre de 2026, España tenía 49.935.642 habitantes: es la cifra más alta de su historia. En solo tres meses, la población aumentó en 130.223 personas, y en un año, en más de 435.000.</p><p>¿De dónde viene este crecimiento? Casi por completo de la inmigración: el 98,8 % del aumento se debe a personas nacidas en el extranjero. Hoy viven en España 10.433.091 personas nacidas en otro país, es decir, uno de cada cinco habitantes. A principios de 2026, España <span class="gl" title="went over">superó</span> por primera vez los diez millones de habitantes nacidos en el extranjero.</p></div>
+<p class="srcline">Fuentes: INE, Estadística Continua de Población, 1 de octubre de 2026 (nota de prensa del 12 de noviembre de 2026) y 1 de enero de 2026 (12 de febrero de 2026).</p>
+<ol class="q"><li>Completa · <i>Fill the gaps</i><div class="bank"><b>Banco de palabras :</b> récord · inmigración · cinco · diez · aumentó</div><p class="txt">La población de España es un <input class="g s" data-answer="récord" data-why="Highest in the historical series." aria-label="gap"> histórico. En tres meses <input class="g s" data-answer="aumentó" data-why="+130.223 people." aria-label="gap"> en más de 130.000 personas. El crecimiento viene casi todo de la <input class="g" data-answer="inmigración" data-why="98,8 % of growth." aria-label="gap">. Uno de cada <input class="g s" data-answer="cinco" data-why="10,4 million out of 49,9 million." aria-label="gap"> habitantes nació en el extranjero. En 2026, por primera vez, superaron los <input class="g s" data-answer="diez" data-why="Ten million foreign-born residents." aria-label="gap"> millones.</p></li><li>Elige · <i>Choose</i><table class="qp"><tr><td>Sin la inmigración, la población de España…<br><span class="en">Without immigration, Spain's population…</span></td><td><select class="g" data-answer="casi no crecería" data-why="98,8 % of growth comes from foreign-born residents."><option value="">— elige —</option><option>casi no crecería</option><option>crecería el doble</option><option>sería la misma que en 1975</option></select></td></tr><tr><td>¿Qué significa «el 98,8 % del aumento»?<br><span class="en">What does “98.8% of the increase” mean?</span></td><td><select class="g" data-answer="Casi todas las personas nuevas nacieron fuera de España" data-why="It is a share of the growth, not of the population."><option value="">— elige —</option><option>Casi todas las personas nuevas nacieron fuera de España</option><option>Casi todos los habitantes son extranjeros</option><option>La población ha aumentado un 98,8 %</option></select></td></tr></table></li></ol>
+<button class="chk" type="button">Comprobar · Check this card</button><span class="chkout"></span></section>
+<section id="c2">
+<h2>2. Nacidos fuera, pero no siempre extranjeros</h2>
+<p class="meta">Born abroad ≠ foreign national</p>
+<div class="txt"><p>Hay que distinguir dos cifras. Las personas <b>nacidas en el extranjero</b> son 10,4 millones. Las personas de <b>nacionalidad extranjera</b> son menos: 7.518.237. ¿Por qué? Porque muchas personas nacidas fuera ya han obtenido la nacionalidad española.</p><p>Los que más llegaron en el tercer trimestre de 2026 fueron colombianos (33.200), españoles que volvían a su país (23.600) y venezolanos (19.000). Al mismo tiempo, otros se fueron: 9.100 colombianos, 8.900 marroquíes y 7.500 españoles <span class="gl" title="emigrated">emigraron</span> en esos tres meses.</p></div>
+<p class="srcline">Fuente: INE, Estadística Continua de Población, 1 de octubre de 2026.</p>
+<ol class="q"><li>Completa · <i>Fill the gaps</i><div class="bank"><b>Banco de palabras :</b> nacionalidad · colombianos · volvían · menos · emigraron</div><p class="txt">Los extranjeros son <input class="g s" data-answer="menos" data-why="7,5 million vs 10,4 million born abroad." aria-label="gap"> que los nacidos fuera, porque muchos han obtenido la <input class="g" data-answer="nacionalidad" data-why="Spanish citizenship." aria-label="gap"> española. Los primeros en llegar fueron los <input class="g" data-answer="colombianos" data-why="33.200 in the quarter." aria-label="gap">. En segundo lugar, españoles que <input class="g s" data-answer="volvían" data-why="Returning emigrants: 23.600." aria-label="gap"> a España. También hay salidas: 7.500 españoles <input class="g" data-answer="emigraron" data-why="Emigration continues." aria-label="gap">.</p></li><li>Elige · <i>Choose</i><table class="qp"><tr><td>Una persona nacida en Venezuela que tiene la nacionalidad española cuenta como…<br><span class="en">A person born in Venezuela with Spanish nationality counts as…</span></td><td><select class="g" data-answer="nacida en el extranjero, pero no extranjera" data-why="That is why the two figures differ."><option value="">— elige —</option><option>nacida en el extranjero, pero no extranjera</option><option>extranjera, pero no nacida en el extranjero</option><option>ni lo uno ni lo otro</option></select></td></tr><tr><td>¿Por qué muchos inmigrantes vienen de América Latina?<br><span class="en">Why do many immigrants come from Latin America? (think)</span></td><td><select class="g" data-answer="Comparten la lengua y tienen lazos históricos con España" data-why="Language and history make Spain an obvious destination."><option value="">— elige —</option><option>Comparten la lengua y tienen lazos históricos con España</option><option>Porque está prohibido venir de otros países</option><option>Porque España está más cerca de América que de África</option></select></td></tr></table></li></ol>
+<button class="chk" type="button">Comprobar · Check this card</button><span class="chkout"></span></section>
+<section id="c3">
+<h2>3. Todas las regiones crecen</h2>
+<p class="meta">Where the population grows</p>
+<div class="txt"><p>Entre julio y octubre de 2026, la población aumentó en todas las comunidades y ciudades autónomas: ninguna perdió habitantes. Los mayores aumentos se dieron en la Comunitat Valenciana (0,48 %), la Comunidad de Madrid (0,46 %) y Melilla (0,36 %). El menor fue el de Ceuta (0,01 %).</p><p>El número de hogares también sigue subiendo: ya hay casi 20 millones (19.953.529). Más habitantes y más hogares significan más demanda de vivienda, un tema que preocupa mucho a los jóvenes españoles.</p></div>
+<p class="srcline">Fuente: INE, Estadística Continua de Población, 1 de octubre de 2026.</p>
+<ol class="q"><li>Completa · <i>Fill the gaps</i><div class="bank"><b>Banco de palabras :</b> ninguna · Valenciana · Ceuta · hogares · vivienda</div><p class="txt">En el tercer trimestre, <input class="g s" data-answer="ninguna" data-why="Every region grew." aria-label="gap"> comunidad perdió habitantes. La Comunitat <input class="g" data-answer="Valenciana" data-why="+0,48 %." aria-label="gap"> fue la que más creció. <input class="g s" data-answer="Ceuta" data-why="+0,01 %." aria-label="gap"> creció menos. Hay casi 20 millones de <input class="g s" data-answer="hogares" data-why="19.953.529 households." aria-label="gap">, y por eso aumenta la demanda de <input class="g s" data-answer="vivienda" data-why="Housing — a key youth issue." aria-label="gap">.</p></li><li>Elige · <i>Choose</i><table class="qp"><tr><td>¿Qué consecuencia del crecimiento menciona el texto?<br><span class="en">Which consequence does the text mention?</span></td><td><select class="g" data-answer="Más demanda de vivienda" data-why="More people and households → housing pressure."><option value="">— elige —</option><option>Más demanda de vivienda</option><option>Menos turistas</option><option>Más paro juvenil</option></select></td></tr></table></li></ol>
+<div class="defi"><h2>Reto</h2><p>Paper 2 / oral: ¿La inmigración es una oportunidad para España? Escribe 4–5 frases con dos datos de esta página y un matiz.</p><div class="starters"><b>Para ayudarte :</b> Según el INE, … · Esto demuestra que… · Además, … · Sin embargo, … · En mi opinión, …</div><textarea style="min-height:150px" data-model="Según el INE, el 98,8 % del crecimiento de la población se debe a personas nacidas en el extranjero. Esto demuestra que, sin la inmigración, la población de España casi no crecería. Además, muchos inmigrantes vienen de América Latina, comparten la lengua y obtienen la nacionalidad española. Sin embargo, con casi 20 millones de hogares, la demanda de vivienda es cada vez mayor. En mi opinión, la inmigración es una oportunidad, siempre que se construyan más viviendas." data-ideas="a figure::98,8|10,4|10.433|49,9|49.935|20 millones|7,5;a conclusion::demuestra|muestra|significa|por eso;a nuance::sin embargo|aunque|no obstante|por otro lado;your opinion::en mi opinión|creo que|pienso que|a mi juicio" placeholder="Tu respuesta…"></textarea></div>
+<button class="chk" type="button">Comprobar · Check this card</button><span class="chkout"></span></section>
+  <details class="src" style="margin-top:18px"><summary>About the texts</summary><p>Texts written for this page from the INE press releases of 12 November 2026 (population at 1 October 2026) and 12 February 2026 (population at 1 January 2026). It replaces an earlier page built on a newspaper article with 2024 data.</p></details>
+</div>
+<script>
+/* "Vérifier" on each card: every box, drop-down and Défi of that card, marked by the kit */
+(function(){
+  function run(sec, out){
+    if(!window.BBA || !BBA.checkField){ out.textContent = "One moment — the marking is still loading."; return; }
+    var ok = 0, todo = 0, blank = 0;
+    sec.querySelectorAll("input.g, select.g").forEach(function(el){
+      var want = el.getAttribute("data-answer"); if(want == null) return;
+      var empty = el.tagName === "SELECT" ? el.selectedIndex <= 0 : !String(el.value || "").trim();
+      if(empty){ blank++; return; }
+      BBA.checkField(el, want);
+      if(el.classList.contains("bba-ok")) ok++; else todo++;
     });
-    return list;
+    sec.querySelectorAll("textarea[data-model]").forEach(function(t){
+      if(String(t.value || "").trim()) t.dispatchEvent(new KeyboardEvent("keydown", {key:"Enter", ctrlKey:true, bubbles:true, cancelable:true}));
+    });
+    var parts = [];
+    if(ok) parts.push("✓ " + ok + " correct");
+    if(todo) parts.push(todo + " to look at again");
+    if(blank) parts.push(blank + " still to do");
+    out.textContent = parts.length ? parts.join(" · ") : "Fill in a box, then check.";
   }
-  function bbaFilled(g){ var e=g[0], t=(e.type||"").toLowerCase();
-    if(t==="radio"||t==="checkbox") return g.some(function(x){return x.checked;});
-    if(e.tagName==="SELECT") return e.selectedIndex>0;
-    return !!String(e.value||"").trim(); }
-
-  var OKC=/(^|[\s_-])(correct|right|ok|bien|is-correct|success|good|acierto|juste|valid)([\s_-]|$)/i,
-      BADC=/(^|[\s_-])(incorrect|wrong|bad|error|mal|is-wrong|fallo|faux|invalid|almost|near|partial)([\s_-]|$)/i;
-  function green(el){ var cs=getComputedStyle(el), c=(cs.borderTopColor||"")+" "+(cs.backgroundColor||"");
-    var m=(cs.borderTopColor||"").match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/); if(!m) return false;
-    var r=+m[1],g=+m[2],b=+m[3]; return g>120&&g>r+40&&g>b+10; }
-  function verdict(g){ var e=g[0], t=(e.type||"").toLowerCase(), nodes=[];
-    if(t==="radio"||t==="checkbox"){ var ch=g.filter(function(x){return x.checked;})[0]; if(!ch) return 0; nodes=[ch, ch.parentElement, ch.closest("label")]; }
-    else nodes=[e];
-    var ok=false,bad=false; nodes.forEach(function(n){ if(!n) return; var cl=n.className&&typeof n.className==="string"?n.className:""; if(BADC.test(cl)) bad=true; else if(OKC.test(cl)) ok=true; });
-    if(!ok&&!bad&&t!=="radio"&&t!=="checkbox"&&e.tagName!=="TEXTAREA"&&green(e)) ok=true;
-    return bad?-1:(ok?1:0); }
-  var marked=false, lastSig="", INIT=new Map(), CHECKED=false;
-  document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.closest("button,input[type=button],input[type=submit],a.btn,.btn");
-    if(b&&!b.closest("#bba-kit")&&/v[ée]rifi|verifica|check|corrig|correg|comprob|valid|submit|soumet|[ée]valu|score|puntuaci|r[ée]sultat|resultado|terminer|finish/i.test(b.textContent||b.value||"")){ CHECKED=true; setTimeout(calc,400); } },true);
-  var RSEL=null||'[id*="score" i],[class*="score" i],[id*="result" i],[class*="result" i],[id*="puntu" i],[class*="puntu" i],[id*="acierto" i],[id*="total" i]';
-  function resultEls(){ return Array.prototype.filter.call(document.querySelectorAll(RSEL),function(e){ return !e.closest("#bba-kit,.bba-meter,.bba-strip,#bba-howto")&&!/(^|\s)bba-/.test(e.className||""); }); }
-  resultEls().forEach(function(e){ INIT.set(e,(e.textContent||"").replace(/\s+/g," ")); });
-  function pageMark(){ var best=null; resultEls().forEach(function(e){ if(best) return; var tx=(e.textContent||"").replace(/\s+/g," ");
-      if(tx.length>160||(tx===INIT.get(e)&&!CHECKED)) return; if(e.offsetParent===null&&getComputedStyle(e).position!=="fixed") return;
-      var m=tx.match(/(\d+(?:[.,]\d+)?)\s*\/\s*(\d+(?:[.,]\d+)?)/); if(!m) return; var x=parseFloat(m[1].replace(",",".")), y=parseFloat(m[2].replace(",","."));
-      if(y>0&&x<=y) best={s:x,m:y}; }); return best; }
-  function calc(){ var L=bbaFields(null); if(!L.length) return;
-    var a=0,c=0,anyMark=false; L.forEach(function(g){ if(bbaFilled(g)) a++; var v=verdict(g); if(v){ anyMark=true; if(v>0) c++; } });
-    if(anyMark) marked=true;
-    var pm=pageMark(), sig=a+"/"+c+"/"+L.length+"/"+(pm?pm.s+"/"+pm.m:""); var rec=(sig!==lastSig); lastSig=sig;
-    if(pm){ BBAMeter.points(a, L.length, pm.s, pm.m, {record:rec&&a>0}); return; }
-    BBAMeter.set(a, marked?c:null, L.length, {record:rec&&a>0}); }
-  var t=null, sched=function(){ clearTimeout(t); t=setTimeout(calc,120); };
-  new MutationObserver(function(ms){ for(var i=0;i<ms.length;i++){ var n=ms[i].target; if(n.closest&&n.closest("#bba-kit,.bba-meter")) continue; sched(); return; } })
-    .observe(document.body,{subtree:true,attributes:true,attributeFilter:["class","style"],childList:true,characterData:true});
-  ["input","change"].forEach(function(ev){ document.addEventListener(ev,function(e){ if(!(e.target.closest&&e.target.closest("#bba-kit"))) sched(); }); });
-  calc();
-});
+  document.querySelectorAll("section").forEach(function(sec){
+    var b = sec.querySelector("button.chk"), out = sec.querySelector(".chkout");
+    if(b) b.addEventListener("click", function(){ run(sec, out); });
+  });
+})();
 </script>
+<script>window.BBA_KIT = Object.assign(window.BBA_KIT || {}, {lenient:true});</script>
+<script src="bba-kit-es.js" defer></script>
+<script src="bba-send-strip.js" defer></script>
 </body>
 </html>

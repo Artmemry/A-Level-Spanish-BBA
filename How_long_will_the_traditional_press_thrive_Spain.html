@@ -3,789 +3,139 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>La prensa – Deberes interactivos</title>
+<title>La prensa en la era digital: jóvenes, publicidad y futuro</title>
 <style>
-  :root{--red:#b91c1c;--lred:#fff1f2;--green:#16a34a;--dark:#1e293b;--mid:#64748b;--yellow:#d97706}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Segoe UI',sans-serif;background:#fdf2f2;color:var(--dark);min-height:100vh}
-  header{background:linear-gradient(135deg,#7f1d1d,#b91c1c);color:#fff;padding:2rem;text-align:center}
-  header h1{font-size:1.6rem;margin-bottom:.4rem}
-  header p{opacity:.85;font-size:.95rem}
-  .badge{display:inline-block;background:rgba(255,255,255,.2);border-radius:20px;padding:.2rem .8rem;font-size:.8rem;margin:.3rem .2rem}
-  #nameSection{background:#fff;max-width:500px;margin:2rem auto;border-radius:12px;padding:2rem;box-shadow:0 2px 12px rgba(0,0,0,.08);text-align:center}
-  #nameSection h2{margin-bottom:1rem;color:var(--red)}
-  #nameInput{width:100%;padding:.7rem 1rem;border:2px solid #fca5a5;border-radius:8px;font-size:1rem;margin-bottom:1rem}
-  #nameInput:focus{outline:none;border-color:var(--red)}
-  .btn{background:var(--red);color:#fff;border:none;padding:.7rem 1.6rem;border-radius:8px;font-size:1rem;cursor:pointer;transition:.2s}
-  .btn:hover{background:#991b1b}
-  .btn-green{background:var(--green)}
-  .btn-green:hover{background:#15803d}
-  .btn-outline{background:#fff;color:var(--red);border:2px solid var(--red)}
-  .btn-outline:hover{background:var(--lred)}
-  #main{display:none;max-width:860px;margin:0 auto;padding:1rem 1rem 5rem}
-  .section{background:#fff;border-radius:12px;padding:1.5rem;margin-bottom:1.5rem;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-  .section h2{color:var(--red);font-size:1.15rem;margin-bottom:.3rem;display:flex;align-items:center;gap:.5rem}
-  .section .subtitle{color:var(--mid);font-size:.85rem;margin-bottom:1rem}
-  .sn{background:var(--red);color:#fff;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0}
-  /* Reading */
-  .reading-box{background:linear-gradient(135deg,#fff8f8,#fff1f2);border:1.5px solid #fca5a5;border-radius:10px;padding:1.2rem 1.4rem;margin-bottom:1.2rem;line-height:1.8;font-size:.96rem}
-  .reading-box h3{color:var(--red);font-size:1rem;margin-bottom:.7rem;border-bottom:1.5px solid #fca5a5;padding-bottom:.5rem}
-  .kw{color:#991b1b;font-weight:700}
-  .stat{color:var(--red);font-weight:700}
-  .source-tag{font-size:.75rem;color:var(--mid);margin-top:.7rem;text-align:right;font-style:italic}
-  /* MCQ */
-  .q-block{margin-bottom:1.2rem}
-  .q-text{font-weight:600;margin-bottom:.5rem;line-height:1.4}
-  .options label{display:flex;align-items:flex-start;gap:.5rem;padding:.45rem .6rem;margin:.2rem 0;border-radius:6px;cursor:pointer;border:1.5px solid #e2e8f0;transition:.15s}
-  .options label:hover{background:var(--lred);border-color:#fca5a5}
-  .options input{margin-top:.15rem;flex-shrink:0}
-  .correct{background:#dcfce7!important;border-color:var(--green)!important}
-  .wrong{background:#fee2e2!important;border-color:var(--red)!important}
-  .feedback{font-size:.85rem;margin-top:.4rem;padding:.4rem .7rem;border-radius:6px}
-  .feedback.ok{background:#dcfce7;color:#166534}
-  .feedback.bad{background:#fee2e2;color:#991b1b}
-  /* Gap fill */
-  .gap-sentence{line-height:2.5;margin-bottom:.6rem;font-size:.97rem}
-  .gap{display:inline-block;min-width:100px;border:none;border-bottom:2px solid var(--red);background:transparent;font-size:.97rem;font-family:inherit;padding:.1rem .3rem;color:var(--dark);outline:none;transition:.2s}
-  .gap:focus{border-bottom-color:#d97706;background:#fffbeb}
-  .gap.correct-input{border-bottom-color:var(--green);background:#dcfce7}
-  .gap.wrong-input{border-bottom-color:var(--red);background:#fee2e2}
-  /* Vrai/Faux */
-  .vf-row{margin-bottom:1rem;padding:.8rem;border:1.5px solid #e2e8f0;border-radius:8px}
-  .vf-stmt{font-weight:600;margin-bottom:.5rem}
-  .vf-btns{display:flex;gap:.5rem;margin-bottom:.4rem}
-  .vf-btn{padding:.35rem 1rem;border-radius:6px;border:1.5px solid #cbd5e1;cursor:pointer;font-size:.9rem;background:#fff;transition:.15s}
-  .vf-btn.sv{background:#dcfce7;border-color:var(--green);font-weight:700}
-  .vf-btn.sf{background:#fee2e2;border-color:var(--red);font-weight:700}
-  .vf-just{width:100%;padding:.4rem .7rem;border:1.5px solid #cbd5e1;border-radius:6px;font-size:.88rem;margin-top:.3rem}
-  .vf-just:focus{outline:none;border-color:var(--red)}
-  /* Vocab/match rows */
-  .syn-row{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem;flex-wrap:wrap}
-  .syn-word{font-weight:700;width:210px;flex-shrink:0;color:var(--red)}
-  .syn-select{flex:1;padding:.4rem;border:1.5px solid #cbd5e1;border-radius:6px;font-size:.9rem}
-  .syn-select:focus{outline:none;border-color:var(--red)}
-  /* Subjunctive */
-  .subj-row{margin-bottom:.9rem;padding:.7rem;border:1.5px solid #e2e8f0;border-radius:8px;font-size:.94rem;line-height:1.7}
-  .subj-input{width:100%;padding:.45rem .7rem;border:1.5px solid #fca5a5;border-radius:6px;font-size:.92rem;margin-top:.4rem}
-  .subj-input:focus{outline:none;border-color:var(--red)}
-  /* Inline select */
-  .ts{padding:.3rem .5rem;border:1.5px solid #fca5a5;border-radius:6px;font-size:.88rem;font-family:inherit;background:var(--lred);cursor:pointer}
-  .ts:focus{outline:none;border-color:var(--red)}
-  .ts.correct-input{border-color:var(--green);background:#dcfce7}
-  .ts.wrong-input{border-color:var(--red);background:#fee2e2}
-  /* Neg input */
-  .neg-input{width:100%;padding:.5rem .8rem;border:1.5px solid #fca5a5;border-radius:6px;font-size:.93rem;margin-top:.4rem}
-  .neg-input:focus{outline:none;border-color:var(--red)}
-  /* Score bar */
-  #scoreBar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid #fca5a5;padding:.7rem 1.2rem;display:none;align-items:center;justify-content:space-between;gap:.8rem;z-index:90;box-shadow:0 -4px 12px rgba(0,0,0,.08)}
-  #scoreText{font-weight:700;font-size:1rem;color:var(--red)}
-  .btn-row{display:flex;gap:.5rem;flex-wrap:wrap}
-  /* Accent keyboard */
-  #accentKb{position:fixed;bottom:66px;right:16px;background:#1e293b;border-radius:12px;padding:.6rem .7rem;display:none;flex-direction:column;align-items:center;gap:.4rem;z-index:100;box-shadow:0 4px 20px rgba(0,0,0,.3)}
-  .kb-row{display:flex;gap:.4rem}
-  .kb-btn{background:#334155;color:#fff;border:none;border-radius:6px;width:40px;height:40px;font-size:1.15rem;cursor:pointer;transition:.15s}
-  .kb-btn:hover{background:#b91c1c}
-  #kbToggle{position:fixed;bottom:62px;right:16px;background:var(--red);color:#fff;border:none;border-radius:50%;width:46px;height:46px;font-size:1.2rem;cursor:pointer;z-index:101;box-shadow:0 2px 10px rgba(0,0,0,.25);display:none}
-  /* Progress */
-  .progress-wrap{background:#e2e8f0;border-radius:99px;height:8px;margin-bottom:1.2rem;overflow:hidden}
-  .progress-fill{height:100%;background:linear-gradient(90deg,#b91c1c,#f87171);border-radius:99px;transition:.5s}
-  @media(max-width:600px){.syn-word{min-width:130px}}
+  :root{--paper:#FBFAF6;--card:#fff;--ink:#1A2440;--soft:#4A5570;--bleu:#2B4C9B;--pale:#EDF1FA;--accent:#C0142E;--line:#E5E2D8}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:17px;line-height:1.7;padding:24px 16px 150px}
+  .wrap{max-width:900px;margin:0 auto}
+  h1{font-size:1.7rem;margin:0 0 4px;color:var(--bleu)}
+  .sub{color:var(--soft);margin:0 0 18px}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:22px}
+  .intro p{margin:0 0 8px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:22px}
+  h2{font-size:1.2rem;color:var(--bleu);margin:0 0 2px}
+  .meta{font-size:.92rem;color:var(--soft);margin:0 0 10px}
+  .ctx{background:var(--pale);border-left:4px solid var(--bleu);padding:8px 12px;border-radius:0 6px 6px 0;font-size:.96rem;margin:0 0 12px}
+  .warn{border-left-color:var(--accent);background:#FBF1F2}
+  blockquote{margin:0 0 12px;padding:10px 16px;border-left:3px solid #B9B3A3;background:#FDFCF8;font-family:Georgia,'Times New Roman',serif;font-size:1.02rem;line-height:1.65}
+  blockquote p{margin:0 0 9px} blockquote p:last-child{margin:0}
+  blockquote .who{font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:.88rem;color:var(--soft);font-weight:bold}
+  .resume{margin:0 0 12px;padding:10px 16px;border:1px dashed #B9B3A3;border-radius:6px;font-size:.98rem}
+  .resume .lab{display:block;font-size:.85rem;color:var(--soft);margin-bottom:4px}
+  .src{font-size:.82rem;color:var(--soft);margin:-4px 0 12px}
+  .src a{color:var(--bleu)}
+  .bank{border:1px dashed var(--bleu);border-radius:6px;padding:5px 12px;margin:0 0 10px;font-size:.94rem}
+  .bank b{color:var(--bleu)}
+  ol.q{margin:0;padding-left:1.4em} ol.q li{margin:0 0 10px}
+  input.g{font:inherit;font-size:.98em;border:none;border-bottom:2px solid var(--bleu);background:#F6F8FD;padding:1px 6px;width:10em;text-align:center;color:var(--ink);border-radius:3px 3px 0 0}
+  input.g.s{width:6.5em} input.g.l{width:16em}
+  input.g:focus{outline:2px solid #9DB3E6;background:#fff}
+  textarea{width:100%;font:inherit;border:1.5px solid var(--line);border-radius:6px;padding:8px 10px;min-height:84px;background:#fff;color:inherit;margin-top:4px}
+  .defi-li{color:var(--accent)} .defi-li .subq{color:var(--ink);margin:4px 0} .defi-li b{color:var(--accent)} .defi-li textarea{color:var(--ink)}
+  .gl{border-bottom:1px dotted var(--bleu);cursor:help}
+  table.qp{width:100%;border-collapse:collapse;font-size:.97rem} table.qp td{border-top:1px solid var(--line);padding:6px 4px;vertical-align:middle}
+  table.qp td:last-child{width:11em;text-align:right}
+  .defi{border:2px dashed var(--accent);border-radius:10px;padding:14px 18px;background:#FDF7F8}
+  .defi h2{color:var(--accent)}
+  nav.toc{font-size:.93rem;margin:0 0 20px} nav.toc a{color:var(--bleu);text-decoration:none;margin-right:10px;white-space:nowrap}
+  .before{font-size:.95rem;margin:0 0 6px}
+  .keys{font-size:.93rem;margin:0 0 12px;color:var(--soft)} .keys b{color:var(--ink)}
+  .starters{font-size:.9rem;color:var(--soft);background:#F5F4EE;border-left:3px solid #C9C3B3;padding:4px 10px;margin:6px 0 0;border-radius:0 4px 4px 0}
+  .starters b{color:var(--ink)} .defi-li .starters{color:var(--soft)}
+  table.rep{width:100%;border-collapse:collapse;font-size:.95rem;margin:0 0 12px} table.rep td,table.rep th{border-top:1px solid var(--line);padding:5px 6px;vertical-align:top;text-align:left} table.rep th{color:var(--bleu)}
+  p.txt{margin:6px 0 0;line-height:2}
+  h3{font-size:1.02rem;color:var(--bleu);margin:16px 0 6px}
+  nav.toc{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 20px;font-size:.92rem} nav.toc a{color:var(--bleu)}
+  button.chk{margin-top:12px;font:inherit;font-size:.95rem;background:var(--bleu);color:#fff;border:none;border-radius:6px;padding:7px 16px;cursor:pointer}
+  button.chk:hover{filter:brightness(1.1)}
+  .chkout{margin-left:12px;font-size:.95rem;color:var(--soft)}
+  select.g{font:inherit;font-size:.95em;border:1.5px solid var(--bleu);border-radius:4px;background:#F6F8FD;padding:2px 4px;color:var(--ink)}
+  .hint{font-size:.92rem;color:var(--soft);margin:8px 0}
+
+  .duo{display:grid;grid-template-columns:7.5em 1fr 1fr;gap:4px 14px;margin:0 0 10px;align-items:start}
+  .duo .lab{font-size:.82rem;font-weight:bold;color:var(--soft);padding-top:8px}
+  .duo .fr{padding:8px 12px;border-left:3px solid var(--bleu);background:#FDFCF8;font-family:Georgia,'Times New Roman',serif;font-size:1rem;line-height:1.6}
+  .duo .enq{padding:8px 12px;color:var(--soft);font-size:.95rem;line-height:1.55;font-style:italic}
+  .duo .ref{display:block;font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:.8rem;color:var(--soft);margin-top:3px}
+  .txt p{margin:0 0 .6em}
+  div.txt{padding:10px 14px;border-left:3px solid var(--bleu);background:#FDFCF8;font-family:Georgia,'Times New Roman',serif;line-height:1.65;margin-bottom:10px}
+  .srcline{font-size:.8rem;color:var(--soft);margin:-4px 0 10px}
+  .en{font-size:.86rem;color:var(--soft);font-style:italic}
+  .lyr{white-space:pre-line}
+  .trrow{margin:0 0 10px}.trsrc{margin:0 0 4px;font-family:Georgia,serif}.trrow textarea{min-height:52px}
+  @media (max-width:720px){.duo{grid-template-columns:1fr}.duo .lab{padding-top:0}}
+  button.chk{font:inherit;font-size:.95rem;background:var(--bleu);color:#fff;border:none;border-radius:6px;padding:6px 14px;cursor:pointer;margin-top:8px}
+  .chkout{margin-left:10px;font-size:.93rem;color:var(--soft)}
+  table.qp td:last-child{width:auto;min-width:14em}
+  table.qp select{max-width:100%}
 </style>
-<style id="bba-onepad">#accentKb,#kbToggle{display:none!important}</style>
-<script>window.BBA_SKIN={"hide": ["#accentKb", "#kbToggle"]};</script>
-<script src="bba-legacy-skin.js" defer></script>
-<style id="bba-onebar">#scoreBar{display:none!important}</style>
 </head>
 <body>
-
-<header>
-  <h1>📰 La prensa en la era digital</h1>
-  <p>Deberes interactivos – Prepárate para la clase</p>
-  <div>
-    <span class="badge">A-Level Spanish</span>
-    <span class="badge">Edexcel AS/A2</span>
-    <span class="badge">5.2 – El futuro de la prensa</span>
-  </div>
-</header>
-
-<div id="nameSection">
-  <h2>👋 ¡Bienvenido/a!</h2>
-  <p style="margin-bottom:1rem;color:var(--mid)">Introduce tu nombre y apellido para empezar. Tus resultados se podrán descargar al final.</p>
-  <input type="text" id="nameInput" placeholder="Nombre y apellido…">
-  <br>
-  <button class="btn" onclick="startActivities()">Empezar las actividades →</button>
+<div class="wrap">
+  <h1>¿Tiene futuro la prensa?</h1>
+  <p class="sub">How young Spaniards get their news, who pays for journalism · Theme 2 · Los medios · with the present subjunctive</p>
+  <div class="intro"><p>Two short cards with the latest figures on news and young people in Spain (Reuters Institute, November 2026) and on advertising money (InfoAdex 2026), then the present subjunctive discovered from real requests newspapers make. Press <b>Comprobar</b> on each card; the last card ends with a Reto.</p></div>
+  <nav class="toc"><a href="#c1">1 Los jóvenes</a><a href="#c2">2 La publicidad</a><a href="#c3">3 Subjuntivo</a><a href="#c4">4 Reto</a></nav>
+<section id="c1">
+<h2>1. ¿Cómo se informan los jóvenes?</h2>
+<p class="meta">Reuters Institute, November 2026</p>
+<div class="txt"><p>En noviembre de 2026, el Instituto Reuters de la Universidad de Oxford publicó cómo han cambiado las fuentes de noticias de los españoles en diez años. Entre los jóvenes de 18 a 24 años, las redes sociales son la primera fuente (59 %). En 2017, la televisión (70 %) y las webs de noticias (72 %) eran casi tan importantes como las redes; hoy solo el 15 % de estos jóvenes lee un periódico impreso.</p><p>Aparece además una fuente nueva: el 19 % de los jóvenes ha usado un <span class="gl" title="AI chatbot">chatbot</span> para informarse en la última semana. El interés también cae: en 2015, el 83 % de los jóvenes decía tener mucho interés por las noticias; en 2026, solo el 33 %. Al mismo tiempo, la preocupación por la <span class="gl" title="disinformation">desinformación</span> en internet alcanza un récord: 74 %.</p></div>
+<p class="srcline">Fuente: Reuters Institute, Digital News Report, «Así se informan los españoles», 23 de noviembre de 2026.</p>
+<ol class="q"><li>Completa · <i>Fill the gaps</i><div class="bank"><b>Banco de palabras :</b> redes · impreso · chatbot · interés · desinformación</div><p class="txt">Para los jóvenes, las <input class="g s" data-answer="redes" data-why="59 % of 18–24s." aria-label="gap"> sociales son la primera fuente de noticias. Solo el 15 % lee un periódico <input class="g s" data-answer="impreso" data-why="Print newspaper." aria-label="gap">. El 19 % usó un <input class="g s" data-answer="chatbot" data-why="In the last week." aria-label="gap"> para informarse. El <input class="g s" data-answer="interés" data-why="83 % → 33 % among 18–24s." aria-label="gap"> por las noticias ha caído mucho. La preocupación por la <input class="g" data-answer="desinformación" data-why="74 %, a record." aria-label="gap"> nunca ha sido tan alta.</p></li><li>Elige · <i>Choose</i><table class="qp"><tr><td>¿Qué ha pasado con la televisión y las webs de noticias entre los jóvenes?<br><span class="en">What has happened to TV and news websites among young people?</span></td><td><select class="g" data-answer="Han perdido mucho peso desde 2017" data-why="From around 70 % in 2017 to 38 % today."><option value="">— elige —</option><option>Han perdido mucho peso desde 2017</option><option>Han ganado lectores</option><option>Han desaparecido por completo</option></select></td></tr><tr><td>¿Qué paradoja muestran las cifras?<br><span class="en">What paradox do the figures show?</span></td><td><select class="g" data-answer="Los jóvenes se informan menos, pero les preocupa más la desinformación" data-why="Less interest, more worry."><option value="">— elige —</option><option>Los jóvenes se informan menos, pero les preocupa más la desinformación</option><option>Los jóvenes leen más periódicos que sus padres</option><option>Nadie usa ya las redes sociales</option></select></td></tr></table></li></ol>
+<button class="chk" type="button">Comprobar · Check this card</button><span class="chkout"></span></section>
+<section id="c2">
+<h2>2. ¿Quién paga la prensa?</h2>
+<p class="meta">Advertising money, InfoAdex 2026</p>
+<div class="txt"><p>Los periódicos viven en gran parte de la publicidad. Según el estudio InfoAdex 2026, la inversión publicitaria en España cayó un 2,6 % en 2025, hasta 12.745 millones de euros. La televisión sigue en cabeza, con 1.784 millones. Los diarios recibieron 750 millones, casi lo mismo que el año anterior.</p><p>Pero el dinero se va a internet: el entorno digital ya concentra el 69,1 % de toda la inversión publicitaria en medios. Y gran parte no va a los periódicos digitales, sino a <span class="gl" title="search engines">buscadores</span>, redes sociales y otras webs. Por eso muchos diarios piden a sus lectores que se <span class="gl" title="subscribe">suscriban</span>.</p></div>
+<p class="srcline">Fuentes: InfoAdex, Estudio de la Inversión Publicitaria en España 2026 (resumen, febrero de 2026); Reason Why; IAB Spain / PuroMarketing.</p>
+<ol class="q"><li>Completa · <i>Fill the gaps</i><div class="bank"><b>Banco de palabras :</b> cayó · televisión · tercios · buscadores · suscriban</div><p class="txt">En 2025 la inversión publicitaria <input class="g s" data-answer="cayó" data-why="−2,6 %." aria-label="gap"> un 2,6 %. La <input class="g" data-answer="televisión" data-why="1.784 million euros." aria-label="gap"> sigue siendo el medio con más publicidad. El entorno digital concentra más de dos <input class="g s" data-answer="tercios" data-why="69,1 % of all advertising spend." aria-label="gap"> de la inversión. Mucho dinero va a los <input class="g" data-answer="buscadores" data-why="Search engines and social networks." aria-label="gap"> y a las redes. Por eso los diarios quieren que los lectores se <input class="g" data-answer="suscriban" data-why="Present subjunctive of suscribirse." aria-label="gap">.</p></li><li>Elige · <i>Choose</i><table class="qp"><tr><td>¿Por qué es un problema para los periódicos que la publicidad sea digital?<br><span class="en">Why is digital advertising a problem for newspapers?</span></td><td><select class="g" data-answer="Porque gran parte va a buscadores y redes, no a los diarios" data-why="The money moves online — but not to the press."><option value="">— elige —</option><option>Porque gran parte va a buscadores y redes, no a los diarios</option><option>Porque la publicidad digital está prohibida</option><option>Porque los lectores no tienen internet</option></select></td></tr></table></li></ol>
+<button class="chk" type="button">Comprobar · Check this card</button><span class="chkout"></span></section>
+<section id="c3">
+<h2>3. Lo que los diarios quieren — el subjuntivo</h2>
+<p class="meta">Find the pattern in real requests</p>
+<p class="ctx">Newspapers' paywalls and editorials often say things like these. Look at the verb after <b>que</b>.</p>
+<div class="txt"><p>«Queremos que <b>sigas</b> leyendo sin límites.» · «Te pedimos que <b>apoyes</b> el periodismo independiente.» · «Es importante que los jóvenes <b>distingan</b> las noticias falsas.» · «No creemos que la prensa en papel <b>desaparezca</b>.»</p></div>
+<ol class="q"><li>Completa · <i>Fill the gaps</i><div class="bank"><b>Banco de palabras :</b> lean · confíen · paguen · desaparezca · informe · sea</div><p class="txt">Los periódicos quieren que los jóvenes <input class="g s" data-answer="lean" data-why="leer → yo leo → le- + -an." aria-label="gap"> más noticias. Es necesario que los ciudadanos <input class="g s" data-answer="confíen" data-why="confiar → confí- + -en." aria-label="gap"> en los medios. Muchos diarios piden que los lectores <input class="g s" data-answer="paguen" data-why="pagar → pagu- + -en (spelling change)." aria-label="gap"> una suscripción. No creo que el periódico impreso <input class="g" data-answer="desaparezca" data-why="desaparecer → desaparezc- + -a." aria-label="gap"> pronto. Es posible que un chatbot te <input class="g s" data-answer="informe" data-why="informar → inform- + -e." aria-label="gap"> mal. Es importante que la información <input class="g s" data-answer="sea" data-why="ser → sea (irregular)." aria-label="gap"> fiable.</p></li><li>Elige · <i>Choose</i><table class="qp"><tr><td>Después de «queremos que», «te pedimos que», «es importante que», «no creemos que» el verbo va en…<br><span class="en">After these expressions the verb is in the…</span></td><td><select class="g" data-answer="presente de subjuntivo" data-why="Wish, request, judgement, doubt + que → subjunctive."><option value="">— elige —</option><option>presente de subjuntivo</option><option>presente de indicativo</option><option>futuro</option></select></td></tr><tr><td>¿Cómo se forma «apoyes»?<br><span class="en">How is “apoyes” formed?</span></td><td><select class="g" data-answer="yo apoyo → apoy- + -es" data-why="Take the yo form, drop -o, add the &#x27;opposite&#x27; ending: -ar verbs → -e."><option value="">— elige —</option><option>yo apoyo → apoy- + -es</option><option>apoyar + -es</option><option>apoyé + -s</option></select></td></tr></table></li></ol>
+<button class="chk" type="button">Comprobar · Check this card</button><span class="chkout"></span></section>
+<section id="c4">
+<h2>4. Reto</h2>
+<p class="meta">Your opinion with the subjunctive</p>
+<ol class="q"><li>Elige · <i>Choose</i><table class="qp"><tr><td>¿Qué frase es correcta?</td><td><select class="g" data-answer="Es importante que los medios digan la verdad." data-why="decir → digo → dig- + -an."><option value="">— elige —</option><option>Es importante que los medios digan la verdad.</option><option>Es importante que los medios dicen la verdad.</option><option>Es importante que los medios dirán la verdad.</option></select></td></tr></table></li></ol>
+<div class="defi"><h2>Reto</h2><p>¿Tiene futuro la prensa? Escribe 4–5 frases con dos datos de esta página y al menos tres verbos en subjuntivo (quiero que…, es importante que…, no creo que…).</p><div class="starters"><b>Para ayudarte :</b> Según el Instituto Reuters, … · Es preocupante que… · No creo que… · Para que la prensa sobreviva, es necesario que… · Sin embargo, …</div><textarea style="min-height:150px" data-model="Según el Instituto Reuters, solo el 15 % de los jóvenes lee un periódico impreso. Es preocupante que el interés por las noticias haya caído tanto, porque la desinformación nunca ha sido tan alta. No creo que la prensa desaparezca, pero es necesario que los diarios encuentren lectores dispuestos a pagar. Sin embargo, el 69,1 % de la publicidad ya es digital: para que los periódicos sobrevivan, es importante que reciban una parte de ese dinero." data-ideas="a fact::15 %|59 %|19 %|74 %|69,1|12.745|2,6;subjunctive::desaparezca|sea|encuentren|paguen|reciban|lean|confíen|sobreviva|haya;a nuance::sin embargo|aunque|no obstante|por otro lado" placeholder="Tu respuesta…"></textarea></div>
+<button class="chk" type="button">Comprobar · Check this card</button><span class="chkout"></span></section>
+  <details class="src" style="margin-top:18px"><summary>About the texts</summary><p>Texts written for this page. Facts: Reuters Institute, Digital News Report, «Así se informan los españoles» (23 November 2026); InfoAdex, Estudio de la Inversión Publicitaria en España 2026; IAB Spain (via PuroMarketing); Reason Why. The newspaper requests in card 3 are typical formulations written for this page. This page replaces an earlier version that followed a textbook text and its word bank.</p></details>
 </div>
-
-<div id="main">
-  <div class="progress-wrap"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
-
-  <!-- READING TEXT -->
-  <div class="section">
-    <h2><span class="sn">📖</span> Texto de referencia – Lee con atención</h2>
-    <p class="subtitle">Utiliza este texto para contestar las preguntas de comprensión. Los datos están actualizados a 2024–2025.</p>
-    <div class="reading-box">
-      <h3>¿Tiene futuro el periódico de papel? La prensa española en la era digital</h3>
-      <p>La revolución tecnológica ha transformado por completo los medios de comunicación en España. Gracias a la llegada de los <span class="kw">dispositivos móviles</span>, las tabletas y los teléfonos inteligentes, podemos consultar las noticias en cualquier sitio y a todas horas. Sin embargo, esta transformación ha traído tanto oportunidades como grandes desafíos para la prensa tradicional.</p>
-      <br>
-      <p>A lo largo de los últimos veinte años, los <span class="kw">ingresos publicitarios</span> de la prensa impresa han sufrido un declive sostenido. Lo que antes era la principal fuente de financiación de los periódicos ha pasado a manos de las grandes plataformas digitales como <span class="kw">Google y Meta</span>, que hoy dominan el mercado publicitario. La televisión, por su parte, mantiene su posición como el medio más rentable, con alrededor de <span class="stat">1.700 millones de euros</span> anuales en publicidad, frente a los poco más de <span class="stat">300 millones</span> que recibe la prensa impresa.</p>
-      <br>
-      <p>Frente a este panorama, las <span class="kw">suscripciones digitales</span> se han convertido en la gran apuesta del sector. España superó el <span class="stat">millón de suscriptores digitales</span> de prensa a mediados de la década de 2020, con <em>El País</em> a la cabeza con más de <span class="stat">350.000 suscripciones</span>. Aun así, las principales cabeceras españolas adoptaron este modelo más tarde que sus homólogas europeas, lo que ha ralentizado su transición.</p>
-      <br>
-      <p>En cuanto a los hábitos de consumo, los españoles dedican más de <span class="stat">ocho horas diarias</span> a los medios, de las cuales más de <span class="stat">cinco transcurren en internet</span>. Los lectores de prensa digital ya superan a los de prensa impresa, sobre todo entre los <span class="kw">menores de 45 años</span>, que apenas leen periódicos en papel, ni siquiera cuando se los regalan. La <span class="kw">prensa rosa</span>, antes muy popular, también ha perdido terreno: muchas revistas del corazón han desaparecido, aunque siguen atrayendo a ciertos sectores de la población.</p>
-      <br>
-      <p>El futuro de la prensa depende de que los periódicos se adapten: ofrecer contenidos de alto valor, desarrollar nuevos formatos digitales y reconquistar la confianza del lector son retos fundamentales si la prensa quiere <span class="kw">sobrevivir</span> en la era digital.</p>
-      <div class="source-tag">Fuentes: Reuters Institute Digital News Report 2024; Statista España 2024–2025; IESE Media &amp; Entertainment</div>
-    </div>
-  </div>
-
-  <!-- SECTION 1: MCQ -->
-  <div class="section">
-    <h2><span class="sn">1</span> Comprensión – Preguntas de opción múltiple</h2>
-    <p class="subtitle">Basado en el texto anterior. ¡Vuelve a leerlo antes de contestar!</p>
-    <div id="mcqContainer"></div>
-    <button class="btn" onclick="checkMCQ()">Comprobar ✓</button>
-  </div>
-
-  <!-- SECTION 2: Verdadero/Falso -->
-  <div class="section">
-    <h2><span class="sn">2</span> ¿Verdadero o Falso? ¡Justifica!</h2>
-    <p class="subtitle">Marca Verdadero o Falso y escribe una justificación breve en español.</p>
-    <div id="vfContainer"></div>
-    <button class="btn" onclick="checkVF()">Comprobar ✓</button>
-  </div>
-
-  <!-- SECTION 3: Gap fill -->
-  <div class="section">
-    <h2><span class="sn">3</span> Rellena los espacios</h2>
-    <p class="subtitle">Completa el texto con las palabras del recuadro. ¡Cuidado, sobran dos palabras!</p>
-    <div style="background:var(--lred);border-radius:8px;padding:.7rem 1rem;margin-bottom:1rem;font-size:.88rem">
-      <strong>Banco de palabras:</strong> dispositivos · además · aumenta · medios · traído · pierdan · televisión · cuentos · ganen · disponible · suscripciones · gratuitas
-    </div>
-    <div id="gapContainer"></div>
-    <button class="btn" style="margin-top:.8rem" onclick="checkGaps()">Comprobar ✓</button>
-  </div>
-
-  <!-- SECTION 4: Vocab EN→ES -->
-  <div class="section">
-    <h2><span class="sn">4</span> Vocabulario – Inglés → Español</h2>
-    <p class="subtitle">Relaciona cada término inglés con su traducción española correcta.</p>
-    <div id="vocabContainer"></div>
-    <button class="btn" style="margin-top:.8rem" onclick="checkVocab()">Comprobar ✓</button>
-  </div>
-
-  <!-- SECTION 5: Subjunctive -->
-  <div class="section">
-    <h2><span class="sn">5</span> Gramática – El presente de subjuntivo</h2>
-    <p class="subtitle">Rellena los espacios con la forma correcta del verbo entre paréntesis. Recuerda: se usa el subjuntivo después de <em>para que, sin que, cuando</em> (futuro), <em>antes de que, en cuanto</em> (futuro).</p>
-    <div id="subjContainer"></div>
-    <button class="btn" style="margin-top:.8rem" onclick="checkSubj()">Comprobar ✓</button>
-  </div>
-
-  <!-- SECTION 6: Tense choice -->
-  <div class="section">
-    <h2><span class="sn">6</span> Gramática – Elige la forma verbal correcta</h2>
-    <p class="subtitle">Elige entre las opciones la forma verbal más adecuada según el contexto.</p>
-    <div id="tenseContainer"></div>
-    <button class="btn" style="margin-top:.8rem" onclick="checkTenses()">Comprobar ✓</button>
-  </div>
-
-  <!-- SECTION 7: Translation ES→EN -->
-  <div class="section">
-    <h2><span class="sn">7</span> Traducción – Español → inglés</h2>
-    <p class="subtitle">Traduce estas frases del texto al inglés. Usa tus propias palabras.</p>
-    <div id="transESENContainer"></div>
-    <button class="btn" style="margin-top:.8rem" onclick="checkTransESEN()">Comprobar ✓</button>
-  </div>
-
-  <!-- SECTION 8: Translation EN→ES -->
-  <div class="section">
-    <h2><span class="sn">8</span> Traducción – Inglés → español</h2>
-    <p class="subtitle">Traduce las frases al español. Los índices entre corchetes te orientan. Atención al subjuntivo.</p>
-    <div id="transENESContainer"></div>
-    <button class="btn" style="margin-top:.8rem" onclick="checkTransENES()">Comprobar ✓</button>
-  </div>
-
-</div>
-
-<!-- Score bar -->
-<div id="scoreBar">
-  <span id="scoreText">Puntuación: 0/0</span>
-  <div class="btn-row">
-    <button class="btn btn-outline" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆ Revisar</button>
-    <button class="btn btn-green" onclick="downloadResults()">📥 Descargar mis resultados</button>
-  </div>
-</div>
-
-<!-- Accent keyboard -->
-<button id="kbToggle" onclick="toggleKb()" title="Acentos">á</button>
-<div id="accentKb">
-  <div style="color:#94a3b8;font-size:.7rem;margin-bottom:.2rem">ACENTOS</div>
-  <div class="kb-row">
-    <button class="kb-btn" onclick="ins('á')">á</button>
-    <button class="kb-btn" onclick="ins('é')">é</button>
-    <button class="kb-btn" onclick="ins('í')">í</button>
-    <button class="kb-btn" onclick="ins('ó')">ó</button>
-    <button class="kb-btn" onclick="ins('ú')">ú</button>
-  </div>
-  <div class="kb-row">
-    <button class="kb-btn" onclick="ins('ñ')">ñ</button>
-    <button class="kb-btn" onclick="ins('ü')">ü</button>
-    <button class="kb-btn" onclick="ins('¿')">¿</button>
-    <button class="kb-btn" onclick="ins('¡')">¡</button>
-  </div>
-  <div style="color:#475569;font-size:.68rem;margin-top:.2rem">haz clic en una casilla primero</div>
-</div>
-
 <script>
-let studentName='', lastFocused=null, scores={};
-
-document.addEventListener('focusin', e=>{
-  const t=e.target;
-  if((t.tagName==='INPUT'&&t.type==='text')||t.tagName==='TEXTAREA') lastFocused=t;
-});
-function toggleKb(){
-  const kb=document.getElementById('accentKb');
-  kb.style.display=kb.style.display!=='flex'?'flex':'none';
-}
-function ins(ch){
-  if(!lastFocused) return;
-  const el=lastFocused, s=el.selectionStart, e2=el.selectionEnd;
-  el.value=el.value.slice(0,s)+ch+el.value.slice(e2);
-  el.selectionStart=el.selectionEnd=s+1; el.focus();
-}
-
-// ── DATA ─────────────────────────────────────────────────────────────────────
-
-const mcqData=[
-  {q:"¿Qué ha pasado con los ingresos publicitarios de la prensa impresa en los últimos veinte años?",
-   opts:["Han crecido mucho","Han sufrido un declive sostenido","Se han mantenido igual","Han pasado a la radio"],
-   ans:1, expl:"El texto habla de «un declive sostenido»: la publicidad ha pasado a Google y Meta."},
-  {q:"¿Cuántos suscriptores digitales tenía la prensa española en 2024?",
-   opts:["350.000","500.000","1,1 millones","2 millones"],
-   ans:2, expl:"En 2024, España contaba con 1,1 millones de suscriptores digitales."},
-  {q:"¿Qué periódico lideraba las suscripciones digitales en España?",
-   opts:["El Mundo","La Vanguardia","ABC","El País"],
-   ans:3, expl:"El País lideraba con 350.000 suscripciones digitales."},
-  {q:"¿Cuántas horas al día pasan los españoles en internet, de media?",
-   opts:["Menos de dos horas","Unas tres horas","Más de cinco horas","Más de ocho horas"],
-   ans:2, expl:"Los españoles pasan más de cinco horas al día en internet."},
-  {q:"¿Qué ha ocurrido con la prensa rosa?",
-   opts:["Ha ganado lectores","Ha perdido terreno","Se ha vuelto solo digital","Ha desaparecido por completo"],
-   ans:1, expl:"«La prensa rosa […] también ha perdido terreno», aunque sigue atrayendo a ciertos sectores."},
-  {q:"¿Por qué ha sido más lenta la transición digital de la prensa española?",
-   opts:["Porque en España hay poco internet","Porque las cabeceras adoptaron las suscripciones más tarde que en Europa","Porque la televisión lo prohibió","Porque los lectores no usan el móvil"],
-   ans:1, expl:"Las principales cabeceras adoptaron el modelo de suscripción «más tarde que sus homólogas europeas»."},
-  {q:"¿Qué medio de comunicación generó más ingresos publicitarios en España en 2024?",
-   opts:["La radio","La prensa impresa","Internet","La televisión"],
-   ans:3, expl:"La televisión se mantiene como el medio más rentable, con 1.700 millones de euros en publicidad."},
-  {q:"¿Quiénes son los lectores que apenas leen periódicos, según el texto?",
-   opts:["Los mayores de 65 años","Los menores de 45 años","Las amas de casa","Los jubilados"],
-   ans:1, expl:"Los jóvenes menores de 45 años apenas leen periódicos, ni siquiera cuando se los regalan."}
-];
-
-const vfData=[
- {
-  "stmt": "Los ingresos publicitarios de la prensa impresa han crecido en los últimos veinte años.",
-  "ans": false,
-  "just": "Han sufrido un declive sostenido; la publicidad ha pasado a las grandes plataformas digitales."
- },
- {
-  "stmt": "El País es el periódico con más suscripciones digitales.",
-  "ans": true,
-  "just": "Está «a la cabeza» con más de 350.000 suscripciones."
- },
- {
-  "stmt": "España fue uno de los primeros países europeos en lanzar suscripciones digitales.",
-  "ans": false,
-  "just": "Las principales cabeceras adoptaron este modelo más tarde que sus homólogas europeas."
- },
- {
-  "stmt": "Los españoles pasan más de la mitad de su tiempo de consumo de medios en internet.",
-  "ans": true,
-  "just": "De más de ocho horas diarias de medios, más de cinco transcurren en internet."
- },
- {
-  "stmt": "Las revistas del corazón han ganado lectores.",
-  "ans": false,
-  "just": "La prensa rosa ha perdido terreno, aunque sigue atrayendo a ciertos sectores."
- },
- {
-  "stmt": "Las plataformas digitales como Google perjudican a la prensa convencional.",
-  "ans": true,
-  "just": "Google y Meta dominan hoy el mercado publicitario, que antes era la principal fuente de financiación de los periódicos."
- },
- {
-  "stmt": "Más de la mitad de los españoles menores de 45 años leen periódicos en papel a diario.",
-  "ans": false,
-  "just": "Los menores de 45 años apenas leen periódicos en papel, ni siquiera cuando se los regalan."
- },
- {
-  "stmt": "Según el texto, la clave del futuro de la prensa es ofrecer contenidos de alto valor.",
-  "ans": true,
-  "just": "El texto dice que ofrecer contenidos de alto valor, desarrollar nuevos formatos digitales y reconquistar la confianza del lector son retos fundamentales."
- }
-];
-
-const gapData=[
- {
-  "before": "Hoy la ",
-  "ans": "televisión",
-  "after": " sigue siendo el medio que más dinero recibe en publicidad."
- },
- {
-  "before": "Los ",
-  "ans": "medios",
-  "after": " de comunicación tradicionales compiten ahora con las redes sociales."
- },
- {
-  "before": "La revolución digital ha ",
-  "ans": "traído",
-  "after": " nuevos lectores, pero también menos ingresos."
- },
- {
-  "before": "",
-  "ans": "Además",
-  "after": ", muchos jóvenes se informan solo a través de vídeos cortos."
- },
- {
-  "before": "Con los ",
-  "ans": "dispositivos",
-  "after": " móviles, leemos las noticias en el autobús o en la cola del súper."
- },
- {
-  "before": "Cuando un periódico publica en internet, ",
-  "ans": "aumenta",
-  "after": " el número de personas que pueden leerlo."
- },
- {
-  "before": "Los periódicos digitales permiten que los españoles que viven fuera no ",
-  "ans": "pierdan",
-  "after": " el contacto con su país."
- },
- {
-  "before": "Las ",
-  "ans": "suscripciones",
-  "after": " digitales son hoy la gran apuesta de los periódicos."
- }
-];
-
-const vocabData=[
-  {en:"the press / media",opts:["el boletín informativo","la prensa","la portada","la difusión"],ans:"la prensa"},
-  {en:"a search engine",opts:["un servidor","un sitio web","un buscador","un dispositivo"],ans:"un buscador"},
-  {en:"freedom of expression",opts:["la censura","la redacción","la libertad de expresión","la difusión"],ans:"la libertad de expression"},
-  {en:"a photojournalist",opts:["el reportero","el editor","el fotoperiodista","el redactor"],ans:"el fotoperiodista"},
-  {en:"gutter press / tabloids",opts:["la prensa rosa","la prensa amarilla","la portada","el telediario"],ans:"la prensa amarilla"},
-  {en:"a news bulletin",opts:["el diario","el informe","el boletín informativo","el telediario"],ans:"el boletín informativo"},
-  {en:"to browse / surf the web",opts:["conectarse a la red","navegar por la Web","publicar en línea","estar al día"],ans:"navegar por la Web"},
-  {en:"a press conference",opts:["la retransmisión en directo","la rueda de prensa","la redacción","el estreno"],ans:"la rueda de prensa"},
-  {en:"a celebrity / gossip magazine",opts:["la prensa amarilla","el suplemento","la revista de corazón","el quiosco"],ans:"la revista de corazón"},
-  {en:"to keep up with the news",opts:["navegar por la Web","publicar","estar al día","enriquecer"],ans:"estar al día"},
-];
-
-// fix vocab answer with accent
-vocabData[2].ans="la libertad de expresión";
-
-const subjData=[
- {
-  "before": "Muchos padres compran el periódico en papel para que sus hijos ",
-  "verb": "aprender",
-  "after": " a leer con calma.",
-  "trigger": "para que",
-  "ans": "aprendan",
-  "hint": "para que → subjuntivo"
- },
- {
-  "before": "Cuando ",
-  "verb": "llegar",
-  "after": " las elecciones, las visitas a las webs de noticias se dispararán.",
-  "trigger": "cuando + futuro",
-  "ans": "lleguen",
-  "hint": "cuando + acción futura → subjuntivo"
- },
- {
-  "before": "Cada mañana, cuando Lucía ",
-  "verb": "subir",
-  "after": " al metro, abre la aplicación del periódico.",
-  "trigger": "cuando + presente habitual",
-  "ans": "sube",
-  "hint": "cuando + hábito presente → indicativo"
- },
- {
-  "before": "En cuanto ",
-  "verb": "terminar",
-  "after": " el partido, la crónica estará en internet.",
-  "trigger": "en cuanto + futuro",
-  "ans": "termine",
-  "hint": "en cuanto + acción futura → subjuntivo"
- },
- {
-  "before": "Hoy es fácil informarse sin que nadie te ",
-  "verb": "obligar",
-  "after": " a pagar.",
-  "trigger": "sin que",
-  "ans": "obligue",
-  "hint": "sin que → siempre subjuntivo"
- },
- {
-  "before": "Lee varias fuentes antes de que la noticia ",
-  "verb": "convertirse",
-  "after": " en un bulo viral.",
-  "trigger": "antes de que",
-  "ans": "se convierta",
-  "hint": "antes de que → siempre subjuntivo"
- },
- {
-  "before": "Creo que el periódico de papel ",
-  "verb": "ir",
-  "after": " a sobrevivir como un producto de lujo.",
-  "trigger": "opinión afirmativa",
-  "ans": "va",
-  "hint": "Creo que + opinión afirmativa → indicativo"
- },
- {
-  "before": "Los periódicos envían boletines por correo para que los lectores ",
-  "verb": "volver",
-  "after": " cada día.",
-  "trigger": "para que",
-  "ans": "vuelvan",
-  "hint": "para que → subjuntivo"
- }
-];
-
-const tenseData=[
-  {before:"La gente ",opts:["lee","leyó","leerá"],ans:"lee",after:" algo más la prensa digital hoy en día.",expl:"Presente de indicativo: hecho habitual actual."},
-  {before:"Antes, los periódicos impresos ",opts:["vendían","venden","venderán"],ans:"vendían",after:" muchos más ejemplares que hoy.",expl:"Imperfecto: situación habitual en el pasado."},
-  {before:"En 2019, El País ",opts:["lanzó","lanza","lanzará"],ans:"lanzó",after:" su estrategia de suscripción digital.",expl:"Pretérito indefinido: acción concreta y terminada en el pasado."},
-  {before:"Las suscripciones digitales ",opts:["han crecido","crecían","crecerán"],ans:"han crecido",after:" de manera significativa en los últimos años.",expl:"Pretérito perfecto: acción reciente con relevancia en el presente."},
-  {before:"Si los periódicos no se adaptan, ",opts:["desaparecerán","desaparecieron","desaparecen"],ans:"desaparecerán",after:" en pocos años.",expl:"Futuro: consecuencia de una condición hipotética."},
-  {before:"Cuando Raquel era joven, siempre ",opts:["compraba","compró","comprará"],ans:"compraba",after:" el periódico en el quiosco.",expl:"Imperfecto: acción habitual en el pasado."},
-  {before:"Los periodistas ",opts:["llevan","llevaron","llevarán"],ans:"llevan",after:" años advirtiendo sobre la crisis de la prensa.",expl:"Presente con 'llevan + tiempo': acción que empezó en el pasado y continúa."},
-  {before:"Antes de que llegara Internet, la prensa impresa ",opts:["había dominado","domina","dominará"],ans:"había dominado",after:" durante siglos.",expl:"Pluscuamperfecto: acción anterior a otra acción pasada."},
-];
-
-const transESENData=[
- {
-  "es": "Hoy podemos consultar las noticias en cualquier sitio y a todas horas.",
-  "ans": "Today we can check the news anywhere and at any time.",
-  "hint": ""
- },
- {
-  "es": "Las grandes plataformas digitales dominan el mercado publicitario, alejando los ingresos de la prensa convencional.",
-  "ans": "The major digital platforms dominate the advertising market, drawing revenue away from the conventional press.",
-  "hint": ""
- },
- {
-  "es": "Los periódicos digitales permiten que nadie pierda el contacto con lo que pasa en el mundo.",
-  "ans": "Digital newspapers mean that nobody loses touch with what is happening in the world.",
-  "hint": "permitir que + subjuntivo"
- },
- {
-  "es": "Ofrecer contenidos de calidad es un reto fundamental si la prensa quiere sobrevivir.",
-  "ans": "Offering quality content is a key challenge if the press wants to survive.",
-  "hint": ""
- },
- {
-  "es": "Los jóvenes menores de 45 años apenas leen periódicos, ni siquiera cuando se los regalan.",
-  "ans": "Young people under 45 barely read newspapers, not even when they are given them for free.",
-  "hint": ""
- }
-];
-
-const transENESData=[
- {
-  "en": "When the results come out, I will check them on my phone.",
-  "partial": "Cuando ___ los resultados, los ___ en el móvil.",
-  "hints": "Después de 'cuando' con sentido de futuro, ¿qué modo? El segundo verbo (consultar) es un futuro simple.",
-  "ans": "Cuando salgan los resultados, los consultaré en el móvil."
- },
- {
-  "en": "Before your friends share that story, check where it comes from.",
-  "partial": "Antes de que tus amigos ___ esa noticia, ___ de dónde viene.",
-  "hints": "'Antes de que' exige siempre el subjuntivo. El segundo verbo (comprobar) es un mandato a 'tú'.",
-  "ans": "Antes de que tus amigos compartan esa noticia, comprueba de dónde viene."
- },
- {
-  "en": "The newspaper sends a newsletter every morning so that readers come back.",
-  "partial": "El periódico envía un boletín cada mañana para que los lectores ___.",
-  "hints": "'Para que' introduce una finalidad: subjuntivo de 'volver' para ellos.",
-  "ans": "El periódico envía un boletín cada mañana para que los lectores vuelvan."
- },
- {
-  "en": "Many young people follow the news without buying a newspaper.",
-  "partial": "Muchos jóvenes siguen la actualidad sin ___ un periódico.",
-  "hints": "El sujeto es el mismo en las dos partes: 'sin' + infinitivo, no 'sin que'.",
-  "ans": "Muchos jóvenes siguen la actualidad sin comprar un periódico."
- },
- {
-  "en": "I will subscribe as soon as I find a job.",
-  "partial": "Me ___ en cuanto ___ trabajo.",
-  "hints": "Primer verbo: futuro de 'suscribirse'. Después de 'en cuanto' con sentido de futuro: subjuntivo de 'encontrar'.",
-  "ans": "Me suscribiré en cuanto encuentre trabajo."
- }
-];
-
-// ── BUILD ─────────────────────────────────────────────────────────────────────
-
-function startActivities(){
-  studentName=document.getElementById('nameInput').value.trim();
-  if(!studentName) studentName='(sin nombre)';
-  document.getElementById('nameSection').style.display='none';
-  document.getElementById('main').style.display='block';
-  document.getElementById('scoreBar').style.display='flex';
-  document.getElementById('kbToggle').style.display='block';
-  buildMCQ(); buildVF(); buildGaps(); buildVocab(); buildSubj(); buildTenses(); buildTransESEN(); buildTransENES();
-}
-
-function buildMCQ(){
-  const c=document.getElementById('mcqContainer');
-  mcqData.forEach((q,i)=>{
-    const d=document.createElement('div'); d.className='q-block';
-    d.innerHTML=`<div class="q-text">${i+1}. ${q.q}</div><div class="options" id="opts${i}">`
-      +q.opts.map((o,j)=>`<label id="lbl${i}_${j}"><input type="radio" name="mcq${i}" value="${j}"> ${o}</label>`).join('')
-      +`</div><div class="feedback" id="fb${i}" style="display:none"></div>`;
-    c.appendChild(d);
+/* "Vérifier" on each card: every box, drop-down and Défi of that card, marked by the kit */
+(function(){
+  function run(sec, out){
+    if(!window.BBA || !BBA.checkField){ out.textContent = "One moment — the marking is still loading."; return; }
+    var ok = 0, todo = 0, blank = 0;
+    sec.querySelectorAll("input.g, select.g").forEach(function(el){
+      var want = el.getAttribute("data-answer"); if(want == null) return;
+      var empty = el.tagName === "SELECT" ? el.selectedIndex <= 0 : !String(el.value || "").trim();
+      if(empty){ blank++; return; }
+      BBA.checkField(el, want);
+      if(el.classList.contains("bba-ok")) ok++; else todo++;
+    });
+    sec.querySelectorAll("textarea[data-model]").forEach(function(t){
+      if(String(t.value || "").trim()) t.dispatchEvent(new KeyboardEvent("keydown", {key:"Enter", ctrlKey:true, bubbles:true, cancelable:true}));
+    });
+    var parts = [];
+    if(ok) parts.push("✓ " + ok + " correct");
+    if(todo) parts.push(todo + " to look at again");
+    if(blank) parts.push(blank + " still to do");
+    out.textContent = parts.length ? parts.join(" · ") : "Fill in a box, then check.";
+  }
+  document.querySelectorAll("section").forEach(function(sec){
+    var b = sec.querySelector("button.chk"), out = sec.querySelector(".chkout");
+    if(b) b.addEventListener("click", function(){ run(sec, out); });
   });
-}
-
-const vfSel={};
-function buildVF(){
-  const c=document.getElementById('vfContainer');
-  vfData.forEach((v,i)=>{
-    const d=document.createElement('div'); d.className='vf-row';
-    d.innerHTML=`<div class="vf-stmt">${i+1}. ${v.stmt}</div>
-      <div class="vf-btns">
-        <button class="vf-btn" id="vfV${i}" onclick="selVF(${i},'v')">✅ Verdadero</button>
-        <button class="vf-btn" id="vfF${i}" onclick="selVF(${i},'f')">❌ Falso</button>
-      </div>
-      <input type="text" class="vf-just" id="vfJ${i}" placeholder="Justificación en español…">
-      <div id="vfFb${i}" class="feedback" style="display:none"></div>`;
-    c.appendChild(d);
-  });
-}
-function selVF(i,v){
-  vfSel[i]=v;
-  document.getElementById(`vfV${i}`).className='vf-btn'+(v==='v'?' sv':'');
-  document.getElementById(`vfF${i}`).className='vf-btn'+(v==='f'?' sf':'');
-}
-
-function buildGaps(){
-  const c=document.getElementById('gapContainer');
-  let html='<p class="gap-sentence">';
-  gapData.forEach((g,i)=>{
-    html+=g.before+`<input type="text" class="gap" id="gap${i}" placeholder="…" autocomplete="off">`+g.after+' ';
-  });
-  c.innerHTML=html+'</p>';
-}
-
-function buildVocab(){
-  const c=document.getElementById('vocabContainer');
-  vocabData.forEach((v,i)=>{
-    const d=document.createElement('div'); d.className='syn-row';
-    const sh=[...v.opts].sort(()=>Math.random()-.5);
-    d.innerHTML=`<span class="syn-word" style="color:var(--dark);font-weight:normal">${v.en}</span>
-      <select class="syn-select" id="voc${i}"><option value="">-- elegir --</option>
-      ${sh.map(o=>`<option value="${o}">${o}</option>`).join('')}</select>
-      <span id="vocFb${i}" style="font-size:1.1rem"></span>`;
-    c.appendChild(d);
-  });
-}
-
-function buildSubj(){
-  const c=document.getElementById('subjContainer');
-  subjData.forEach((s,i)=>{
-    const d=document.createElement('div'); d.className='subj-row';
-    d.innerHTML=`<strong>${i+1}.</strong> ${s.before}<em>(${s.verb})</em>${s.after}
-      <div style="font-size:.8rem;color:var(--mid);margin:.3rem 0">🔑 Pista: <strong>${s.hint}</strong></div>
-      <input type="text" class="subj-input" id="subj${i}" placeholder="Escribe la forma correcta del verbo…" autocomplete="off">
-      <div id="subjFb${i}" class="feedback" style="display:none;margin-top:.3rem"></div>`;
-    c.appendChild(d);
-  });
-}
-
-function buildTenses(){
-  const c=document.getElementById('tenseContainer');
-  tenseData.forEach((t,i)=>{
-    const d=document.createElement('div'); d.className='subj-row';
-    const sel=`<select class="ts" id="ts${i}"><option value="">…</option>
-      ${t.opts.map(o=>`<option value="${o}">${o}</option>`).join('')}</select>`;
-    d.innerHTML=`<strong>${i+1}.</strong> ${t.before}${sel}${t.after}
-      <div id="tsFb${i}" class="feedback" style="display:none;margin-top:.4rem"></div>`;
-    c.appendChild(d);
-  });
-}
-
-function buildTransESEN(){
-  const c=document.getElementById('transESENContainer');
-  transESENData.forEach((t,i)=>{
-    const d=document.createElement('div'); d.style.marginBottom='1rem';
-    d.innerHTML=`<div style="margin-bottom:.3rem"><strong>${i+1}.</strong> 🇪🇸 <em>${t.es}</em>${t.hint?` <span style="font-size:.8rem;color:var(--mid)">[${t.hint}]</span>`:''}</div>
-      <input type="text" class="neg-input" id="esen${i}" placeholder="Traducción al inglés…" autocomplete="off">
-      <div id="esenFb${i}" class="feedback" style="display:none;margin-top:.3rem"></div>`;
-    c.appendChild(d);
-  });
-}
-
-function buildTransENES(){
-  const c=document.getElementById('transENESContainer');
-  transENESData.forEach((t,i)=>{
-    const d=document.createElement('div'); d.style.marginBottom='1rem';
-    d.innerHTML=`<div style="margin-bottom:.3rem"><strong>${i+1}.</strong> 🇬🇧 <em>${t.en}</em></div>
-      <div style="font-size:.82rem;color:var(--mid);margin-bottom:.3rem">Índices: <strong>${t.hints}</strong></div>
-      <div style="font-size:.87rem;color:var(--mid);margin-bottom:.3rem">${t.partial}</div>
-      <input type="text" class="neg-input" id="enes${i}" placeholder="Escribe la traducción completa…" autocomplete="off">
-      <div id="enesFb${i}" class="feedback" style="display:none;margin-top:.3rem"></div>`;
-    c.appendChild(d);
-  });
-}
-
-// ── CHECK ─────────────────────────────────────────────────────────────────────
-function norm(s){return s.toLowerCase().trim().replace(/[''´`]/g,"'").replace(/\s+/g,' ');}
-
-function checkMCQ(){
-  let ok=0;
-  mcqData.forEach((q,i)=>{
-    const sel=document.querySelector(`input[name="mcq${i}"]:checked`);
-    const fb=document.getElementById(`fb${i}`);
-    for(let j=0;j<q.opts.length;j++) document.getElementById(`lbl${i}_${j}`).classList.remove('correct','wrong');
-    if(!sel){fb.style.display='block';fb.className='feedback bad';fb.textContent='⚠️ Sin respuesta.';return;}
-    const v=parseInt(sel.value);
-    if(v===q.ans){document.getElementById(`lbl${i}_${v}`).classList.add('correct');fb.style.display='block';fb.className='feedback ok';fb.innerHTML=`✅ ¡Correcto! ${q.expl}`;ok++;}
-    else{document.getElementById(`lbl${i}_${v}`).classList.add('wrong');document.getElementById(`lbl${i}_${q.ans}`).classList.add('correct');fb.style.display='block';fb.className='feedback bad';fb.innerHTML=`❌ Respuesta correcta: <strong>${q.opts[q.ans]}</strong>. ${q.expl}`;}
-  });
-  scores.mcq={got:ok,total:mcqData.length}; updateScore();
-}
-
-function checkVF(){
-  let ok=0;
-  vfData.forEach((v,i)=>{
-    const sel=vfSel[i]; const fb=document.getElementById(`vfFb${i}`);
-    if(!sel){fb.style.display='block';fb.className='feedback bad';fb.textContent='⚠️ Elige Verdadero o Falso.';return;}
-    const correct=(sel==='v')===v.ans;
-    fb.style.display='block';
-    if(correct){fb.className='feedback ok';fb.innerHTML=`✅ ¡Correcto! Justificación sugerida: <em>${v.just}</em>`;ok++;}
-    else{fb.className='feedback bad';fb.innerHTML=`❌ Es ${v.ans?'Verdadero':'Falso'}. Justificación: <em>${v.just}</em>`;}
-  });
-  scores.vf={got:ok,total:vfData.length}; updateScore();
-}
-
-function checkGaps(){
-  let ok=0;
-  gapData.forEach((g,i)=>{
-    const el=document.getElementById(`gap${i}`);
-    el.classList.remove('correct-input','wrong-input');
-    if(norm(el.value)===norm(g.ans)){el.classList.add('correct-input');ok++;}
-    else{el.classList.add('wrong-input');el.title=`Respuesta: ${g.ans}`;}
-  });
-  scores.gaps={got:ok,total:gapData.length}; updateScore();
-  alert(`Rellena los espacios: ${ok}/${gapData.length}. Pasa el ratón por las casillas rojas para ver la respuesta correcta.`);
-}
-
-function checkVocab(){
-  let ok=0;
-  vocabData.forEach((v,i)=>{
-    const val=document.getElementById(`voc${i}`).value;
-    const fb=document.getElementById(`vocFb${i}`);
-    if(val===v.ans){fb.textContent='✅';ok++;}
-    else{fb.innerHTML=`❌ <small style="color:var(--red)">${v.ans}</small>`;}
-  });
-  scores.vocab={got:ok,total:vocabData.length}; updateScore();
-}
-
-function checkSubj(){
-  let ok=0;
-  subjData.forEach((s,i)=>{
-    const val=document.getElementById(`subj${i}`).value.trim();
-    const fb=document.getElementById(`subjFb${i}`);
-    fb.style.display='block';
-    if(norm(val)===norm(s.ans)){fb.className='feedback ok';fb.textContent='✅ ¡Perfecto!';ok++;}
-    else{fb.className='feedback bad';fb.innerHTML=`❌ Forma correcta: <strong>${s.ans}</strong>`;}
-  });
-  scores.subj={got:ok,total:subjData.length}; updateScore();
-}
-
-function checkTenses(){
-  let ok=0;
-  tenseData.forEach((t,i)=>{
-    const val=document.getElementById(`ts${i}`).value;
-    const el=document.getElementById(`ts${i}`);
-    const fb=document.getElementById(`tsFb${i}`);
-    el.classList.remove('correct-input','wrong-input');
-    fb.style.display='block';
-    if(val===t.ans){el.classList.add('correct-input');fb.className='feedback ok';fb.innerHTML=`✅ ¡Correcto! ${t.expl}`;ok++;}
-    else{el.classList.add('wrong-input');fb.className='feedback bad';fb.innerHTML=`❌ Respuesta: <strong>${t.ans}</strong>. ${t.expl}`;}
-  });
-  scores.tenses={got:ok,total:tenseData.length}; updateScore();
-}
-
-function checkTransESEN(){
-  let ok=0;
-  transESENData.forEach((t,i)=>{
-    const val=document.getElementById(`esen${i}`).value.trim();
-    const fb=document.getElementById(`esenFb${i}`);
-    fb.style.display='block';
-    // flexible check: accept if ≥70% words match
-    const wA=norm(val).split(' '), wC=norm(t.ans).split(' ');
-    const matches=wA.filter(w=>wC.includes(w)).length;
-    if(matches/wC.length>=0.7){fb.className='feedback ok';fb.innerHTML=`✅ ¡Muy bien! Respuesta sugerida: <em>${t.ans}</em>`;ok++;}
-    else{fb.className='feedback bad';fb.innerHTML=`❌ Respuesta sugerida: <em>${t.ans}</em>`;}
-  });
-  scores.esen={got:ok,total:transESENData.length}; updateScore();
-}
-
-function checkTransENES(){
-  let ok=0;
-  transENESData.forEach((t,i)=>{
-    const val=document.getElementById(`enes${i}`).value.trim();
-    const fb=document.getElementById(`enesFb${i}`);
-    fb.style.display='block';
-    if(norm(val)===norm(t.ans)){fb.className='feedback ok';fb.textContent='✅ ¡Excelente!';ok++;}
-    else{fb.className='feedback bad';fb.innerHTML=`❌ Respuesta sugerida: <em>${t.ans}</em>`;}
-  });
-  scores.enes={got:ok,total:transENESData.length}; updateScore();
-}
-
-function updateScore(){
-  let got=0, total=0;
-  Object.values(scores).forEach(s=>{got+=s.got;total+=s.total;});
-  document.getElementById('scoreText').textContent=`${studentName} – Puntuación: ${got}/${total}`;
-  document.getElementById('progressFill').style.width=(total>0?Math.round(got/total*100):0)+'%';
-}
-
-function downloadResults(){
-  const now=new Date().toLocaleString('es-ES');
-  const labels={mcq:'Comprensión MCQ',vf:'Verdadero/Falso',gaps:'Rellena los espacios',vocab:'Vocabulario',subj:'Subjuntivo',tenses:'Formas verbales',esen:'Traducción ES→EN',enes:'Traducción EN→ES'};
-  let got=0, total=0;
-  let lines=[`DEBERES – La prensa en la era digital`,`Alumno/a: ${studentName}`,`Fecha: ${now}`,``,`=== PUNTUACIÓN ===`];
-  Object.entries(scores).forEach(([k,v])=>{lines.push(`${labels[k]||k}: ${v.got}/${v.total}`);got+=v.got;total+=v.total;});
-  lines.push(``,`TOTAL: ${got}/${total} (${total>0?Math.round(got/total*100):0}%)`,``,`=== DETALLES ===`,``,`-- MCQ --`);
-  mcqData.forEach((q,i)=>{
-    const sel=document.querySelector(`input[name="mcq${i}"]:checked`);
-    lines.push(`${i+1}. ${q.q}`);
-    lines.push(`   Tu respuesta: ${sel?q.opts[parseInt(sel.value)]:'(sin respuesta)'} | Correcta: ${q.opts[q.ans]}`);
-  });
-  lines.push(``,`-- Subjuntivo --`);
-  subjData.forEach((s,i)=>{
-    lines.push(`${i+1}. ${s.before}[${s.verb}]${s.after}`);
-    lines.push(`   Tu respuesta: ${document.getElementById(`subj${i}`)?.value||''} | Correcta: ${s.ans}`);
-  });
-  lines.push(``,`-- Traducción EN→ES --`);
-  transENESData.forEach((t,i)=>{
-    lines.push(`${i+1}. ${t.en}`);
-    lines.push(`   Tu respuesta: ${document.getElementById(`enes${i}`)?.value||''}`);
-    lines.push(`   Respuesta correcta: ${t.ans}`);
-  });
-  const blob=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'});
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download=`deberes_prensa_${studentName.replace(/\s+/g,'_')}.txt`;
-  a.click();
-}
+})();
 </script>
-<script>window.BBA_KIT = {check:false, download:false, name:false};</script>
-<script>window.BBA_KIT=Object.assign(window.BBA_KIT||{},{pad:true});</script>
+<script>window.BBA_KIT = Object.assign(window.BBA_KIT || {}, {lenient:true});</script>
 <script src="bba-kit-es.js" defer></script>
 <script src="bba-send-strip.js" defer></script>
-<script>/* no name screen (Dec 2026): the activity opens straight away; the name is optional, in the bar at the bottom */
-window.addEventListener("load",function(){try{startActivities()}catch(e){}});</script>
 </body>
 </html>

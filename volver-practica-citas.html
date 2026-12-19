@@ -3,833 +3,135 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Volver — Práctica de citas (A-Level Spanish)</title>
+<title>Volver — citas: quién, qué tema, cómo usarlas</title>
 <style>
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
-  body {
-    font-family: Georgia, 'Times New Roman', serif;
-    max-width: 920px;
-    margin: 0 auto;
-    padding: 2rem 1.5rem 8rem;
-    background: #faf6ee;
-    color: #2a2a2a;
-    line-height: 1.55;
-  }
-  header { margin-bottom: 1.5rem; border-bottom: 2px solid #8b1a1a; padding-bottom: 1rem; }
-  h1 { font-size: 1.9rem; color: #8b1a1a; margin: 0 0 0.3rem; }
-  .subtitle { color: #777; font-style: italic; margin: 0; }
-  .intro {
-    background: #fff;
-    padding: 1rem 1.3rem;
-    border-left: 4px solid #c9302c;
-    margin: 1.5rem 0 2rem;
-    border-radius: 4px;
-    font-size: 0.97rem;
-  }
-  .intro strong { color: #8b1a1a; }
-  .theme {
-    background: #fff;
-    padding: 1.1rem 1.4rem;
-    margin-bottom: 1rem;
-    border-radius: 6px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-  }
-  .theme h2 {
-    font-size: 1.05rem;
-    margin: 0 0 0.3rem;
-    color: #8b1a1a;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  .theme-prompt {
-    color: #555;
-    font-style: italic;
-    margin: 0 0 0.7rem;
-    font-size: 0.92rem;
-  }
-  .hint-toggle {
-    background: transparent;
-    color: #8b1a1a;
-    border: 1px solid #8b1a1a;
-    padding: 0.2rem 0.6rem;
-    font-size: 0.78rem;
-    border-radius: 3px;
-    cursor: pointer;
-    font-family: inherit;
-    white-space: nowrap;
-    font-weight: normal;
-  }
-  .hint-toggle:hover { background: #8b1a1a; color: #fff; }
-  .hint {
-    display: none;
-    background: #fff8e7;
-    border-left: 3px solid #d4a437;
-    padding: 0.6rem 0.9rem;
-    margin: 0.5rem 0 0.7rem;
-    font-size: 0.88rem;
-    color: #5a4a1a;
-    border-radius: 3px;
-  }
-  .hint.show { display: block; }
-  .hint ul { margin: 0.2rem 0; padding-left: 1.3rem; }
-  .hint li { margin-bottom: 0.2rem; }
-  textarea {
-    width: 100%;
-    min-height: 110px;
-    padding: 0.7rem;
-    font-family: Georgia, serif;
-    font-size: 1rem;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    resize: vertical;
-    background: #fefcf8;
-    color: #2a2a2a;
-  }
-  textarea:focus {
-    outline: none;
-    border-color: #c9302c;
-    background: #fff;
-    box-shadow: 0 0 0 2px rgba(201,48,44,0.15);
-  }
-  .controls {
-    display: flex;
-    gap: 0.6rem;
-    justify-content: center;
-    margin-top: 2rem;
-    flex-wrap: wrap;
-  }
-  button.action {
-    background: #8b1a1a;
-    color: #fff;
-    border: none;
-    padding: 0.75rem 1.4rem;
-    font-size: 1rem;
-    border-radius: 4px;
-    cursor: pointer;
-    font-family: inherit;
-  }
-  button.action:hover { background: #a52828; }
-  button.action.secondary { background: #666; }
-  button.action.secondary:hover { background: #888; }
+  :root{--paper:#FBFAF6;--card:#fff;--ink:#1A2440;--soft:#4A5570;--bleu:#2B4C9B;--pale:#EDF1FA;--accent:#C0142E;--line:#E5E2D8}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:17px;line-height:1.7;padding:24px 16px 150px}
+  .wrap{max-width:900px;margin:0 auto}
+  h1{font-size:1.7rem;margin:0 0 4px;color:var(--bleu)}
+  .sub{color:var(--soft);margin:0 0 18px}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:22px}
+  .intro p{margin:0 0 8px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:22px}
+  h2{font-size:1.2rem;color:var(--bleu);margin:0 0 2px}
+  .meta{font-size:.92rem;color:var(--soft);margin:0 0 10px}
+  .ctx{background:var(--pale);border-left:4px solid var(--bleu);padding:8px 12px;border-radius:0 6px 6px 0;font-size:.96rem;margin:0 0 12px}
+  .warn{border-left-color:var(--accent);background:#FBF1F2}
+  blockquote{margin:0 0 12px;padding:10px 16px;border-left:3px solid #B9B3A3;background:#FDFCF8;font-family:Georgia,'Times New Roman',serif;font-size:1.02rem;line-height:1.65}
+  blockquote p{margin:0 0 9px} blockquote p:last-child{margin:0}
+  blockquote .who{font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:.88rem;color:var(--soft);font-weight:bold}
+  .resume{margin:0 0 12px;padding:10px 16px;border:1px dashed #B9B3A3;border-radius:6px;font-size:.98rem}
+  .resume .lab{display:block;font-size:.85rem;color:var(--soft);margin-bottom:4px}
+  .src{font-size:.82rem;color:var(--soft);margin:-4px 0 12px}
+  .src a{color:var(--bleu)}
+  .bank{border:1px dashed var(--bleu);border-radius:6px;padding:5px 12px;margin:0 0 10px;font-size:.94rem}
+  .bank b{color:var(--bleu)}
+  ol.q{margin:0;padding-left:1.4em} ol.q li{margin:0 0 10px}
+  input.g{font:inherit;font-size:.98em;border:none;border-bottom:2px solid var(--bleu);background:#F6F8FD;padding:1px 6px;width:10em;text-align:center;color:var(--ink);border-radius:3px 3px 0 0}
+  input.g.s{width:6.5em} input.g.l{width:16em}
+  input.g:focus{outline:2px solid #9DB3E6;background:#fff}
+  textarea{width:100%;font:inherit;border:1.5px solid var(--line);border-radius:6px;padding:8px 10px;min-height:84px;background:#fff;color:inherit;margin-top:4px}
+  .defi-li{color:var(--accent)} .defi-li .subq{color:var(--ink);margin:4px 0} .defi-li b{color:var(--accent)} .defi-li textarea{color:var(--ink)}
+  .gl{border-bottom:1px dotted var(--bleu);cursor:help}
+  table.qp{width:100%;border-collapse:collapse;font-size:.97rem} table.qp td{border-top:1px solid var(--line);padding:6px 4px;vertical-align:middle}
+  table.qp td:last-child{width:11em;text-align:right}
+  .defi{border:2px dashed var(--accent);border-radius:10px;padding:14px 18px;background:#FDF7F8}
+  .defi h2{color:var(--accent)}
+  nav.toc{font-size:.93rem;margin:0 0 20px} nav.toc a{color:var(--bleu);text-decoration:none;margin-right:10px;white-space:nowrap}
+  .before{font-size:.95rem;margin:0 0 6px}
+  .keys{font-size:.93rem;margin:0 0 12px;color:var(--soft)} .keys b{color:var(--ink)}
+  .starters{font-size:.9rem;color:var(--soft);background:#F5F4EE;border-left:3px solid #C9C3B3;padding:4px 10px;margin:6px 0 0;border-radius:0 4px 4px 0}
+  .starters b{color:var(--ink)} .defi-li .starters{color:var(--soft)}
+  table.rep{width:100%;border-collapse:collapse;font-size:.95rem;margin:0 0 12px} table.rep td,table.rep th{border-top:1px solid var(--line);padding:5px 6px;vertical-align:top;text-align:left} table.rep th{color:var(--bleu)}
+  p.txt{margin:6px 0 0;line-height:2}
+  h3{font-size:1.02rem;color:var(--bleu);margin:16px 0 6px}
+  nav.toc{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 20px;font-size:.92rem} nav.toc a{color:var(--bleu)}
+  button.chk{margin-top:12px;font:inherit;font-size:.95rem;background:var(--bleu);color:#fff;border:none;border-radius:6px;padding:7px 16px;cursor:pointer}
+  button.chk:hover{filter:brightness(1.1)}
+  .chkout{margin-left:12px;font-size:.95rem;color:var(--soft)}
+  select.g{font:inherit;font-size:.95em;border:1.5px solid var(--bleu);border-radius:4px;background:#F6F8FD;padding:2px 4px;color:var(--ink)}
+  .hint{font-size:.92rem;color:var(--soft);margin:8px 0}
 
-  /* Floating accent keyboard */
-  #keyboard {
-    position: fixed;
-    right: 1.2rem;
-    bottom: 1.2rem;
-    background: #2a2a2a;
-    border-radius: 10px;
-    padding: 0.4rem;
-    display: flex;
-    gap: 0.3rem;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
-    z-index: 1000;
-    user-select: none;
-    align-items: center;
-  }
-  #keyboard .drag-handle {
-    color: #888;
-    cursor: grab;
-    padding: 0 0.4rem;
-    font-size: 1rem;
-    line-height: 1;
-  }
-  #keyboard .drag-handle:active { cursor: grabbing; }
-  #keyboard button.key {
-    background: #444;
-    color: #fff;
-    width: 44px;
-    height: 44px;
-    font-size: 1.4rem;
-    padding: 0;
-    border-radius: 5px;
-    border: none;
-    cursor: pointer;
-    font-family: Georgia, serif;
-    transition: background 0.1s;
-  }
-  #keyboard button.key:hover { background: #c9302c; }
-  #keyboard button.key:active { background: #8b1a1a; transform: scale(0.95); }
-
-  #saved-indicator {
-    position: fixed;
-    top: 1rem;
-    right: 1rem;
-    background: #2d6a2d;
-    color: #fff;
-    padding: 0.4rem 0.8rem;
-    border-radius: 4px;
-    font-size: 0.85rem;
-    opacity: 0;
-    transition: opacity 0.3s;
-    z-index: 999;
-  }
-  #saved-indicator.show { opacity: 1; }
-
-  @media (max-width: 600px) {
-    body { padding: 1rem 0.8rem 7rem; }
-    h1 { font-size: 1.5rem; }
-    #keyboard { right: 0.4rem; bottom: 0.4rem; padding: 0.3rem; }
-    #keyboard button.key { width: 38px; height: 38px; font-size: 1.15rem; }
-    .theme h2 { flex-direction: column; align-items: flex-start; }
-  }
+  .duo{display:grid;grid-template-columns:7.5em 1fr 1fr;gap:4px 14px;margin:0 0 10px;align-items:start}
+  .duo .lab{font-size:.82rem;font-weight:bold;color:var(--soft);padding-top:8px}
+  .duo .fr{padding:8px 12px;border-left:3px solid var(--bleu);background:#FDFCF8;font-family:Georgia,'Times New Roman',serif;font-size:1rem;line-height:1.6}
+  .duo .enq{padding:8px 12px;color:var(--soft);font-size:.95rem;line-height:1.55;font-style:italic}
+  .duo .ref{display:block;font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:.8rem;color:var(--soft);margin-top:3px}
+  .txt p{margin:0 0 .6em}
+  div.txt{padding:10px 14px;border-left:3px solid var(--bleu);background:#FDFCF8;font-family:Georgia,'Times New Roman',serif;line-height:1.65;margin-bottom:10px}
+  .srcline{font-size:.8rem;color:var(--soft);margin:-4px 0 10px}
+  .en{font-size:.86rem;color:var(--soft);font-style:italic}
+  .lyr{white-space:pre-line}
+  @media (max-width:720px){.duo{grid-template-columns:1fr}.duo .lab{padding-top:0}}
+  button.chk{font:inherit;font-size:.95rem;background:var(--bleu);color:#fff;border:none;border-radius:6px;padding:6px 14px;cursor:pointer;margin-top:8px}
+  .chkout{margin-left:10px;font-size:.93rem;color:var(--soft)}
+  table.qp td:last-child{width:auto;min-width:14em}
+  table.qp select{max-width:100%}
 </style>
 </head>
 <body>
-
-<header>
-  <h1>Volver — Práctica de citas</h1>
-  <p class="subtitle">Pedro Almodóvar (2006) · A-Level Spanish · Edexcel / AQA</p>
-</header>
-
-<div class="intro">
-  Escribe las citas, frases y momentos clave que recuerdes para cada tema. Usa el <strong>teclado flotante</strong> (abajo a la derecha) para los acentos. Tu trabajo se guarda automáticamente en el navegador. Cuando termines, pulsa <strong>Descargar mis citas</strong> para guardar un archivo de texto.
+<div class="wrap">
+  <h1>«Volver» — citas: quién, qué tema, cómo usarlas</h1>
+  <p class="sub">Almodóvar's Volver: quotation practice · Set film · Paper 2</p>
+  <div class="intro"><p>Four short cards on the lines from <i>Volver</i> that are worth quoting in an essay: who says them, which theme they illustrate, a missing word, and how to weave a quotation into your own sentence. Press <b>Comprobar</b> on each card.</p></div>
+  <nav class="toc"><a href="#c1">1 ¿Quién?</a><a href="#c2">2 ¿Qué tema?</a><a href="#c3">3 Completa</a><a href="#c4">4 Reto</a></nav>
+<section id="c1">
+<h2>1. ¿Quién lo dice?</h2>
+<p class="meta">Who says it?</p>
+<p class="ctx">Choose the speaker. The answer explains when and why the line is said.</p>
+<ol class="q"><li>Elige · <i>Choose</i><table class="qp"><tr><td>«Pero si me hubiera muerto… Habría vuelto para pedirte perdón»</td><td><select class="g" data-answer="Irene" data-why="Irene to Raimunda, near the end: the « ghost » explains her return."><option value="">— elige —</option><option>Raimunda</option><option>Irene</option><option>Sole</option><option>Paula</option><option>Agustina</option></select></td></tr><tr><td>«Recuerda que fui yo quien lo mató»</td><td><select class="g" data-answer="Raimunda" data-why="Raimunda to Paula: she takes the blame for Paco&#x27;s death to protect her daughter."><option value="">— elige —</option><option>Raimunda</option><option>Irene</option><option>Sole</option><option>Paula</option><option>Agustina</option></select></td></tr><tr><td>«Yo te odiaba por no haberte dado cuenta de nada»</td><td><select class="g" data-answer="Raimunda" data-why="Raimunda to her mother: the trauma behind years of distance."><option value="">— elige —</option><option>Raimunda</option><option>Irene</option><option>Sole</option><option>Paula</option><option>Agustina</option></select></td></tr><tr><td>«Habla de nuestra madre como si estuviera viva»</td><td><select class="g" data-answer="Sole" data-why="Sole, about Aunt Paula, who talks of Irene as if she were alive."><option value="">— elige —</option><option>Raimunda</option><option>Irene</option><option>Sole</option><option>Paula</option><option>Agustina</option></select></td></tr><tr><td>«Vengo a pediros perdón por lo del programa de TV»</td><td><select class="g" data-answer="Agustina" data-why="Agustina apologises to the sisters after the TV show."><option value="">— elige —</option><option>Raimunda</option><option>Irene</option><option>Sole</option><option>Paula</option><option>Agustina</option></select></td></tr><tr><td>«Te llamé un montón de veces para que compraras el pan»</td><td><select class="g" data-answer="Paula" data-why="Paula, an everyday line — before the drama begins."><option value="">— elige —</option><option>Raimunda</option><option>Irene</option><option>Sole</option><option>Paula</option><option>Agustina</option></select></td></tr><tr><td>«Prendí fuego a la casilla»</td><td><select class="g" data-answer="Irene" data-why="Irene&#x27;s confession: the fire was no accident."><option value="">— elige —</option><option>Raimunda</option><option>Irene</option><option>Sole</option><option>Paula</option><option>Agustina</option></select></td></tr><tr><td>«No quiero que se nos eche la noche encima»</td><td><select class="g" data-answer="Sole" data-why="Sole, anxious to leave the village before dark."><option value="">— elige —</option><option>Raimunda</option><option>Irene</option><option>Sole</option><option>Paula</option><option>Agustina</option></select></td></tr></table></li></ol>
+<button class="chk" type="button">Comprobar · Check this card</button><span class="chkout"></span></section>
+<section id="c2">
+<h2>2. ¿Qué tema ilustra?</h2>
+<p class="meta">Which theme does each line illustrate? This is how quotations earn AO4 marks.</p>
+<p class="ctx">Choose the theme the line serves best in an essay.</p>
+<ol class="q"><li>Elige · <i>Choose</i><table class="qp"><tr><td>«Pero si me hubiera muerto… Habría vuelto para pedirte perdón» (Irene)</td><td><select class="g" data-answer="El regreso y el perdón" data-why="She « returns » to ask forgiveness — the title&#x27;s theme."><option value="">— elige —</option><option>El regreso y el perdón</option><option>Secretos y mentiras</option><option>Proteger a una hija</option><option>La muerte y las tradiciones del pueblo</option></select></td></tr><tr><td>«nunca quise que supierais nada» (Irene)</td><td><select class="g" data-answer="Secretos y mentiras" data-why="Irene hid the truth about the fire from her daughters."><option value="">— elige —</option><option>El regreso y el perdón</option><option>Secretos y mentiras</option><option>Proteger a una hija</option><option>La muerte y las tradiciones del pueblo</option></select></td></tr><tr><td>«Recuerda que fui yo quien lo mató» (Raimunda)</td><td><select class="g" data-answer="Proteger a una hija" data-why="Raimunda carries the guilt so Paula doesn&#x27;t have to."><option value="">— elige —</option><option>El regreso y el perdón</option><option>Secretos y mentiras</option><option>Proteger a una hija</option><option>La muerte y las tradiciones del pueblo</option></select></td></tr><tr><td>«Como si fuera un chalé» (Raimunda)</td><td><select class="g" data-answer="La muerte y las tradiciones del pueblo" data-why="Raimunda on the care Agustina gives her own tomb: the village rites of death."><option value="">— elige —</option><option>El regreso y el perdón</option><option>Secretos y mentiras</option><option>Proteger a una hija</option><option>La muerte y las tradiciones del pueblo</option></select></td></tr><tr><td>«Murió abrazada a papá, que era lo que más quería» (Raimunda)</td><td><select class="g" data-answer="Secretos y mentiras" data-why="What everyone believes about Irene&#x27;s death — and it is not what happened."><option value="">— elige —</option><option>El regreso y el perdón</option><option>Secretos y mentiras</option><option>Proteger a una hija</option><option>La muerte y las tradiciones del pueblo</option></select></td></tr><tr><td>«Yo no sabía nada hija mía» (Irene)</td><td><select class="g" data-answer="Secretos y mentiras" data-why="Irene did not know about the abuse: silence ran through the family."><option value="">— elige —</option><option>El regreso y el perdón</option><option>Secretos y mentiras</option><option>Proteger a una hija</option><option>La muerte y las tradiciones del pueblo</option></select></td></tr></table></li></ol>
+<button class="chk" type="button">Comprobar · Check this card</button><span class="chkout"></span></section>
+<section id="c3">
+<h2>3. Completa la cita</h2>
+<p class="meta">One word is missing from each line.</p>
+<ol class="q"><li>Completa · <i>Fill the gaps</i><div class="bank"><b>Banco de palabras :</b> perdón · madre · cuenta · supierais · fuego · viva · noche</div><p class="txt">Irene: «Habría vuelto para pedirte <input class="g s" data-answer="perdón" data-why="The key word of the title&#x27;s theme: return to ask forgiveness." aria-label="gap">» · Raimunda: «Yo te odiaba por no haberte dado <input class="g s" data-answer="cuenta" data-why="darse cuenta = to realise." aria-label="gap"> de nada» · Irene: «nunca quise que <input class="g" data-answer="supierais" data-why="Imperfect subjunctive of saber, vosotros form." aria-label="gap"> nada» · Irene: «Prendí <input class="g s" data-answer="fuego" data-why="prender fuego a = to set fire to." aria-label="gap"> a la casilla» · Sole: «Habla de nuestra <input class="g s" data-answer="madre" data-why="Aunt Paula speaks of Irene." aria-label="gap"> como si estuviera <input class="g s" data-answer="viva" data-why="como si + imperfect subjunctive." aria-label="gap">» · Sole: «No quiero que se nos eche la <input class="g s" data-answer="noche" data-why="echarse la noche encima = to be caught by nightfall." aria-label="gap"> encima».</p></li></ol>
+<button class="chk" type="button">Comprobar · Check this card</button><span class="chkout"></span></section>
+<section id="c4">
+<h2>4. Usa la cita en tu ensayo</h2>
+<p class="meta">Weave a line into your own sentence, then comment on it.</p>
+<p class="ctx">A quotation earns marks when it is part of your sentence and you say what it shows. Pattern: <b>Como dice X, «…»</b>, lo que muestra que…</p>
+<ol class="q"><li>Elige · <i>Choose</i><table class="qp"><tr><td>«Como dice Raimunda a Paula, «Recuerda que fui yo quien lo mató», …» ¿Qué comentario es el mejor?</td><td><select class="g" data-answer="lo que muestra que está dispuesta a cargar con la culpa para proteger a su hija" data-why="A good comment says what the line reveals about character or theme, not what happens next."><option value="">— elige —</option><option>lo que muestra que está dispuesta a cargar con la culpa para proteger a su hija</option><option>lo que muestra que Raimunda es muy simpática</option><option>y después van a la peluquería</option></select></td></tr></table></li></ol>
+<div class="defi"><h2>Reto</h2><p>Escribe dos frases para un ensayo sobre la relación madre-hija. Integra una cita de esta página en cada frase y comenta lo que muestra.</p><div class="starters"><b>Para ayudarte :</b> Como dice Irene, «…», lo que demuestra que… · Cuando Raimunda confiesa «…», Almodóvar revela…</div><textarea style="min-height:120px" data-model="Como dice Irene, «Habría vuelto para pedirte perdón», lo que demuestra que su regreso es un acto de reparación y no un milagro. Cuando Raimunda confiesa «Yo te odiaba por no haberte dado cuenta de nada», Almodóvar revela que la distancia entre madre e hija nace del silencio sobre el abuso." data-ideas="a quotation woven in::«|como dice|cuando|confiesa;a comment::lo que demuestra|lo que muestra|revela|indica|sugiere;the theme::madre|hija|perdón|silencio|secreto" placeholder="Tu respuesta…"></textarea></div>
+<button class="chk" type="button">Comprobar · Check this card</button><span class="chkout"></span></section>
+  <details class="src" style="margin-top:18px"><summary>About the texts</summary><p>The lines are those used in the department's Volver activities (Ultimate Volver grammar, Volver subjunctives and essay sentences), with their speakers.</p></details>
 </div>
-
-<!-- THEMES -->
-<div class="theme">
-  <h2><span>1 · La muerte</span><button class="hint-toggle" onclick="toggleHint(this)">💡 Pista</button></h2>
-  <p class="theme-prompt">Paco, la madre, los rituales, la escena final.</p>
-  <div class="hint">
-    <ul>
-      <li>Escena inicial: las mujeres limpian sus propias tumbas en vida.</li>
-      <li>Asesinato de Paco — Paula clava el cuchillo; la sangre roja.</li>
-      <li>La supuesta muerte de Irene en el incendio.</li>
-      <li>Muerte de Tía Paula.</li>
-      <li>Cita: "Se compran primero su terrenico y lo cuidan en vida."</li>
-    </ul>
-  </div>
-  <textarea data-theme="muerte" placeholder="Escribe aquí las citas y momentos clave…"></textarea>
-</div>
-
-<div class="theme">
-  <h2><span>2 · Contraste pueblo / ciudad</span><button class="hint-toggle" onclick="toggleHint(this)">💡 Pista</button></h2>
-  <p class="theme-prompt">Madrid frente al pueblo manchego.</p>
-  <div class="hint">
-    <ul>
-      <li>Bloques de pisos de Madrid vs casas blancas del pueblo.</li>
-      <li>El viento solano — "El maldito viento solano, que saca a la gente de quicio."</li>
-      <li>La carretera como conexión / separación.</li>
-      <li>Raimunda mantiene el acento y las tradiciones manchegas en Madrid.</li>
-    </ul>
-  </div>
-  <textarea data-theme="pueblo-ciudad" placeholder="Escribe aquí las citas y momentos clave…"></textarea>
-</div>
-
-<div class="theme">
-  <h2><span>3 · Elementos visuales</span><button class="hint-toggle" onclick="toggleHint(this)">💡 Pista</button></h2>
-  <p class="theme-prompt">Color (rojo), símbolos, encuadre, plano cenital.</p>
-  <div class="hint">
-    <ul>
-      <li>Rojo recurrente: vestido de Raimunda, paredes de la cocina, sangre, tomates.</li>
-      <li>Plano cenital de Raimunda limpiando el cuchillo — escote enmarcado.</li>
-      <li>Plano picado del cadáver de Paco en el suelo.</li>
-      <li>El reflejo en el espejo cuando Irene aparece por primera vez.</li>
-      <li>La furgoneta alquilada que lleva el congelador hasta el río Júcar.</li>
-    </ul>
-  </div>
-  <textarea data-theme="visuales" placeholder="Escribe aquí las citas y momentos clave…"></textarea>
-</div>
-
-<div class="theme">
-  <h2><span>4 · El papel negativo de los hombres</span><button class="hint-toggle" onclick="toggleHint(this)">💡 Pista</button></h2>
-  <p class="theme-prompt">Paco, el padre, los maridos ausentes.</p>
-  <div class="hint">
-    <ul>
-      <li>Paco intenta violar a Paula — desencadena el asesinato.</li>
-      <li>El padre de Raimunda: incesto, embarazo, Paula es su hija.</li>
-      <li>Los maridos están ausentes, muertos o son depredadores.</li>
-      <li>La presencia masculina como amenaza o como hueco.</li>
-    </ul>
-  </div>
-  <textarea data-theme="hombres" placeholder="Escribe aquí las citas y momentos clave…"></textarea>
-</div>
-
-<div class="theme">
-  <h2><span>5 · Secretos y mentiras</span><button class="hint-toggle" onclick="toggleHint(this)">💡 Pista</button></h2>
-  <p class="theme-prompt">La verdad sobre Paula, Irene, el incendio.</p>
-  <div class="hint">
-    <ul>
-      <li>Paula es hija del padre de Raimunda, no de Paco.</li>
-      <li>Irene mató a su marido y a su amante en el incendio.</li>
-      <li>Raimunda esconde el cadáver de Paco en el congelador.</li>
-      <li>Irene se esconde bajo la cama, en el armario.</li>
-      <li>"He vuelto para pedirte perdón."</li>
-    </ul>
-  </div>
-  <textarea data-theme="secretos" placeholder="Escribe aquí las citas y momentos clave…"></textarea>
-</div>
-
-<div class="theme">
-  <h2><span>6 · Relación madre-hija</span><button class="hint-toggle" onclick="toggleHint(this)">💡 Pista</button></h2>
-  <p class="theme-prompt">Raimunda/Paula, Raimunda/Irene, ciclos generacionales.</p>
-  <div class="hint">
-    <ul>
-      <li>Tres generaciones: Irene → Raimunda → Paula.</li>
-      <li>Raimunda protege a Paula como Irene no pudo protegerla a ella.</li>
-      <li>Ruptura del ciclo de silencio.</li>
-      <li>El abrazo final entre Raimunda e Irene.</li>
-      <li>"Mamá. Pero ¿qué haces ahí? Pero ¿no estabas muerta?"</li>
-    </ul>
-  </div>
-  <textarea data-theme="madre-hija" placeholder="Escribe aquí las citas y momentos clave…"></textarea>
-</div>
-
-<div class="theme">
-  <h2><span>7 · Carácter y evolución de Raimunda</span><button class="hint-toggle" onclick="toggleHint(this)">💡 Pista</button></h2>
-  <p class="theme-prompt">Protagonista, motivaciones, transformación.</p>
-  <div class="hint">
-    <ul>
-      <li>Fuerte, práctica, protectora; transforma el trauma en acción.</li>
-      <li>Pasa del silencio (con Paco) a la confrontación (con Irene).</li>
-      <li>Improvisa el restaurante — capacidad de supervivencia.</li>
-      <li>Canta "Volver" — momento de catarsis ante su madre oculta.</li>
-      <li>Penélope Cruz: una heroína popular al estilo de las actrices del neorrealismo italiano, como Anna Magnani.</li>
-    </ul>
-  </div>
-  <textarea data-theme="raimunda" placeholder="Escribe aquí las citas y momentos clave…"></textarea>
-</div>
-
-<div class="theme">
-  <h2><span>8 · Solidaridad femenina</span><button class="hint-toggle" onclick="toggleHint(this)">💡 Pista</button></h2>
-  <p class="theme-prompt">Comunidad, vecindad, red de mujeres.</p>
-  <div class="hint">
-    <ul>
-      <li>Agustina cuida de Tía Paula sin pedir nada.</li>
-      <li>Las vecinas ayudan en el restaurante improvisado.</li>
-      <li>Sole acoge a Irene en su peluquería.</li>
-      <li>Ausencia / inutilidad masculina contrasta con red femenina.</li>
-    </ul>
-  </div>
-  <textarea data-theme="solidaridad" placeholder="Escribe aquí las citas y momentos clave…"></textarea>
-</div>
-
-<div class="theme">
-  <h2><span>9 · Resiliencia femenina</span><button class="hint-toggle" onclick="toggleHint(this)">💡 Pista</button></h2>
-  <p class="theme-prompt">Superación de la adversidad.</p>
-  <div class="hint">
-    <ul>
-      <li>Raimunda sobrevive al incesto, al asesinato, al ocultamiento.</li>
-      <li>Agustina enfrenta el cáncer con dignidad.</li>
-      <li>Irene "vuelve" simbólicamente para reparar.</li>
-      <li>Las mujeres como motores narrativos, no víctimas pasivas.</li>
-    </ul>
-  </div>
-  <textarea data-theme="resiliencia" placeholder="Escribe aquí las citas y momentos clave…"></textarea>
-</div>
-
-<div class="theme">
-  <h2><span>10 · Perdón y reconciliación</span><button class="hint-toggle" onclick="toggleHint(this)">💡 Pista</button></h2>
-  <p class="theme-prompt">El regreso de Irene, la redención.</p>
-  <div class="hint">
-    <ul>
-      <li>Irene cuida a Agustina como acto de redención.</li>
-      <li>Raimunda acepta a Irene tras la confesión final.</li>
-      <li>"He vuelto para pedirte perdón."</li>
-      <li>El perdón mutuo cierra el ciclo abierto en la infancia.</li>
-    </ul>
-  </div>
-  <textarea data-theme="perdon" placeholder="Escribe aquí las citas y momentos clave…"></textarea>
-</div>
-
-<div class="theme">
-  <h2><span>11 · Tradiciones y supersticiones</span><button class="hint-toggle" onclick="toggleHint(this)">💡 Pista</button></h2>
-  <p class="theme-prompt">El pueblo manchego, los aparecidos, los ritos.</p>
-  <div class="hint">
-    <ul>
-      <li>La Mancha como tierra de fantasmas y aparecidos.</li>
-      <li>"En mi pueblo, la gente vuelve."</li>
-      <li>Limpieza de tumbas, ritos funerarios.</li>
-      <li>El viento solano "saca a la gente de quicio".</li>
-      <li>Almodóvar evoca las tradiciones de su infancia en Calzada de Calatrava.</li>
-    </ul>
-  </div>
-  <textarea data-theme="tradiciones" placeholder="Escribe aquí las citas y momentos clave…"></textarea>
-</div>
-
-<div class="theme">
-  <h2><span>12 · Música y atmósfera</span><button class="hint-toggle" onclick="toggleHint(this)">💡 Pista</button></h2>
-  <p class="theme-prompt">La canción "Volver", el tango, la banda sonora.</p>
-  <div class="hint">
-    <ul>
-      <li>"Volver" — tango de Carlos Gardel, cantado por Estrella Morente, mimado por Penélope Cruz.</li>
-      <li>"Tengo miedo del encuentro / con el pasado que vuelve…"</li>
-      <li>La música funciona como confesión que Irene escucha desde el coche.</li>
-      <li>Banda sonora de Alberto Iglesias — tonos melodramáticos.</li>
-      <li>Letra anticipa la trama: el pasado que regresa.</li>
-    </ul>
-  </div>
-  <textarea data-theme="musica" placeholder="Escribe aquí las citas y momentos clave…"></textarea>
-</div>
-
-<div class="theme">
-  <h2><span>13 · La feminidad como tema central</span><button class="hint-toggle" onclick="toggleHint(this)">💡 Pista</button></h2>
-  <p class="theme-prompt">El papel de la mujer, el cuerpo femenino.</p>
-  <div class="hint">
-    <ul>
-      <li>Reparto casi exclusivamente femenino.</li>
-      <li>Cuerpo de Raimunda enmarcado por la cámara — debate sobre la mirada masculina.</li>
-      <li>Espacios femeninos: cocina, peluquería, cementerio.</li>
-      <li>Almodóvar como cineasta "de mujeres" — homenaje a su madre.</li>
-    </ul>
-  </div>
-  <textarea data-theme="feminidad" placeholder="Escribe aquí las citas y momentos clave…"></textarea>
-</div>
-
-<div class="theme">
-  <h2><span>14 · La influencia del pasado en el presente</span><button class="hint-toggle" onclick="toggleHint(this)">💡 Pista</button></h2>
-  <p class="theme-prompt">El trauma, la memoria, los ciclos.</p>
-  <div class="hint">
-    <ul>
-      <li>El incendio del pasado vuelve en el presente.</li>
-      <li>El incesto se repite como amenaza (Paco con Paula).</li>
-      <li>La canción "Volver" como tesis: el pasado siempre vuelve.</li>
-      <li>Las casas vacías del pueblo guardan secretos.</li>
-    </ul>
-  </div>
-  <textarea data-theme="pasado" placeholder="Escribe aquí las citas y momentos clave…"></textarea>
-</div>
-
-<div class="theme">
-  <h2><span>15 · Géneros cinematográficos</span><button class="hint-toggle" onclick="toggleHint(this)">💡 Pista</button></h2>
-  <p class="theme-prompt">Melodrama, suspenso, humor, comedia negra.</p>
-  <div class="hint">
-    <ul>
-      <li>Melodrama clásico — la madre que regresa, el secreto familiar.</li>
-      <li>Suspenso — el congelador, el equipo de rodaje a punto de entrar.</li>
-      <li>Comedia negra — escena del cadáver detrás del sofá.</li>
-      <li>Homenajes: Visconti, Sirk, neorrealismo italiano.</li>
-    </ul>
-  </div>
-  <textarea data-theme="generos" placeholder="Escribe aquí las citas y momentos clave…"></textarea>
-</div>
-
-<div class="theme">
-  <h2><span>16 · Gastronomía / escenas culinarias</span><button class="hint-toggle" onclick="toggleHint(this)">💡 Pista</button></h2>
-  <p class="theme-prompt">La comida como ritual y como negocio.</p>
-  <div class="hint">
-    <ul>
-      <li>El restaurante improvisado para el equipo de rodaje.</li>
-      <li>Morcillas, gazpacho, tortilla — cocina manchega.</li>
-      <li>Comer / cocinar como acto de cuidado femenino.</li>
-      <li>El congelador del restaurante esconde el cadáver — comida y muerte.</li>
-    </ul>
-  </div>
-  <textarea data-theme="gastronomia" placeholder="Escribe aquí las citas y momentos clave…"></textarea>
-</div>
-
-<div class="theme">
-  <h2><span>17 · La imagen de España</span><button class="hint-toggle" onclick="toggleHint(this)">💡 Pista</button></h2>
-  <p class="theme-prompt">Visión positiva o negativa.</p>
-  <div class="hint">
-    <ul>
-      <li>España rural (La Mancha) vs urbana (Madrid).</li>
-      <li>España de la tradición y la superstición frente a la modernidad.</li>
-      <li>Crítica al machismo y al silencio cómplice de los abusos.</li>
-      <li>Celebración de la cultura popular, el color, la música.</li>
-    </ul>
-  </div>
-  <textarea data-theme="espana" placeholder="Escribe aquí las citas y momentos clave…"></textarea>
-</div>
-
-<div class="theme">
-  <h2><span>18 · Nuevos comienzos</span><button class="hint-toggle" onclick="toggleHint(this)">💡 Pista</button></h2>
-  <p class="theme-prompt">El restaurante, la peluquería, la vuelta a empezar.</p>
-  <div class="hint">
-    <ul>
-      <li>Raimunda monta el restaurante de la nada.</li>
-      <li>Sole convierte su piso en peluquería clandestina.</li>
-      <li>Irene "renace" tras la falsa muerte.</li>
-      <li>El final abierto: Raimunda volverá al pueblo a cuidar a su madre.</li>
-    </ul>
-  </div>
-  <textarea data-theme="comienzos" placeholder="Escribe aquí las citas y momentos clave…"></textarea>
-</div>
-
-<div class="theme">
-  <h2><span>19 · Cultura manchega y memoria colectiva</span><button class="hint-toggle" onclick="toggleHint(this)">💡 Pista</button></h2>
-  <p class="theme-prompt">La Mancha, los aparecidos, lo rural.</p>
-  <div class="hint">
-    <ul>
-      <li>Calzada de Calatrava — pueblo natal de Almodóvar.</li>
-      <li>Creencia en los aparecidos: los muertos vuelven.</li>
-      <li>El viento solano, los molinos, el paisaje árido.</li>
-      <li>Almodóvar recupera la voz de las mujeres de su infancia.</li>
-    </ul>
-  </div>
-  <textarea data-theme="manchega" placeholder="Escribe aquí las citas y momentos clave…"></textarea>
-</div>
-
-<div class="controls">
-  <button class="action" onclick="downloadWork()">⬇ Descargar mis citas</button>
-  <button class="action secondary" onclick="clearAll()">🗑 Borrar todo</button>
-</div>
-
-<!-- Floating accent keyboard -->
-<div id="keyboard" aria-label="Teclado de acentos">
-  <span class="drag-handle" title="Arrastrar para mover">⋮⋮</span>
-  <button class="key" data-char="á" type="button">á</button>
-  <button class="key" data-char="é" type="button">é</button>
-  <button class="key" data-char="í" type="button">í</button>
-  <button class="key" data-char="ó" type="button">ó</button>
-  <button class="key" data-char="ú" type="button">ú</button>
-</div>
-
-<div id="saved-indicator">✓ Guardado</div>
-
 <script>
-let lastFocused = null;
-let saveTimer = null;
-
-// Track last focused textarea + restore + autosave
-document.querySelectorAll('textarea').forEach(ta => {
-  const key = 'volver-' + ta.dataset.theme;
-  try {
-    const saved = localStorage.getItem(key);
-    if (saved) ta.value = saved;
-  } catch (e) { /* localStorage not available */ }
-
-  ta.addEventListener('focus', () => { lastFocused = ta; });
-  ta.addEventListener('input', () => {
-    try {
-      localStorage.setItem(key, ta.value);
-      showSaved();
-    } catch (e) { /* ignore */ }
-  });
-});
-
-function showSaved() {
-  const ind = document.getElementById('saved-indicator');
-  ind.classList.add('show');
-  clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => ind.classList.remove('show'), 800);
-}
-
-// Insert accent at cursor
-document.querySelectorAll('#keyboard button.key').forEach(btn => {
-  const insert = (e) => {
-    e.preventDefault();
-    if (!lastFocused) return;
-    const char = btn.dataset.char;
-    const start = lastFocused.selectionStart;
-    const end = lastFocused.selectionEnd;
-    lastFocused.value = lastFocused.value.slice(0, start) + char + lastFocused.value.slice(end);
-    lastFocused.selectionStart = lastFocused.selectionEnd = start + 1;
-    lastFocused.focus();
-    lastFocused.dispatchEvent(new Event('input'));
-  };
-  btn.addEventListener('mousedown', insert);
-  btn.addEventListener('touchstart', insert, { passive: false });
-});
-
-// Toggle hints
-function toggleHint(btn) {
-  const hint = btn.parentElement.parentElement.querySelector('.hint');
-  hint.classList.toggle('show');
-  btn.textContent = hint.classList.contains('show') ? '✕ Ocultar' : '💡 Pista';
-}
-
-// Make keyboard draggable (mouse + touch)
-(function() {
-  const kb = document.getElementById('keyboard');
-  const handle = kb.querySelector('.drag-handle');
-  let drag = false, offX = 0, offY = 0;
-
-  const start = (clientX, clientY) => {
-    drag = true;
-    const rect = kb.getBoundingClientRect();
-    offX = clientX - rect.left;
-    offY = clientY - rect.top;
-    kb.style.right = 'auto';
-    kb.style.bottom = 'auto';
-    kb.style.left = rect.left + 'px';
-    kb.style.top = rect.top + 'px';
-  };
-  const move = (clientX, clientY) => {
-    if (!drag) return;
-    const maxX = window.innerWidth - kb.offsetWidth;
-    const maxY = window.innerHeight - kb.offsetHeight;
-    kb.style.left = Math.max(0, Math.min(maxX, clientX - offX)) + 'px';
-    kb.style.top = Math.max(0, Math.min(maxY, clientY - offY)) + 'px';
-  };
-  const end = () => { drag = false; };
-
-  handle.addEventListener('mousedown', e => { start(e.clientX, e.clientY); e.preventDefault(); });
-  document.addEventListener('mousemove', e => move(e.clientX, e.clientY));
-  document.addEventListener('mouseup', end);
-
-  handle.addEventListener('touchstart', e => {
-    const t = e.touches[0]; start(t.clientX, t.clientY); e.preventDefault();
-  }, { passive: false });
-  document.addEventListener('touchmove', e => {
-    if (!drag) return;
-    const t = e.touches[0]; move(t.clientX, t.clientY); e.preventDefault();
-  }, { passive: false });
-  document.addEventListener('touchend', end);
-})();
-
-// Download as blob
-function downloadWork() {
-  const date = new Date().toLocaleString('es-ES');
-  let content = 'VOLVER — PRÁCTICA DE CITAS\n';
-  content += 'Pedro Almodóvar (2006) · A-Level Spanish\n';
-  content += 'Generado: ' + date + '\n';
-  content += '═'.repeat(60) + '\n\n';
-
-  let written = 0;
-  document.querySelectorAll('.theme').forEach(theme => {
-    const title = theme.querySelector('h2 span').textContent.trim();
-    const prompt = theme.querySelector('.theme-prompt').textContent.trim();
-    const text = theme.querySelector('textarea').value.trim();
-    if (text) {
-      content += title + '\n';
-      content += prompt + '\n';
-      content += '─'.repeat(50) + '\n';
-      content += text + '\n\n';
-      written++;
-    }
-  });
-
-  if (written === 0) {
-    alert('Aún no has escrito nada. Empieza por algún tema.');
-    return;
+/* "Vérifier" on each card: every box, drop-down and Défi of that card, marked by the kit */
+(function(){
+  function run(sec, out){
+    if(!window.BBA || !BBA.checkField){ out.textContent = "One moment — the marking is still loading."; return; }
+    var ok = 0, todo = 0, blank = 0;
+    sec.querySelectorAll("input.g, select.g").forEach(function(el){
+      var want = el.getAttribute("data-answer"); if(want == null) return;
+      var empty = el.tagName === "SELECT" ? el.selectedIndex <= 0 : !String(el.value || "").trim();
+      if(empty){ blank++; return; }
+      BBA.checkField(el, want);
+      if(el.classList.contains("bba-ok")) ok++; else todo++;
+    });
+    sec.querySelectorAll("textarea[data-model]").forEach(function(t){
+      if(String(t.value || "").trim()) t.dispatchEvent(new KeyboardEvent("keydown", {key:"Enter", ctrlKey:true, bubbles:true, cancelable:true}));
+    });
+    var parts = [];
+    if(ok) parts.push("✓ " + ok + " correct");
+    if(todo) parts.push(todo + " to look at again");
+    if(blank) parts.push(blank + " still to do");
+    out.textContent = parts.length ? parts.join(" · ") : "Fill in a box, then check.";
   }
-
-  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'volver-citas-' + new Date().toISOString().slice(0,10) + '.txt';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-function clearAll() {
-  if (!confirm('¿Borrar todas tus citas? Esta acción no se puede deshacer.')) return;
-  document.querySelectorAll('textarea').forEach(ta => {
-    ta.value = '';
-    try { localStorage.removeItem('volver-' + ta.dataset.theme); } catch (e) {}
+  document.querySelectorAll("section").forEach(function(sec){
+    var b = sec.querySelector("button.chk"), out = sec.querySelector(".chkout");
+    if(b) b.addEventListener("click", function(){ run(sec, out); });
   });
-}
+})();
 </script>
-
+<script>window.BBA_KIT = Object.assign(window.BBA_KIT || {}, {lenient:true});</script>
 <script src="bba-kit-es.js" defer></script>
 <script src="bba-send-strip.js" defer></script>
-<script>/* BBA progress hookup: counter + saved score for the hub tile (Oct 2026) */
-window.BBA_HOOKED=true;
-window.addEventListener("load",function(){
-  if(!window.BBAMeter)return;
-  var NAMEISH=/(^|[-_\s])(name|nom|nombre|prenom|apellido|student|eleve|alumno|candidate)([-_\s]|$)/i;
-  function bbaFields(scope){
-    var root=(scope&&document.querySelector(scope))||document.body, groups={}, list=[];
-    Array.prototype.forEach.call(root.querySelectorAll("input,select,textarea"),function(e){
-      var t=(e.type||"").toLowerCase();
-      if(e.closest("#bba-kit,#bba-howto,.bba-meter,#bba-resume")) return;
-      if(["hidden","button","submit","reset","file","range","color","search"].indexOf(t)>=0||e.disabled||e.readOnly) return;
-      if(NAMEISH.test(e.id||"")||NAMEISH.test(e.name||"")||NAMEISH.test(e.placeholder||"")) return;
-      if(t==="radio"||t==="checkbox"){ var k=t+":"+(e.name||e.id||Math.random()); if(!groups[k]){groups[k]=[];list.push(groups[k]);} groups[k].push(e); }
-      else list.push([e]);
-    });
-    return list;
-  }
-  function bbaFilled(g){ var e=g[0], t=(e.type||"").toLowerCase();
-    if(t==="radio"||t==="checkbox") return g.some(function(x){return x.checked;});
-    if(e.tagName==="SELECT") return e.selectedIndex>0;
-    return !!String(e.value||"").trim(); }
-
-  var OKC=/(^|[\s_-])(correct|right|ok|bien|is-correct|success|good|acierto|juste|valid)([\s_-]|$)/i,
-      BADC=/(^|[\s_-])(incorrect|wrong|bad|error|mal|is-wrong|fallo|faux|invalid|almost|near|partial)([\s_-]|$)/i;
-  function green(el){ var cs=getComputedStyle(el), c=(cs.borderTopColor||"")+" "+(cs.backgroundColor||"");
-    var m=(cs.borderTopColor||"").match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/); if(!m) return false;
-    var r=+m[1],g=+m[2],b=+m[3]; return g>120&&g>r+40&&g>b+10; }
-  function verdict(g){ var e=g[0], t=(e.type||"").toLowerCase(), nodes=[];
-    if(t==="radio"||t==="checkbox"){ var ch=g.filter(function(x){return x.checked;})[0]; if(!ch) return 0; nodes=[ch, ch.parentElement, ch.closest("label")]; }
-    else nodes=[e];
-    var ok=false,bad=false; nodes.forEach(function(n){ if(!n) return; var cl=n.className&&typeof n.className==="string"?n.className:""; if(BADC.test(cl)) bad=true; else if(OKC.test(cl)) ok=true; });
-    if(!ok&&!bad&&t!=="radio"&&t!=="checkbox"&&e.tagName!=="TEXTAREA"&&green(e)) ok=true;
-    return bad?-1:(ok?1:0); }
-  var marked=false, lastSig="", INIT=new Map(), CHECKED=false;
-  document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.closest("button,input[type=button],input[type=submit],a.btn,.btn");
-    if(b&&!b.closest("#bba-kit")&&/v[ée]rifi|verifica|check|corrig|correg|comprob|valid|submit|soumet|[ée]valu|score|puntuaci|r[ée]sultat|resultado|terminer|finish/i.test(b.textContent||b.value||"")){ CHECKED=true; setTimeout(calc,400); } },true);
-  var RSEL=null||'[id*="score" i],[class*="score" i],[id*="result" i],[class*="result" i],[id*="puntu" i],[class*="puntu" i],[id*="acierto" i],[id*="total" i]';
-  function resultEls(){ return Array.prototype.filter.call(document.querySelectorAll(RSEL),function(e){ return !e.closest("#bba-kit,.bba-meter,.bba-strip,#bba-howto")&&!/(^|\s)bba-/.test(e.className||""); }); }
-  resultEls().forEach(function(e){ INIT.set(e,(e.textContent||"").replace(/\s+/g," ")); });
-  function pageMark(){ var best=null; resultEls().forEach(function(e){ if(best) return; var tx=(e.textContent||"").replace(/\s+/g," ");
-      if(tx.length>160||(tx===INIT.get(e)&&!CHECKED)) return; if(e.offsetParent===null&&getComputedStyle(e).position!=="fixed") return;
-      var m=tx.match(/(\d+(?:[.,]\d+)?)\s*\/\s*(\d+(?:[.,]\d+)?)/); if(!m) return; var x=parseFloat(m[1].replace(",",".")), y=parseFloat(m[2].replace(",","."));
-      if(y>0&&x<=y) best={s:x,m:y}; }); return best; }
-  function calc(){ var L=bbaFields(null); if(!L.length) return;
-    var a=0,c=0,anyMark=false; L.forEach(function(g){ if(bbaFilled(g)) a++; var v=verdict(g); if(v){ anyMark=true; if(v>0) c++; } });
-    if(anyMark) marked=true;
-    var pm=pageMark(), sig=a+"/"+c+"/"+L.length+"/"+(pm?pm.s+"/"+pm.m:""); var rec=(sig!==lastSig); lastSig=sig;
-    if(pm){ BBAMeter.points(a, L.length, pm.s, pm.m, {record:rec&&a>0}); return; }
-    BBAMeter.set(a, marked?c:null, L.length, {record:rec&&a>0}); }
-  var t=null, sched=function(){ clearTimeout(t); t=setTimeout(calc,120); };
-  new MutationObserver(function(ms){ for(var i=0;i<ms.length;i++){ var n=ms[i].target; if(n.closest&&n.closest("#bba-kit,.bba-meter")) continue; sched(); return; } })
-    .observe(document.body,{subtree:true,attributes:true,attributeFilter:["class","style"],childList:true,characterData:true});
-  ["input","change"].forEach(function(ev){ document.addEventListener(ev,function(e){ if(!(e.target.closest&&e.target.closest("#bba-kit"))) sched(); }); });
-  calc();
-});
-</script>
-<script id="bba-answers" type="application/json">
-{
- "~0": {
-  "model": "«Murió abrazada a papá, que era lo que más quería.» (Raimunda, en el cementerio) · «Se compran primero su terrenico y lo cuidan en vida.» (Raimunda, sobre las tumbas) · «Y los fantasmas no lloran.» (Irene, última escena)",
-  "ideas": [
-   "the cemetery / graves::tumba|lápida|cementerio|terrenico",
-   "the fire or Paco's death::incendio|Paco|mató|abrazada",
-   "ghosts / the mother's return::fantasma|apare|espíritu"
-  ],
-  "why": "Quotations do not need to be word-perfect in the exam, but a short, accurate one is worth more than a long approximate one."
- },
- "~1": {
-  "model": "«Ya sabes cómo somos en los pueblos.» (Agustina) · «Es el viento. El maldito viento solano, que saca a la gente de quicio.» (Raimunda) · «Aquí no me conoce nadie.» (Irene, en Madrid)",
-  "ideas": [
-   "the village::pueblo|viento|solano|vecinas",
-   "Madrid::Madrid|ciudad|barrio|aquí no me conoce"
-  ]
- },
- "~2": {
-  "model": "Este tema se apoya en imágenes más que en diálogos. Momentos que puedes describir: las mujeres limpiando las lápidas en los títulos de crédito; Raimunda limpiando la sangre de Paco antes de abrir la puerta a Emilio; el cuerpo escondido en el congelador del restaurante. Después explica qué simboliza cada imagen.",
-  "ideas": [
-   "a precise moment::lápida|tumba|sangre|congelador|cuchillo|cocina|río|coche|maletero",
-   "a visual term::color|rojo|plano|cenital|encuadre|símbolo|cámara|imagen",
-   "what it shows::simboliza|representa|sugiere|muestra|refleja"
-  ]
- },
- "~3": {
-  "model": "«No hemos tenido suerte con los hombres ninguna de las tres.» (Irene) · «Me puso los cuernos hasta el último día de su vida.» (Irene, sobre su marido) · «él me dijo que no era mi padre» (Paula, sobre Paco)",
-  "ideas": [
-   "Paco::Paco",
-   "the father::padre|cuernos|marido",
-   "absent or harmful men::suerte con los hombres|ausent|abus|despedid|borracho"
-  ]
- },
- "~4": {
-  "model": "«Recuerda que fui yo quien lo mató» (Raimunda a Paula) · «Paco no era tu padre.» (Raimunda) · «los trapos sucios debemos lavarlos entre nosotras» (Agustina) · «Eso son cosas nuestras.» (Irene)",
-  "ideas": [
-   "the cover-up of Paco's death::mató|Paco|congelador|operar|vesícula",
-   "the secret about Paula's father::padre|Paula",
-   "keeping it among women::trapos sucios|entre nosotras|cosas nuestras|secreto|mentira"
-  ]
- },
- "~5": {
-  "model": "«De pequeña era la niña de mis ojos» (Irene, sobre Raimunda) · «Yo te odiaba por no haberte dado cuenta de nada mamá.» (Raimunda) · «Te necesito mamá. No sé cómo he podido vivir todos estos años sin ti.» (Raimunda) · «Paco no era tu padre.» (Raimunda a Paula)",
-  "ideas": [
-   "Raimunda and Irene::Irene|mamá|madre",
-   "Raimunda and Paula::Paula|hija",
-   "distance, then reconciliation::odiaba|perdón|necesito|separ|niña de mis ojos"
-  ]
- },
- "~6": {
-  "model": "«¿Somos una familia pobre? ¡Viviremos como una familia pobre!» · «Dame las llaves, que ya me las apaño.» · «Ya me conoces me disparo y me disparo.» (las tres, de Raimunda) · «Tiene mucho carácter.» (Irene, sobre ella) · Al final: «Te necesito mamá.»",
-  "ideas": [
-   "her strength / temper::carácter|disparo|fuerte|decidid|borde",
-   "how she copes::apaño|trabaj|restaurante|llaves|domingos",
-   "how she changes::al final|cambia|evoluci|perdona|necesito"
-  ]
- },
- "~7": {
-  "model": "«Cuenta conmigo pa' lo que sea.» (Inés) · «Estoy pendiente de ella.» (Agustina, sobre la tía Paula) · «Entre nosotras nos apañamos.» (Irene) · «Vosotras tan unidas...» (Agustina)",
-  "ideas": [
-   "neighbours who help::Regina|Inés|vecina|Agustina",
-   "mutual care::cuida|pendiente|ayud|cuenta conmigo",
-   "women among themselves::entre nosotras|unidas|juntas|junticas"
-  ]
- },
- "~8": {
-  "model": "«Me buscaré un trabajo para los domingos, que es el día que libro.» (Raimunda) · «Sin trabajo sin papeles hago la calle para sobrevivir.» (Regina) · «Intentando agarrarme a un clavo ardiendo.» (Raimunda)",
-  "ideas": [
-   "work as survival::trabaj|restaurante|sobrevivir|domingos",
-   "a hardship named::despedid|pobre|cáncer|sin papeles|sola",
-   "not giving up::clavo ardiendo|apaño|sigue|supera|adelante"
-  ]
- },
- "~9": {
-  "model": "«He vuelto para pedirte perdón.» (Irene a Raimunda) · «Vengo a pediros perdón por lo del programa de TV.» (Agustina) · «Después de lo que le hice a su madre lo menos que puedo hacer...es cuidarla» (Irene, sobre Agustina) · «Estaba ciega. Me enteré el mismo día del incendio.» (Irene)",
-  "ideas": [
-   "Irene asks forgiveness::perdón|perdon",
-   "Irene and Agustina::Agustina|cuidarla|cuidar",
-   "what is forgiven::incendio|cuenta|ciega|abus"
-  ]
- },
- "~10": {
-  "model": "«Sí, aquí es costumbre.» (Raimunda, sobre cuidar la propia tumba) · «Fue su espíritu quien te avisó.» (una vecina) · «Dicen que ha vuelto para cuidar de tu tía Paula.» (Agustina) · «La ropa de los muertos hay que regalarla.» (Raimunda)",
-  "ideas": [
-   "a custom::costumbre|tumba|velar|duelo|rezan|entierro",
-   "the ghost belief::espíritu|apare|fantasma|vuelto",
-   "village talk::habladurías|dicen|pueblo|supersticios"
-  ]
- },
- "~11": {
-  "model": "No copies la letra de la canción: cita lo que se dice a su alrededor. «Esta canción se la enseñó la abuela a tu madre» (Sole a Paula) · «Pues yo no la he oído cantar nunca.» (Paula) · «Yo hace mucho tiempo que no canto.» (Raimunda). Mientras canta, Irene llora escondida en el coche. La canción trae recuerdos de la infancia de Raimunda.",
-  "ideas": [
-   "the song scene::canta|canción|Volver|fiesta",
-   "who listens::Irene|Paula|Sole|llora|coche",
-   "what the music does::emoci|recuerd|pasado|nostalg|atmósfera"
-  ]
- },
- "~12": {
-  "model": "«Las mujeres de aquí viven más que los hombres.» (Sole) · «No, cosas de mujeres.» (Raimunda a Emilio) · «Pero una mujer separada, ¿con quién va a estar mejor que con su madre?» (Irene)",
-  "ideas": [
-   "a world of women::mujeres|viudas|vecinas",
-   "women's bodies or roles::cosas de mujeres|cuerpo|madre|hija|escote",
-   "men at the margin::hombres|sin ellos|ausent"
-  ]
- },
- "~13": {
-  "model": "«No lo puede ocultar, tiene los ojos de tu padre.» (Agustina, sobre Paula) · «Esta casa sigue oliendo a mamá.» (Sole) · «Siempre hay cosas que se dejan sin hacer. O que se hacen mal.» (Irene)",
-  "ideas": [
-   "a trace of the past::ojos de tu padre|oliendo|recuerd|memoria",
-   "the past repeating::repite|ciclo|igual que|otra vez|Paula",
-   "unfinished business::sin hacer|promesa|perdón|vuelve|volver"
-  ]
- },
- "~14": {
-  "model": "Comedia: «¿De verdad parezco más rusa que china?» (Irene). Suspense: «Quédese ahí. No se acerque.» (Raimunda al auxiliar de producción). Humor negro: «Diles que acaban de operarme de la vesícula.» (Raimunda). Melodrama: «Que me pongo a llorar.» (Irene).",
-  "ideas": [
-   "comedy::comedia|humor|cómic|comic|rusa|risa",
-   "suspense or dark comedy::suspens|negr|congelador|cadáver|vesícula",
-   "melodrama::melodrama|llor|lágrima|emoci"
-  ]
- },
- "~15": {
-  "model": "«Mira los barquillos. Igualicos que los de mamá, coged.» (Raimunda) · «Tengo que hacer comida para 30 personas.» (Raimunda) · «Me he traído unos mantecados que se deshacen en el paladar.» (Inés) · «Aquí todo es biológico fresco del día.» (Raimunda)",
-  "ideas": [
-   "food as memory or care::barquillos|rosquillas|tupper|mamá|tía",
-   "food as business::restaurante|30|treinta|equipo|rodaje|euros",
-   "named dishes::mantecados|morcillas|chorizos|cerdo|mojitos"
-  ]
- },
- "~16": {
-  "model": "«Un pueblo que según las estadísticas posee el mayor índice de locura por habitante.» (la presentadora de TV) · «Triunfando en la telebasura.» (Agustina, sobre su hermana) · «Sin trabajo sin papeles hago la calle para sobrevivir.» (Regina) · En positivo: «Vosotras tan unidas...» (Agustina)",
-  "ideas": [
-   "a negative side::telebasura|paro|despedid|sin papeles|sequía|locura|pobre",
-   "a positive side::solidar|vecinas|comunidad|tradici|alegr|unidas"
-  ]
- },
- "~17": {
-  "model": "«Sí me he quedado con el restaurante de Emilio.» (Raimunda) · «De acuerdo socia.» (Raimunda a Regina) · «Mejor así estamos las dos juntitas.» (Irene a Sole) · «Son tantos los recuerdos que yo no sé.» (Raimunda, sobre vender la casa)",
-  "ideas": [
-   "the restaurant::restaurante|socia|Emilio",
-   "the hair salon / Irene with Sole::peluquería|rusa|juntitas|Sole",
-   "a fresh start::empez|nuevo|comienzo|volver|futuro|quedado|juntitas"
-  ]
- },
- "~18": {
-  "model": "«En mi pueblo es que hay muchos incendios por el viento solano.» (Agustina) · «Se compran primero su terrenico y lo cuidan en vida.» (Raimunda) · «A todas junticas.» (Irene) · «¡Que tengáis cudaico!» (la tía Paula). Fíjate en los diminutivos en -ico, típicos de la zona.",
-  "ideas": [
-   "the wind / fires::viento|solano|incendio",
-   "local speech::-ico|terrenico|junticas|diminutiv|habla|acento",
-   "shared beliefs or memory::apare|fantasma|costumbre|memoria|pueblo"
-  ]
- }
-}
-</script>
 </body>
 </html>
