@@ -469,9 +469,33 @@ function pintar(){
 pintar();
 
 /* ═════════ audio ═════════ */
+/* recorded audio first (one file per paragraph); the browser voice only if a file is missing */
+var audC=null, audCJ=0, audCOn=false;
 $("#btnLeer").addEventListener("click",function(){
+  var b=$("#btnLeer");
+  if(audCOn){ audCJ++; audCOn=false; if(audC) audC.pause(); b.textContent="🔊 Escuchar el texto"; return; }
+  if(window.Audio){
+    if("speechSynthesis" in window) speechSynthesis.cancel();
+    var j=++audCJ, n=Array.prototype.filter.call(document.querySelectorAll(".lectura p"),function(x){ return !x.classList.contains("note") && x.textContent.trim(); }).length, k=0;
+    if(!audC) audC=new Audio();
+    audCOn=true; b.textContent="■ Parar";
+    var fallo=false;
+    (function sig(){
+      if(j!==audCJ) return;
+      k++; if(k>n){ audCOn=false; b.textContent="🔊 Escuchar el texto"; return; }
+      audC.onended=sig;
+      audC.onerror=function(){ if(j!==audCJ||fallo) return; fallo=true; audCOn=false; b.textContent="🔊 Escuchar el texto"; leerTts(); };
+      audC.src="ceuta_2026_audio_t1_0"+k+".mp3";
+      var p=audC.play(); if(p&&p.catch) p.catch(function(e){ if(e&&e.name==="NotAllowedError"){ audCOn=false; b.textContent="🔊 Escuchar el texto"; return; } audC.onerror(); });
+    })();
+    return;
+  }
+  leerTts();
+});
+(function(){ var r=document.querySelector("#btnLeer"); if(r&&r.parentNode) r.parentNode.insertAdjacentHTML("afterend",'<p class="note" style="font-size:.8em;opacity:.75;margin-top:6px">Audio: voz sintética «lola» (Kyutai Pocket TTS).</p>'); })();
+function leerTts(){
   if(!("speechSynthesis" in window)){ alert("Tu navegador no ofrece voz."); return; }
-  var texto=Array.prototype.slice.call(document.querySelectorAll(".lectura p"))
+  var texto=Array.prototype.filter.call(document.querySelectorAll(".lectura p"),function(x){ return !x.classList.contains("note"); })
     .map(function(p){ return p.textContent; }).join(" ");
   var u=new SpeechSynthesisUtterance(texto);
   var vs=speechSynthesis.getVoices()||[];
@@ -489,7 +513,7 @@ $("#btnLeer").addEventListener("click",function(){
   if(mejor) u.voice=mejor;
   u.lang="es-ES"; u.rate=0.9;
   speechSynthesis.cancel(); speechSynthesis.speak(u);
-});
+}
 $("#btnImprimir").addEventListener("click",function(){ window.print(); });
 
 /* ═════════ descarga (Blob) ═════════ */

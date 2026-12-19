@@ -427,7 +427,28 @@ function elegirVoz(){
 }
 if("speechSynthesis" in window){elegirVoz();speechSynthesis.onvoiceschanged=elegirVoz;}
 var cola=[];
+/* recorded audio first (one file per sentence); the browser voice only if a file is missing */
+var AUD_PREFIX="ojala_audio", aud=null, audJ=0;
+function pararAud(){ audJ++; if(aud){ try{ aud.pause(); }catch(e){} } document.querySelectorAll(".frase.leyendo").forEach(function(x){x.classList.remove("leyendo");}); }
 function hablar(spans){
+  if("speechSynthesis" in window) speechSynthesis.cancel();
+  pararAud();
+  var j=audJ, q=spans.slice();
+  if(!window.Audio || !q.length || !q[0].dataset.mp3){ hablarTts(spans); return; }
+  if(!aud) aud=new Audio();
+  (function sig(){
+    if(j!==audJ) return;
+    var s=q.shift(); if(!s) return;
+    document.querySelectorAll(".frase.leyendo").forEach(function(x){x.classList.remove("leyendo");});
+    s.classList.add("leyendo");
+    function repli(){ if(j!==audJ) return; s.classList.remove("leyendo"); audJ++; hablarTts([s].concat(q)); }
+    aud.onended=function(){ if(j===audJ){ s.classList.remove("leyendo"); sig(); } };
+    aud.onerror=repli;
+    aud.src=s.dataset.mp3;
+    var p=aud.play(); if(p&&p.catch) p.catch(function(e){ if(e&&e.name==="NotAllowedError"){ if(j===audJ) s.classList.remove("leyendo"); return; } repli(); });
+  })();
+}
+function hablarTts(spans){
   if(!("speechSynthesis" in window)){alert("This browser cannot read aloud.");return;}
   speechSynthesis.cancel();
   document.querySelectorAll(".frase.leyendo").forEach(function(x){x.classList.remove("leyendo");});
@@ -447,18 +468,20 @@ TEXTOS.forEach(function(T,ti){
   caja.appendChild(el("div",{class:"meta-lectura"},"Texto "+T.t.split(" · ")[0]+" · click a sentence to hear it"));
   caja.appendChild(el("h2",{style:"margin-bottom:10px"},T.t.split(" · ")[1]));
   var p=el("p"), spans=[];
-  T.f.forEach(function(fr){
+  T.f.forEach(function(fr,fk){
     var html=esc(fr).replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g,function(_,w,g){return '<span class="gloss" tabindex="0" title="'+g+'" data-g="'+g+'">'+w+'</span>';});
     var s=el("span",{class:"frase",html:html,role:"button",tabindex:"0"});
+    s.dataset.mp3=AUD_PREFIX+"_t"+(ti+1)+"_"+(fk<9?"0":"")+(fk+1)+".mp3";
     s.addEventListener("click",function(ev){ if(ev.target.classList.contains("gloss"))return; hablar([s]); });
     spans.push(s); p.appendChild(s); p.appendChild(document.createTextNode(" "));
   });
   caja.appendChild(p);
   caja.appendChild(el("div",{class:"btn-row no-print"},
     el("button",{class:"btn small ghost",type:"button",onclick:function(){hablar(spans);}},"🔊 Escuchar el texto"),
-    el("button",{class:"btn small ghost",type:"button",onclick:function(){if("speechSynthesis" in window)speechSynthesis.cancel();}},"■ Parar")));
+    el("button",{class:"btn small ghost",type:"button",onclick:function(){if("speechSynthesis" in window)speechSynthesis.cancel(); pararAud();}},"■ Parar")));
   $("#textos").appendChild(caja);
 });
+(function(){ var t=$("#textos"); if(t) t.insertAdjacentHTML("beforeend",'<p class="note" style="font-size:.8em;opacity:.75;margin-top:6px">Audio: voz sintética «lola» (Kyutai Pocket TTS).</p>'); })();
 document.addEventListener("click",function(e){
   var g=e.target.closest&&e.target.closest(".gloss");
   document.querySelectorAll(".gloss.abierta").forEach(function(x){if(x!==g)x.classList.remove("abierta");});
