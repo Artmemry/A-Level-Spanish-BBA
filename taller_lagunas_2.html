@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taller de Gramática: Lagunas Edexcel — A-Level Spanish · parte 2</title>
+<style>
+  :root{
+    --ink:#1a2733; --paper:#ffffff; --bg:#eef2f6;
+    --accent:#00546b; --accent2:#8a1538; --ok:#1e7b45; --warn:#b06f00; --bad:#a12727;
+    --line:#c9d4dd;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:17px;line-height:1.55;
+       color:var(--ink);background:var(--bg);padding:24px 16px 120px}
+  .wrap{max-width:880px;margin:0 auto;background:var(--paper);border:1px solid var(--line);
+        border-radius:8px;padding:28px 32px}
+  header{border-bottom:3px solid var(--accent);padding-bottom:12px;margin-bottom:18px}
+  h1{font-size:1.6em;color:var(--accent)}
+  .meta{color:#5a6a78;font-style:italic;margin-top:4px}
+  h2{font-size:1.25em;color:var(--accent);margin:28px 0 8px;border-left:5px solid var(--accent);padding-left:10px}
+  h2 .pts{font-size:.75em;color:#5a6a78;font-weight:normal}
+  .consigne{background:#f2f7fa;border-left:4px solid var(--accent);padding:10px 14px;margin:8px 0 14px;border-radius:0 6px 6px 0}
+  .name-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+  .name-row input{padding:9px 12px;font-size:1em;border:2px solid var(--accent);border-radius:6px;width:280px;font-family:inherit}
+  .item{margin:14px 0;padding:12px 14px;border:1px solid var(--line);border-radius:6px}
+  .item p.q{margin-bottom:8px}
+  .item input[type=text],.item textarea{width:100%;padding:8px 10px;font-size:1em;font-family:inherit;
+      border:1.5px solid var(--line);border-radius:5px;margin-top:4px}
+  .item textarea{min-height:90px;resize:vertical}
+  .opts label{display:block;padding:7px 10px;margin:5px 0;border:1.5px solid var(--line);border-radius:5px;cursor:pointer}
+  .opts label:hover{background:#f2f7fa}
+  details.aide{margin:8px 0 2px}
+  details.aide summary{cursor:pointer;color:var(--warn);font-weight:bold}
+  details.aide div{background:#fff8ec;border-left:4px solid var(--warn);padding:8px 12px;margin-top:6px;border-radius:0 6px 6px 0}
+  .fb{display:none;margin-top:8px;padding:9px 12px;border-radius:6px;font-size:.95em}
+  .fb.ok{display:block;background:#e9f5ee;border-left:4px solid var(--ok);color:var(--ok)}
+  .fb.almost{display:block;background:#fff8ec;border-left:4px solid var(--warn);color:var(--warn)}
+  .fb.bad{display:block;background:#fbeeee;border-left:4px solid var(--bad);color:var(--bad)}
+  .stretch{border:2px dashed var(--accent2);border-radius:8px;padding:16px;margin:26px 0;background:#fdf7f9}
+  .stretch h2{color:var(--accent2);border-left-color:var(--accent2)}
+  .btn{background:var(--accent);color:#fff;border:none;padding:11px 20px;font-size:1em;font-family:inherit;
+       border-radius:6px;cursor:pointer;margin:6px 6px 6px 0}
+  .btn:hover{filter:brightness(1.15)}
+  .btn.dl{background:var(--ok)}
+  .btn.second{background:#5a6a78}
+  .score-banner{display:none;margin:18px 0;padding:14px;border-radius:8px;background:#f2f7fa;
+       border:2px solid var(--accent);font-size:1.15em;font-weight:bold;color:var(--accent)}
+  .glossaire{background:#f8fafc;border:1px solid var(--line);border-radius:6px;padding:12px 16px;margin:12px 0}
+  .glossaire dt{font-weight:bold;color:var(--accent)}
+  .glossaire dd{margin:0 0 8px 0;color:#3a4a58}
+  .texto{background:#f2f7fa;border:1px solid var(--line);border-radius:6px;padding:14px 18px;margin:10px 0 16px;font-style:italic}
+  .texto p{margin:0 0 8px}
+  .verso{font-style:italic;color:var(--accent2)}
+  /* ---------- Floating accent pad ---------- */
+  #accentPad{position:fixed;bottom:18px;right:18px;background:#fff;border:2px solid var(--accent);
+       border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.25);padding:10px;z-index:1000;
+       display:flex;flex-wrap:wrap;gap:5px;max-width:340px;user-select:none}
+  #accentPad .drag{width:100%;cursor:move;font-size:.8em;color:#5a6a78;text-align:center;padding-bottom:4px}
+  #accentPad button{font-size:1.05em;font-family:inherit;min-width:34px;padding:6px 4px;border:1px solid var(--line);
+       border-radius:5px;background:#f2f7fa;cursor:pointer}
+  #accentPad button:hover{background:var(--accent);color:#fff}
+  #accentPad .maj{font-size:.8em;background:#e6e9ec}
+  #padToggle{position:fixed;bottom:18px;right:18px;z-index:999;background:var(--accent);color:#fff;
+       border:none;border-radius:50px;padding:12px 18px;font-size:1em;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+  @media print{#accentPad,#padToggle{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Taller de Gramática: Lagunas Edexcel · parte 2</h1>
+    <p class="meta">A-Level Spanish (Edexcel) · Los cuatro temas: sociedad, cultura, inmigración, franquismo · Duración recomendada: 10 min</p>
+  </header>
+
+  <div class="name-row">
+    <label for="studentName"><strong>Tu nombre:</strong></label>
+    <input type="text" id="studentName" placeholder="Nombre APELLIDO" maxlength="60">
+  </div>
+
+  <div class="consigne"><strong>Instrucciones:</strong> Esta parte cubre dos puntos de gramática que suelen quedar poco practicados en el curso: los pronombres relativos (que, quien, cuyo, el cual) y los comparativos y superlativos irregulares con el sufijo -ísimo. Lee cada recuadro de teoría antes de completar los huecos. Los ejemplos están tomados de los cuatro temas de Edexcel y de las obras Volver y La casa de Bernarda Alba. Pulsa «Comprobar» al final y descarga tus resultados.</div>
+
+  <h2>3. Pronombres relativos: que / quien / cuyo / el cual <span class="pts">(6 puntos)</span></h2>
+  <div class="consigne">Estos relativos son una de las lagunas más comunes en el examen escrito de Edexcel. Presta especial atención a la concordancia de «cuyo».</div>
+  <div class="glossaire">
+<dl>
+<dt>que</dt><dd>el más frecuente; para personas o cosas, con o sin antecedente explícito, en registro neutro.</dd>
+<dt>quien/quienes</dt><dd>solo para personas; obligatorio tras preposición cuando el antecedente es una persona: <em>«la mujer <strong>a quien</strong> conocí».</em></dd>
+<dt>cuyo/cuya/cuyos/cuyas</dt><dd>relativo posesivo («whose»); concuerda en género y número con el sustantivo que <strong>posee</strong> algo, no con el poseedor: <em>«la mujer <strong>cuyo</strong> hijo emigró» (concuerda con «hijo», no con «mujer»).</em></dd>
+<dt>el cual / la cual / los cuales / las cuales</dt><dd>registro más formal, sobre todo tras preposiciones largas o para evitar ambigüedad; concuerda con el antecedente.</dd>
+</dl>
+</div>
+  <div class="item" data-type="text" data-a="cXVl" data-exp="wqtRdWXCuyBlcyBlbCByZWxhdGl2byBuZXV0cm8gcG9yIGRlZmVjdG8sIHbDoWxpZG8gYXF1w60gcGFyYSBpbnRyb2R1Y2lyIGluZm9ybWFjacOzbiBhZGljaW9uYWwgc29icmUgQmVybmFyZGEu">
+    <p class="q">1. Bernarda, ______ (que) domina a sus hijas con mano de hierro, representa la opresión del franquismo.</p>
+    <input type="text" autocomplete="off" spellcheck="false" placeholder="Tu respuesta…">
+    <details class="aide"><summary>Pista</summary><div>Es el relativo más común y no exige preposición ni concordancia especial.</div></details>
+    <div class="fb"></div>
+  </div>
+  <div class="item" data-type="text" data-a="cXVpZW4=" data-exp="VHJhcyBwcmVwb3NpY2nDs24gKMKrYcK7KSwgY3VhbmRvIGVsIGFudGVjZWRlbnRlIGVzIHVuYSBwZXJzb25hLCBlbCBlc3Bhw7FvbCBleGlnZSDCq3F1aWVuwrsgKG5vIMKrcXVlwrspLg==">
+    <p class="q">2. Fue Pepe el Romano a ______ Adela amaba en secreto.</p>
+    <input type="text" autocomplete="off" spellcheck="false" placeholder="Tu respuesta…">
+    <details class="aide"><summary>Pista</summary><div>Antecedente de persona + preposición delante = quien/quienes.</div></details>
+    <div class="fb"></div>
+  </div>
+  <div class="item" data-type="text" data-a="Y3V5bw==" data-exp="wqtDdXlvwrsgY29uY3VlcmRhIGNvbiDCq21hcmlkb8K7IChtYXNjdWxpbm8gc2luZ3VsYXIpLCBlbCBzdXN0YW50aXZvIHBvc2XDrWRvIOKAlCBubyBjb24gwqtSYWltdW5kYcK7LCBsYSBwb3NlZWRvcmEu">
+    <p class="q">3. Raimunda, ______ marido ha muerto en un accidente, debe esconder el cuerpo de su hermana.</p>
+    <input type="text" autocomplete="off" spellcheck="false" placeholder="Tu respuesta…">
+    <details class="aide"><summary>Pista</summary><div>Pregúntate: ¿de qué género y número es la palabra que sigue inmediatamente a «cuyo/cuya»?</div></details>
+    <div class="fb"></div>
+  </div>
+  <div class="item" data-type="text" data-a="Y3V5YQ==" data-exp="wqtDdXlhwrsgY29uY3VlcmRhIGNvbiDCq3NpdHVhY2nDs27CuyAoZmVtZW5pbm8gc2luZ3VsYXIpLCBlbCBzdXN0YW50aXZvIHBvc2XDrWRvLCBubyBjb24gwqtsb3MgaW5taWdyYW50ZXPCuy4=">
+    <p class="q">4. Los inmigrantes, ______ situación legal es a menudo precaria, sufren discriminación laboral.</p>
+    <input type="text" autocomplete="off" spellcheck="false" placeholder="Tu respuesta…">
+    <details class="aide"><summary>Pista</summary><div>«Situación» es femenino singular — el relativo posesivo debe concordar con esa palabra.</div></details>
+    <div class="fb"></div>
+  </div>
+  <div class="item" data-type="mcq" data-a="MQ==" data-exp="VHJhcyBwcmVwb3NpY2lvbmVzIGNvbW8gwqtwb3LCuywgwqtwYXJhwrssIMKrc2luwrssIGVsIHJlZ2lzdHJvIGZvcm1hbCBwcmVmaWVyZSDCq2VsIGN1YWwvbGEgY3VhbMK7IGN1YW5kbyBlbCBhbnRlY2VkZW50ZSBlcyB1bmEgY29zYSwgc29icmUgdG9kbyBwYXJhIGV2aXRhciBhbWJpZ8O8ZWRhZC4=">
+    <p class="q">5. «El pueblo por ______ pasaba el río era muy pobre.» (registro formal, tras preposición)</p>
+    <div class="opts">
+      <label><input type="radio" name="s3q5" value="0"> A) que</label>
+      <label><input type="radio" name="s3q5" value="1"> B) el cual</label>
+      <label><input type="radio" name="s3q5" value="2"> C) cuyo</label>
+    </div>
+    <details class="aide"><summary>Pista</summary><div>Antecedente de cosa + preposición + registro formal → el cual/la cual/los cuales/las cuales.</div></details>
+    <div class="fb"></div>
+  </div>
+  <div class="item" data-type="text" data-a="bGEgbXVqZXIgY3V5YXMgaGlqYXMgZnVlcm9uIGVuY2FyY2VsYWRhc3xsYSBtdWplciBjdXlhcyBoaWphcyBmdWVyb24gZW5jZXJyYWRhcw==" data-exp="wqtDdXlhc8K7IGNvbmN1ZXJkYSBjb24gwqtoaWphc8K7IChmZW1lbmlubyBwbHVyYWwpLCBlbCBlbGVtZW50byBwb3Nlw61kbywgbm8gY29uIMKrbGEgbXVqZXLCuy4=">
+    <p class="q">6. Traduce: «the woman whose daughters were imprisoned»</p>
+    <input type="text" autocomplete="off" spellcheck="false" placeholder="Tu respuesta…">
+    <details class="aide"><summary>Pista</summary><div>El posesivo relativo debe concordar con «hijas», no con «la mujer».</div></details>
+    <div class="fb"></div>
+  </div>
+
+  <h2>4. Comparativos y superlativos: irregulares y el sufijo -ísimo <span class="pts">(6 puntos)</span></h2>
+  <div class="consigne">Domina los comparativos irregulares (mejor/peor/mayor/menor) y los cambios ortográficos del superlativo absoluto.</div>
+  <div class="glossaire">
+<dl>
+<dt>Comparativos regulares</dt><dd>más/menos + adjetivo + que; tan + adjetivo + como.</dd>
+<dt>Comparativos irregulares</dt><dd>bueno→<strong>mejor</strong>; malo→<strong>peor</strong>; grande (edad/importancia)→<strong>mayor</strong> (grande (tamaño)→más grande); pequeño (edad)→<strong>menor</strong> (pequeño (tamaño)→más pequeño).</dd>
+<dt>Superlativo absoluto -ísimo</dt><dd>fácil→facilísimo; rico→riquísimo (c→qu); largo→larguísimo (g→gu); feliz→felicísimo (z→c). Cambios ortográficos delante de -ísimo.</dd>
+</dl>
+</div>
+  <div class="item" data-type="text" data-a="bWF5b3I=" data-exp="wqtNYXlvcsK7IGVzIGVsIGNvbXBhcmF0aXZvIGlycmVndWxhciBkZSDCq2dyYW5kZcK7IHJlZmVyaWRvIGEgbGEgZWRhZDogQW5ndXN0aWFzIGVzIGxhIGhpamEgZGUgbcOhcyBlZGFkLg==">
+    <p class="q">7. Angustias es ______ que sus hermanas (comparativo irregular de «grande» referido a la edad — NO uses «más»).</p>
+    <input type="text" autocomplete="off" spellcheck="false" placeholder="Tu respuesta…">
+    <details class="aide"><summary>Pista</summary><div>Se refiere a la edad, no al tamaño físico — usa la forma irregular, no «más grande».</div></details>
+    <div class="fb"></div>
+  </div>
+  <div class="item" data-type="text" data-a="bWVub3I=" data-exp="wqtNZW5vcsK7IGVzIGVsIGNvbXBhcmF0aXZvL3N1cGVybGF0aXZvIGlycmVndWxhciBkZSDCq3BlcXVlw7FvwrsgcmVmZXJpZG8gYSBsYSBlZGFkOiBBZGVsYSBlcyBsYSBoaWphIG3DoXMgam92ZW4u">
+    <p class="q">8. Adela es la ______ de las hijas de Bernarda (superlativo irregular de «pequeño» referido a la edad — la más joven).</p>
+    <input type="text" autocomplete="off" spellcheck="false" placeholder="Tu respuesta…">
+    <details class="aide"><summary>Pista</summary><div>De nuevo se trata de edad, no de tamaño físico.</div></details>
+    <div class="fb"></div>
+  </div>
+  <div class="item" data-type="text" data-a="cGVvcg==" data-exp="wqtQZW9ywrsgZXMgZWwgY29tcGFyYXRpdm8gaXJyZWd1bGFyIGRlIMKrbWFsb8K7OyBudW5jYSBzZSBkaWNlIMKrbcOhcyBtYWxvwrsgZW4gZXN0ZSB0aXBvIGRlIGNvbXBhcmFjacOzbiBjdWFsaXRhdGl2YS4=">
+    <p class="q">9. Para muchos historiadores, la represión de la posguerra fue ______ que la de la propia guerra (comparativo irregular de «malo» — NO uses «más»).</p>
+    <input type="text" autocomplete="off" spellcheck="false" placeholder="Tu respuesta…">
+    <details class="aide"><summary>Pista</summary><div>Es el comparativo irregular de «malo» — evita «más malo».</div></details>
+    <div class="fb"></div>
+  </div>
+  <div class="item" data-type="text" data-a="bGFyZ3Vpc2ltYXxsYXJndcOtc2ltYQ==" data-exp="U3VwZXJsYXRpdm8gYWJzb2x1dG8gZGUgwqtsYXJnb8K7OiBsYSDCq2fCuyBzZSBjb252aWVydGUgZW4gwqtndcK7IGRlbGFudGUgZGUgwqstw61zaW1vwrsgcGFyYSBjb25zZXJ2YXIgZWwgc29uaWRvIC9nLy4=">
+    <p class="q">10. Esta ruta de senderismo es muy larga; de hecho, es ______ (larguísima).</p>
+    <input type="text" autocomplete="off" spellcheck="false" placeholder="Tu respuesta…">
+    <details class="aide"><summary>Pista</summary><div>Cambio ortográfico: g → gu delante de -ísimo (como en «pagar» → «pague»).</div></details>
+    <div class="fb"></div>
+  </div>
+  <div class="item" data-type="text" data-a="cmlxdWlzaW1hfHJpcXXDrXNpbWE=" data-exp="U3VwZXJsYXRpdm8gYWJzb2x1dG8gZGUgwqtyaWNvwrs6IGxhIMKrY8K7IHNlIGNvbnZpZXJ0ZSBlbiDCq3F1wrsgZGVsYW50ZSBkZSDCqy3DrXNpbW/CuyBwYXJhIG1hbnRlbmVyIGVsIHNvbmlkbyAvay8u">
+    <p class="q">11. La paella de la abuela es muy rica; está ______ (riquísima).</p>
+    <input type="text" autocomplete="off" spellcheck="false" placeholder="Tu respuesta…">
+    <details class="aide"><summary>Pista</summary><div>Cambio ortográfico: c → qu delante de -ísimo (como en «buscar» → «busqué»).</div></details>
+    <div class="fb"></div>
+  </div>
+  <div class="item" data-type="mcq" data-a="MQ==" data-exp="Q3VhbmRvIHNlIGNvbXBhcmEgbGEgZWRhZCBkZSBwZXJzb25hcywgZWwgZXNwYcOxb2wgdXNhIGVsIGNvbXBhcmF0aXZvIGlycmVndWxhciDCq21heW9ywrssIG5vIMKrbcOhcyBncmFuZGXCuyAocXVlIHNlIHJlc2VydmEgcGFyYSBlbCB0YW1hw7FvIGbDrXNpY28pLg==">
+    <p class="q">12. «El coche de mi padre es más grande que el mío, pero mi hermano ______ que yo (en edad).»</p>
+    <div class="opts">
+      <label><input type="radio" name="s4q6" value="0"> A) es más grande</label>
+      <label><input type="radio" name="s4q6" value="1"> B) es mayor</label>
+      <label><input type="radio" name="s4q6" value="2"> C) es más viejo</label>
+    </div>
+    <details class="aide"><summary>Pista</summary><div>La frase habla de edad entre hermanos, no de tamaño — elige la forma irregular apropiada.</div></details>
+    <div class="fb"></div>
+  </div>
+
+  <button class="btn" onclick="checkAll()">✔ Comprobar mis respuestas</button>
+  <button class="btn second" onclick="resetAll()">↺ Empezar de nuevo</button>
+  <div class="score-banner" id="scoreBanner"></div>
+
+  <div class="stretch">
+    <h2>Desafío A* — Traducción exigente</h2>
+    <div class="consigne">Traduce las tres frases siguientes al español. Cada una exige combinar <strong>tres</strong> estructuras trabajadas en este taller: el pluscuamperfecto de subjuntivo (condicional tipo 3), la elusión de la pasiva con «se», y el condicional perfecto. Después de comprobar tu respuesta, compara con el modelo que aparece en la retroalimentación.</div>
+  <div class="item" data-type="text" data-a="c2kgc2UgaHViaWVyYW4gaW52ZXJ0aWRvIG1hcyByZWN1cnNvcyBsYSBzaXR1YWNpb24gZGUgbG9zIGlubWlncmFudGVzIGhhYnJpYSBtZWpvcmFkb3xzaSBzZSBodWJpZXNlbiBpbnZlcnRpZG8gbWFzIHJlY3Vyc29zIGxhIHNpdHVhY2lvbiBkZSBsb3MgaW5taWdyYW50ZXMgaGFicmlhIG1lam9yYWRvfHNpIHNlIGh1YmllcmFuIGludmVydGlkbyBtw6FzIHJlY3Vyc29zLCBsYSBzaXR1YWNpw7NuIGRlIGxvcyBpbm1pZ3JhbnRlcyBoYWJyw61hIG1lam9yYWRvfHNpIHNlIGh1Ymllc2VuIGludmVydGlkbyBtw6FzIHJlY3Vyc29zLCBsYSBzaXR1YWNpw7NuIGRlIGxvcyBpbm1pZ3JhbnRlcyBoYWJyw61hIG1lam9yYWRv" data-exp="TW9kZWxvOiDCq1NpIHNlIGh1YmllcmFuIGludmVydGlkbyBtw6FzIHJlY3Vyc29zLCBsYSBzaXR1YWNpw7NuIGRlIGxvcyBpbm1pZ3JhbnRlcyBoYWJyw61hIG1lam9yYWRvLsK7IOKAlCBlbCDCq3NlwrsgcGFzaXZvIGFwYXJlY2UgeWEgZGVudHJvIGRlIGxhIHByb3BpYSBjbMOhdXN1bGEgY29uIMKrc2nCuyAoc2UgaHViaWVyYW4gaW52ZXJ0aWRvKSwgc2VndWlkbyBkZWwgY29uZGljaW9uYWwgcGVyZmVjdG8u">
+    <p class="q">13. «If more resources had been invested, the immigrants' situation would have improved.»</p>
+    <input type="text" autocomplete="off" spellcheck="false" placeholder="Tu respuesta…">
+    <details class="aide"><summary>Pista</summary><div>Aquí la pasiva evitada con «se» va dentro de la cláusula con «si»: «si se hubieran/hubiesen invertido…».</div></details>
+    <div class="fb"></div>
+  </div>
+  </div>
+
+  <button class="btn dl" onclick="downloadResults()">📥 Descargar mis resultados</button>
+</div>
+
+<button id="padToggle" onclick="togglePad()">á ñ ¿ — Acentos</button>
+<div id="accentPad" style="display:none">
+  <div class="drag">⋮⋮ mover</div>
+</div>
+
+<script>
+/* ================= HOUSE ENGINE — do not weaken ================= */
+function d(b){try{return decodeURIComponent(escape(atob(b)))}catch(e){return""}}
+function e64(s){return btoa(unescape(encodeURIComponent(s)))}
+
+function norm(s){return (s||"").toLowerCase().replace(/[’']/g,"'").replace(/\s+/g," ").trim()}
+function deacc(s){return norm(s).normalize("NFD").replace(/[̀-ͯ]/g,"")}
+
+function judge(val, accepted){
+  const v=norm(val);
+  if(accepted.some(a=>norm(a)===v)) return "ok";
+  if(accepted.some(a=>deacc(a)===deacc(val))) return "accents";
+  return "bad";
+}
+
+let results=[];
+
+function checkAll(){
+  results=[]; let score=0, max=0;
+  document.querySelectorAll(".item").forEach((it,idx)=>{
+    const type=it.dataset.type, fb=it.querySelector(".fb");
+    const label=(it.querySelector(".q")?it.querySelector(".q").textContent.trim():("Desafío "+(idx+1))).slice(0,90);
+    if(type==="mcq"){
+      max++;
+      const sel=it.querySelector("input[type=radio]:checked");
+      const correct=d(it.dataset.a), exp=d(it.dataset.exp||"");
+      if(!sel){fb.className="fb bad";fb.textContent="⚠ Responde a la pregunta.";results.push({label,given:"—",ok:false});return}
+      if(sel.value===correct){score++;fb.className="fb ok";fb.textContent="✔ Correcto. "+exp;
+        results.push({label,given:sel.parentElement.textContent.trim(),ok:true});}
+      else{fb.className="fb bad";fb.textContent="✘ Incorrecto. "+exp;
+        results.push({label,given:sel.parentElement.textContent.trim(),ok:false});}
+    }
+    if(type==="text"){
+      max++;
+      const inp=it.querySelector("input,textarea");
+      const accepted=d(it.dataset.a).split("|"), exp=d(it.dataset.exp||"");
+      const r=judge(inp.value,accepted);
+      if(r==="ok"){score++;fb.className="fb ok";fb.textContent="✔ Correcto. "+exp;}
+      else if(r==="accents"){fb.className="fb almost";fb.textContent="≈ ¡Casi! Revisa los acentos: "+accepted[0]+". "+exp;}
+      else{fb.className="fb bad";fb.textContent="✘ Respuesta esperada: "+accepted[0]+". "+exp;}
+      results.push({label,given:inp.value||"—",ok:r==="ok"});
+    }
+    if(type==="free"){
+      const ta=it.querySelector("textarea"), min=parseInt(it.dataset.min||"40");
+      const words=(ta.value.trim().match(/\S+/g)||[]).length;
+      if(words===0){fb.className="fb";fb.textContent="";}
+      else if(words<min){fb.className="fb almost";fb.textContent="≈ "+words+" palabras — intenta llegar a "+min+". Desarrolla con un conector (sin embargo, no obstante…).";}
+      else{fb.className="fb ok";fb.textContent="✔ "+words+" palabras. Compara ahora con el modelo y mejora una frase.";}
+      results.push({label,given:ta.value||"—",ok:words>=min});
+    }
+  });
+  const b=document.getElementById("scoreBanner");
+  b.style.display="block";
+  const pct=max?Math.round(100*score/max):0;
+  b.textContent="Puntuación: "+score+" / "+max+" ("+pct+" %) — "+(pct>=80?"¡Excelente!":pct>=60?"Bien — corrige los puntos señalados.":"Relee las pistas e inténtalo otra vez.");
+  window._score={score,max};
+}
+
+function resetAll(){
+  document.querySelectorAll(".item input[type=text], .item textarea").forEach(i=>i.value="");
+  document.querySelectorAll(".item input[type=radio]").forEach(r=>r.checked=false);
+  document.querySelectorAll(".fb").forEach(f=>{f.className="fb";f.textContent=""});
+  document.getElementById("scoreBanner").style.display="none";
+  results=[];window._score=null;window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function downloadResults(){
+  const name=document.getElementById("studentName").value.trim();
+  /* name optional (Dec 2026): no block */
+  if(!window._score){alert("Pulsa primero «Comprobar mis respuestas».");return}
+  let txt="RESULTADOS — "+document.title+"\n";
+  txt+="Alumno/a: "+name+"\nFecha: "+new Date().toLocaleString("es-ES")+"\n";
+  txt+="Puntuación: "+window._score.score+" / "+window._score.max+"\n";
+  txt+="".padEnd(60,"=")+"\n\n";
+  results.forEach((r,i)=>{txt+=(i+1)+". "+r.label+"\n   Respuesta: "+r.given+"\n   "+(r.ok?"✔ correcto":"✘ repasar")+"\n\n";});
+  const blob=new Blob([txt],{type:"text/plain;charset=utf-8"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download=(document.title.split("—")[0].trim()||"resultados").replace(/\s+/g,"_")+"_"+name.replace(/\s+/g,"_")+".txt";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(a.href);
+}
+
+/* ---------- Accent pad ---------- */
+const CHARS=["á","é","í","ó","ú","ü","ñ","¿","¡","«","»","Á","É","Í","Ó","Ú","Ñ"];
+let lastField=null;
+document.addEventListener("focusin",e=>{
+  if(e.target.matches("input[type=text],textarea") && e.target.id!=="studentName") lastField=e.target;
+  if(e.target.id==="studentName") lastField=e.target;
+});
+const pad=document.getElementById("accentPad");
+CHARS.forEach(c=>{
+  const b=document.createElement("button");
+  b.textContent=c; if(c===c.toUpperCase()&&c.toLowerCase()!==c) b.className="maj";
+  b.addEventListener("mousedown",ev=>{
+    ev.preventDefault();
+    if(!lastField) return;
+    const s=lastField.selectionStart??lastField.value.length, t=lastField.selectionEnd??s;
+    lastField.value=lastField.value.slice(0,s)+c+lastField.value.slice(t);
+    lastField.selectionStart=lastField.selectionEnd=s+c.length;
+    lastField.focus();
+  });
+  pad.appendChild(b);
+});
+function togglePad(){
+  const show=pad.style.display==="none";
+  pad.style.display=show?"flex":"none";
+  document.getElementById("padToggle").style.display=show?"none":"block";
+  if(show){
+    if(!pad.querySelector(".closer")){
+      const x=document.createElement("button");x.textContent="✕";x.className="closer";
+      x.addEventListener("mousedown",ev=>{ev.preventDefault();togglePad()});pad.appendChild(x);
+    }
+  }
+}
+(function(){
+  const h=pad.querySelector(".drag");let sx,sy,ox,oy,drag=false;
+  h.addEventListener("mousedown",e=>{drag=true;sx=e.clientX;sy=e.clientY;const r=pad.getBoundingClientRect();ox=r.left;oy=r.top;
+    pad.style.right="auto";pad.style.bottom="auto";e.preventDefault()});
+  document.addEventListener("mousemove",e=>{if(!drag)return;pad.style.left=(ox+e.clientX-sx)+"px";pad.style.top=(oy+e.clientY-sy)+"px"});
+  document.addEventListener("mouseup",()=>drag=false);
+})();
+
+</script>
+<script>window.BBA_KIT = {check:false, download:false, name:false};</script>
+<script>window.BBA_KIT = Object.assign(window.BBA_KIT || {}, {strict:true});</script>
+<script src="bba-kit-es.js" defer></script>
+<script src="bba-send-strip.js" defer></script>
+<script>/* BBA progress hookup: counter + saved score for the hub tile (Oct 2026) */
+window.BBA_HOOKED=true;
+window.addEventListener("load",function(){
+  if(!window.BBAMeter||typeof window.checkAll!=="function")return;
+  var items=function(){return Array.prototype.filter.call(document.querySelectorAll(".item"),function(it){return it.dataset.type==="mcq"||it.dataset.type==="text";});};
+  var answered=function(){return items().filter(function(it){ if(it.dataset.type==="mcq")return !!it.querySelector("input[type=radio]:checked"); var i=it.querySelector("input,textarea"); return !!(i&&i.value.trim());}).length;};
+  var last=null, show=function(rec){ var n=items().length; if(n) BBAMeter.set(answered(), last, n, {record:!!rec}); };
+  var orig=window.checkAll;
+  window.checkAll=function(){ var r=orig.apply(this,arguments); try{ if(window._score){ last=window._score.score; show(true);} }catch(e){} return r; };
+  ["input","change"].forEach(function(ev){ document.addEventListener(ev,function(e){ if(e.target.closest&&e.target.closest(".item")) show(false); }); });
+  show(false);
+});
+</script>
+</body>
+</html>
