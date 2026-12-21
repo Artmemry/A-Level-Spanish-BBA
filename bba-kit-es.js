@@ -36,6 +36,9 @@
    interchangeable.
 
    Self-contained. No dependencies. Safe to paste into any page.
+   v3.3 (21 Dec 2026): core + extension. A page that marks a core (data-core)
+     is scored, completed and mastered on the core alone; the rest is an
+     optional extension (data-extra). See "core + extension" near the end.
    ===================================================================== */
 (function () {
 "use strict";
@@ -1977,6 +1980,225 @@ function boot(){
   setTimeout(meterKit, 450);
   setTimeout(function(){ try{ buildParts(); }catch(e){} }, 900);
 }
+/* ------------------------------------------------- core + extension
+   v3.3 (21 Dec 2026). A long activity is split in two on the same page:
+     · the CORE: a few short steps, about 15 minutes, every question marked.
+       A page marks each core step with  data-core  (on its <section>).
+     · the EXTENSION: everything optional, wrapped in one element with
+       data-extra. It stays closed until the student opens it. Never locked.
+   On such a page the counter, the score, "completed" and "mastered" are
+   about the core only: mastered = every core question answered and 80 %
+   right. Extension work is recorded beside it, never needed for mastery.
+   A step (one text or exercise finished with 80 % right) is the unit of
+   credit. Pages without data-core behave exactly as before.
+   ---------------------------------------------------------------------- */
+var CORE = null, CORE_PASS = 0.8;
+function inCore(el){ return !!(el && el.closest && el.closest("[data-core]")); }
+var meterItems0 = meterItems;
+meterItems = function(){ var a = meterItems0(); return CORE ? a.filter(inCore) : a; };
+var fields0 = fields;
+fields = function(){
+  var F = fields0();
+  if (!CORE || CORE.open || !CORE.extra) return F;
+  var G = F.filter(function(f){ return !CORE.extra.contains(f.el); });
+  G.__withAnswers = F.__withAnswers;
+  return G;
+};
+function coreFile(){ return decodeURIComponent(location.pathname.split("/").pop() || "index"); }
+function coreState(el){ var k = fieldKey(el); return S.done[k] ? 2 : (S.shown[k] ? 1 : 0); }
+function coreStats(){
+  var c = {n:0,d:0,ok:0}, x = {n:0,d:0,ok:0}, st = [], xs = [];
+  CORE.steps.forEach(function(s){ st.push({at:s, n:0, d:0, ok:0}); });
+  meterItems0().forEach(function(el){
+    var f = coreState(el), g = null, i;
+    if (inCore(el)){
+      var host = el.closest("[data-core]");
+      for (i = 0; i < st.length; i++) if (st[i].at === host){ g = st[i]; break; }
+      c.n++; if (f){ c.d++; if (f === 2) c.ok++; }
+    } else {
+      var sec = el.closest("[data-step],section,fieldset");
+      if (sec){
+        for (i = 0; i < xs.length; i++) if (xs[i].at === sec){ g = xs[i]; break; }
+        if (!g){ g = {at:sec, n:0, d:0, ok:0}; xs.push(g); }
+      }
+      x.n++; if (f){ x.d++; if (f === 2) x.ok++; }
+    }
+    if (g){ g.n++; if (f){ g.d++; if (f === 2) g.ok++; } }
+  });
+  st = st.filter(function(g){ return g.n; });
+  var won = function(g){ return g.d >= g.n && g.ok / g.n >= CORE_PASS; };
+  return {c:c, x:x, st:st, xs:xs, u:st.filter(won).length, xu:xs.filter(won).length,
+          need: Math.ceil(c.n * CORE_PASS - 1e-9),
+          mastered: c.n > 0 && c.d >= c.n && c.ok / c.n >= CORE_PASS};
+}
+function coreRecord(z){
+  try{
+    var all = JSON.parse(localStorage.getItem("bba-scores") || "{}"), f = coreFile(), rec = all[f];
+    if (!rec) return;
+    var m = CORE.m || rec.m || 0;
+    if (z.mastered && !m) m = Date.now();
+    CORE.m = m;
+    var co = [z.c.ok, z.c.d, z.c.n], xx = [z.x.ok, z.x.d, z.x.n], u = [z.u, z.st.length, z.xu, z.xs.length];
+    if (JSON.stringify([rec.co, rec.x, rec.u, rec.m||0]) === JSON.stringify([co, xx, u, m])) return;
+    rec.co = co; rec.x = xx; rec.u = u; if (m) rec.m = m;
+    all[f] = rec; localStorage.setItem("bba-scores", JSON.stringify(all));
+  }catch(e){}
+}
+function coreHead(node){
+  var own = node.getAttribute("data-core") || node.getAttribute("data-step") || "";
+  if (own) return own;
+  var h = node.querySelector("h2,h3,legend"); if (!h) return "";
+  var c = h.cloneNode(true);
+  Array.prototype.forEach.call(c.querySelectorAll(".bba-sec,small"), function(n){ n.remove(); });
+  var t = (c.textContent || "").replace(/\s+/g, " ").trim();
+  return t.length > 60 ? t.slice(0, 57) + "…" : t;
+}
+function coreMinutes(){
+  var given = +(OPT.coreMin || (document.querySelector("[data-core-min]") || {getAttribute:function(){return 0;}}).getAttribute("data-core-min")) || 0;
+  if (given) return given;
+  var words = 0;
+  CORE.steps.forEach(function(s){ words += ((s.textContent || "").match(/\S+/g) || []).length; });
+  return Math.max(5, Math.round((words / 100 + meterItems().length * 0.4) / 5) * 5);
+}
+function coreCss(){
+  var st = document.createElement("style");
+  st.textContent =
+    "#bba-core,#bba-core-end{margin:14px 0 20px;padding:13px 15px;border:2px solid #2B4C9B;border-radius:10px;background:#F4F7FD;" +
+    "font:15px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#14283f}" +
+    "#bba-core .h,#bba-core-end .h{font-weight:700;margin:0 0 3px;font-size:1.02em}#bba-core .s,#bba-core-end .s{font-size:13.5px;color:#46505e;margin:0 0 9px}" +
+    "#bba-core ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}" +
+    "#bba-core button.stp{all:unset;box-sizing:border-box;display:flex;gap:10px;align-items:baseline;width:100%;cursor:pointer;padding:8px 10px;border-radius:7px;background:#fff;border:1px solid #d5dcea;color:#14283f;font:inherit}" +
+    "#bba-core button.stp:hover,#bba-core button.stp:focus-visible{background:#e6edf9}" +
+    "#bba-core .n{font-weight:700;white-space:nowrap}#bba-core .l{flex:1 1 auto;min-width:0}#bba-core .c{font-size:13px;color:#46505e;white-space:nowrap}" +
+    "#bba-core li.won button.stp{border-color:#1d7a4a;background:#eef8f1}#bba-core li.won .c{color:#1d5a3a;font-weight:700}" +
+    "#bba-core-end.won{border-color:#1d7a4a;background:#eef8f1}#bba-core-end .st{margin:0 0 4px}" +
+    "#bba-core-end button.go{font:inherit;font-weight:700;margin:8px 0 0;padding:9px 14px;border-radius:8px;border:2px solid #2B4C9B;background:#fff;color:#2B4C9B;cursor:pointer}" +
+    "#bba-core-end button.go:hover,#bba-core-end button.go:focus-visible{background:#2B4C9B;color:#fff}" +
+    "#bba-core-end .x{font-size:13.5px;color:#46505e;margin:6px 0 0}" +
+    "[data-extra][hidden]{display:none!important}" +
+    "html[data-theme=dark] #bba-core,html[data-theme=dark] #bba-core-end{background:#F4F7FD}";
+  document.head.appendChild(st);
+}
+function coreToggle(open, scroll){
+  if (!CORE.extra) return;
+  CORE.open = !!open; S.xopen = CORE.open ? 1 : 0; saveState();
+  if (CORE.open) CORE.extra.removeAttribute("hidden"); else CORE.extra.setAttribute("hidden", "");
+  coreUI();
+  if (CORE.open && scroll) try{ CORE.extra.scrollIntoView({behavior:"smooth", block:"start"}); }catch(e){}
+}
+function coreBuild(){
+  coreCss();
+  var first = CORE.steps[0], last = CORE.steps[CORE.steps.length - 1];
+  var nav = document.createElement("nav"); nav.id = "bba-core"; nav.setAttribute("aria-label", "Core steps");
+  nav.innerHTML = '<p class="h"></p><p class="s"></p><ol></ol>';
+  first.parentNode.insertBefore(nav, first);
+  CORE.nav = nav; CORE.li = [];
+  var ol = nav.querySelector("ol"), k = 0;
+  CORE.steps.forEach(function(s){
+    if (!meterItems0().some(function(el){ return s.contains(el); })) return;
+    k++;
+    var li = document.createElement("li"), b = document.createElement("button"); b.type = "button"; b.className = "stp";
+    b.innerHTML = '<span class="n"></span><span class="l"></span><span class="c"></span>';
+    b.querySelector(".n").textContent = "Step " + k;
+    b.querySelector(".l").textContent = coreHead(s);
+    b.addEventListener("click", function(){ s.scrollIntoView({behavior:"smooth", block:"start"}); });
+    li.appendChild(b); ol.appendChild(li); CORE.li.push({at:s, li:li});
+  });
+  var end = document.createElement("div"); end.id = "bba-core-end"; end.setAttribute("aria-live", "polite");
+  end.innerHTML = '<p class="h"></p><p class="st"></p><p class="x"></p><button type="button" class="go"></button>';
+  last.parentNode.insertBefore(end, last.nextSibling);
+  CORE.end = end;
+  var go = end.querySelector(".go");
+  if (!CORE.extra) go.style.display = "none";
+  go.addEventListener("click", function(){ coreToggle(!CORE.open, true); });
+  /* open already if the student has been in the extension, or arrives on a link into it */
+  var want = S.xopen === 1;
+  if (CORE.extra){
+    if (!want) want = meterItems0().some(function(el){ return CORE.extra.contains(el) && coreState(el); });
+    if (!want && location.hash){ try{ var t = document.querySelector(location.hash); if (t && CORE.extra.contains(t)) want = true; }catch(e){} }
+    CORE.open = want;
+    if (!want) CORE.extra.setAttribute("hidden", "");
+    document.addEventListener("click", function(e){
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null; if (!a || CORE.open) return;
+      try{ var t2 = document.querySelector(a.getAttribute("href")); if (t2 && CORE.extra.contains(t2)){ coreToggle(true, false); } }catch(err){}
+    }, true);
+  }
+  coreUI();
+}
+function coreUI(){
+  if (!CORE || !CORE.end) return;
+  var z = coreStats(), c = z.c, mins = CORE.mins || (CORE.mins = coreMinutes());
+  CORE.nav.querySelector(".h").textContent = "Core · " + z.st.length + (z.st.length === 1 ? " step · " : " steps · ")
+    + c.n + " questions · about " + mins + " min";
+  CORE.nav.querySelector(".s").textContent = "Do these steps in order. When every question has an answer and "
+    + z.need + " of " + c.n + " are right, this activity counts as mastered. Everything after the core is optional.";
+  CORE.li.forEach(function(o){
+    var g = z.st.filter(function(q){ return q.at === o.at; })[0]; if (!g) return;
+    var won = g.d >= g.n && g.ok / g.n >= CORE_PASS;
+    o.li.querySelector(".c").textContent = g.d ? (g.ok + " / " + g.n + " right" + (won ? " ✓" : "")) : (g.n + (g.n === 1 ? " question" : " questions"));
+    o.li.classList.toggle("won", won);
+  });
+  var end = CORE.end, h = end.querySelector(".h"), st = end.querySelector(".st"), xl = end.querySelector(".x"), go = end.querySelector(".go");
+  end.classList.toggle("won", z.mastered);
+  if (z.mastered){
+    h.textContent = "✓ Core mastered — " + c.ok + " / " + c.n + " right";
+    st.textContent = "This is what counts for this activity. It is saved here and goes to your teacher in your progress code. Credit: "
+      + z.u + (z.u === 1 ? " step." : " steps.");
+  } else if (c.d >= c.n){
+    h.textContent = "Nearly there — " + c.ok + " / " + c.n + " right, " + z.need + " needed";
+    st.textContent = "Go back to the boxes marked in red, type the answer shown and press Return. Each one you correct counts.";
+  } else if (c.d){
+    h.textContent = "Core: " + c.d + " / " + c.n + " answered · " + c.ok + " right";
+    st.textContent = "Target: every core question answered, " + z.need + " right.";
+  } else {
+    h.textContent = "End of the core";
+    st.textContent = "Target: every core question answered, " + z.need + " of " + c.n + " right. Then this activity counts as mastered.";
+  }
+  if (CORE.extra){
+    var xn = z.xs.length, what = xn + (xn === 1 ? " more part" : " more parts") + " · " + z.x.n + " questions";
+    go.textContent = CORE.open ? "Close the extension" : (z.mastered ? "Go further (optional): " + what : "Open the extension (optional): " + what);
+    xl.textContent = z.x.d ? ("Extension: " + z.x.ok + " / " + z.x.n + " right · extra credit: " + z.xu + (z.xu === 1 ? " part" : " parts") + " finished.")
+      : "The extension is extra credit. It is never needed for mastery.";
+    z.xs.forEach(function(g){ var hh = g.at.querySelector("h2,h3,legend"); if (hh) meterBadge(hh, g.d, g.n); });
+  } else { xl.textContent = ""; }
+  var row = document.querySelector(".bba-meter .t");
+  if (row && !/^Core/.test(row.textContent)) row.insertAdjacentHTML("afterbegin", z.mastered ? "<b>Core mastered ✓</b> · " : "Core · ");
+  if (z.mastered && !CORE.said){ CORE.said = true; if (CORE.live) say("Core mastered"); }
+  CORE.live = true;
+  coreRecord(z);
+}
+var meterKit1 = meterKit;
+meterKit = function(){ meterKit1(); if (CORE) try{ coreUI(); }catch(e){} };
+var publishScore1 = publishScore;
+publishScore = function(scored, total, answered){ if (CORE) return livePublish(+answered || 0); return publishScore1(scored, total, answered); };
+var clearState1 = clearState;
+clearState = function(){ clearState1(); if (OPT.rev) S.rev = OPT.rev; if (CORE){ CORE.said = false; S.xopen = CORE.open ? 1 : 0; try{ coreUI(); }catch(e){} } };
+var boot1 = boot;
+boot = function(){
+  boot1();
+  /* a page rebuilt with a different set of questions starts clean: old saved
+     answers would land in the wrong boxes. BBA_KIT = {rev:2} says so. */
+  if (OPT.rev && S.rev !== OPT.rev){ S = {v:2, name:S.name, ans:{}, tries:{}, done:{}, shown:{}, cnt:{}, t:0, rev:OPT.rev}; }
+  try{
+    var steps = Array.prototype.slice.call(document.querySelectorAll("[data-core]"));
+    if (steps.length && ON("check") && ON("meter")){
+      CORE = {steps:steps, extra:document.querySelector("[data-extra]"), open:false};
+      OPT.parts = false;
+      try{ var r0 = JSON.parse(localStorage.getItem("bba-scores") || "{}")[coreFile()]; if (r0 && r0.m) CORE.m = r0.m; }catch(e){}
+      coreBuild();
+      /* dropdowns are marked as soon as a choice is made, where the kit does not already do it */
+      if (typeof wireSelect !== "function"){
+        document.addEventListener("change", function(e){
+          var el = e.target;
+          if (!el || el.tagName !== "SELECT" || el.closest("#bba-kit") || !marked(el) || !e.isTrusted) return;
+          var want = answerOf(el, externalKey());
+          if (want != null) checkOne(el, want);
+        }, false);
+      }
+    }
+  }catch(e){ CORE = null; }
+};
+
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",boot);
 else boot();
 
