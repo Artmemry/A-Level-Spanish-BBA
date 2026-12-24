@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juego · El telar — A-Level Spanish</title>
+<meta name="description" content="A-Level Spanish, Translation into Spanish: a game. A translation is a piece of weaving. Tie each English thread to its Spanish partner and see where they cross, where one is left hanging, and where a new one appears. Every sentence adds a row to your cloth.">
+<link rel="stylesheet" href="bba-games.css">
+<link rel="stylesheet" href="bba-mobile.css">
+</head>
+<body>
+<main class="g"></main>
+<!-- THE CONTENT OF THIS GAME. Edit sentences, answers and explanations here; the engine is in bba-games.js.
+     **bold** makes bold, {{word|explanation}} adds a gloss on hover. -->
+<script>
+window.GAME = {
+ lang:"es", engine:"loom", section:"P2TR", sectionName:"Translation into Spanish", color:"#A03060", tint:"#FBEDF2",
+ title:"El telar",
+ lead:"A translation is a piece of weaving. Tie each English thread to its Spanish partner and see where they cross, where one is left hanging, and where a new one appears. Every sentence adds a row to your cloth.",
+ meta:"Paper 2, Section A · English into Spanish · 6 sentences · about 14 min",
+ how:["Tap an English piece, then its Spanish partner. A wrong thread snaps: you may break two.","Some pieces have no partner. Tap them, then the knot.","When the row is woven, the Spanish disappears and you write it yourself."],
+ /* [piece, thread, note]: the same letter ties two pieces; no letter = no partner */
+ rounds:[
+ {title:"El sujeto escondido", en:[["She",0,"The ending of the verb can carry the subject. Add **ella** only to insist."],["gives","b"],["them","c"],["advice","d"],["every week","e"]], tl:[["Les","c"],["da","b"],["consejos","d"],["todas las semanas","e"]],
+  ans:["Les da consejos todas las semanas","Ella les da consejos todas las semanas","Les da consejos cada semana","Ella les da consejos cada semana","Todas las semanas les da consejos","Cada semana les da consejos"],
+  why:"«them» jumps **in front of** the verb, «she» is left hanging, and «advice» becomes a plural: consejos."},
+ {title:"A la gente le gusta", en:[["Young people","a"],["like","b"],["live","c"],["music.","d"]], tl:[["A los jóvenes","a"],["les",0,"«a los jóvenes» is echoed by **les**. English has nothing like it."],["gusta","b"],["la música","d"],["en directo.","c"]],
+  ans:["A los jóvenes les gusta la música en directo","A los jóvenes les gusta la música en vivo","A la gente joven le gusta la música en directo","A la gente joven le gusta la música en vivo"],
+  why:"The whole sentence turns over: the music is the subject (gust**a**), and the young people are those it pleases."},
+ {title:"El hilo oculto", en:[["The policies","a"],["we","b"],["are talking","c"],["about","d"],["have failed.","e"]], tl:[["Las políticas","a"],["de las que","d"],["estamos","b"],["hablando","c"],["han fracasado.","e"]],
+  ans:["Las políticas de las que estamos hablando han fracasado","Las políticas de las que hablamos han fracasado","Las políticas de que hablamos han fracasado"],
+  why:"The long thread is the lesson: «about», at the end in English, comes to the front in Spanish: hablar **de** → **de las que**. And «we» hides in esta**mos**."},
+ {title:"Llevan años aquí", en:[["Many","a"],["immigrants","b"],["have been",0,"Spanish has no need of it: they still live here, so the present will do."],["living","d"],["here","e"],["for","g"],["years.","f"]], tl:[["Muchos","a"],["inmigrantes","b"],["viven","d"],["aquí","e"],["desde hace","g"],["años.","f"]],
+  ans:["Muchos inmigrantes viven aquí desde hace años","Muchos inmigrantes llevan años viviendo aquí","Muchos inmigrantes llevan años aquí","Hace años que muchos inmigrantes viven aquí"],
+  why:"«have been» is left hanging: Spanish uses a simple **present**, because they still live here. You can also say: **llevan** años viv**iendo** aquí."},
+ {title:"Quiero que me digas", en:[["I",0,"It is in the ending of the verb: quier**o**."],["want","b"],["you",0,"It hides in the ending of the next verb: dig**as**."],["to tell","d"],["me","e"],["the truth.","f"]], tl:[["Quiero","b"],["que",0,"Two different people, so Spanish opens a clause with **que**. English does not."],["me","e"],["digas","d"],["la verdad.","f"]],
+  ans:["Quiero que me digas la verdad","Quiero que me diga la verdad","Quiero que me digáis la verdad","Quiero que me digan la verdad","Yo quiero que me digas la verdad","Quiero que tú me digas la verdad"],
+  why:"«want someone to…» → **querer que** + subjunctive. «you» hides in dig**as**."},
+ {title:"Yo en tu lugar", en:[["If I","a"],["were","c"],["you,","d"],["I would tell","e"],["him","f"],["the truth.","g"]], tl:[["Si yo","a"],["fuera","c"],["tú,","d"],["le","f"],["diría","e"],["la verdad.","g"]],
+  ans:["Si yo fuera tú, le diría la verdad","Si fuera tú, le diría la verdad","Si yo fuera usted, le diría la verdad","Yo en tu lugar le diría la verdad","En tu lugar, le diría la verdad","Yo que tú le diría la verdad","Si yo fuese tú, le diría la verdad"],
+  why:"**si** + imperfect subjunctive, then the conditional. «him» crosses in front: **le** diría."}],
+ defi:{task:"Weave this one alone: «The film my teacher told us about has just come out.»", start:"Three crossings: «about» → **de la que**, «us» before the verb, «has just» → **acabar de**", ideas:[["de la que","de la (que|cual)"],["nos before the verb","nos hab"],["acaba de estrenarse / salir","acaba de (estren|salir)"]],
+  model:"La película de la que nos habló mi profesor acaba de estrenarse."}
+};
+</script>
+<script>window.BBA_KIT = {check:false, save:false, enter:false, core:false, parts:false};</script>
+<script src="bba-kit-es.js" defer></script>
+<script src="bba-games.js" defer></script>
+<script src="bba-send-strip.js" defer></script>
+</body>
+</html>

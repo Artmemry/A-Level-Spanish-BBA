@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juego · La curva de la familia — A-Level Spanish</title>
+<meta name="description" content="A-Level Spanish, Theme 1: a game. The figures are hidden. The sentence tells you everything: draw the graph it describes, then watch the real one appear.">
+<link rel="stylesheet" href="bba-games.css">
+<link rel="stylesheet" href="bba-mobile.css">
+</head>
+<body>
+<main class="g"></main>
+<!-- THE CONTENT OF THIS GAME. Edit sentences, answers and explanations here; the engine is in bba-games.js.
+     **bold** makes bold, {{word|explanation}} adds a gloss on hover. -->
+<script>
+window.GAME = {
+ "lang": "es",
+ "engine": "curve",
+ "section": "T1",
+ "sectionName": "Theme 1",
+ "color": "#8A2B2B",
+ "tint": "#FAEDEA",
+ "title": "La curva de la familia",
+ "lead": "The figures are hidden. The sentence tells you everything: draw the graph it describes, then watch the real one appear.",
+ "meta": "Theme 1 · family · 4 graphs · about 10 min · trains you to describe a trend in Paper 3",
+ "how": [
+  "Read the sentence. The red dot is where the curve starts.",
+  "Draw from left to right with a finger or the mouse. You can also tap point by point.",
+  "If part of the curve does not match the words, it turns pink: read that part again and redraw it.",
+  "Then describe the graph yourself with words from the bank."
+ ],
+ "defi": {
+  "task": "Choose one of the four graphs. In two or three sentences, describe the trend and say what it shows about Spanish families.",
+  "start": "«El gráfico muestra que…», «Tras…, …», «Esto se debe a…»",
+  "ideas": [
+   [
+    "a trend verb (aumentar, caer, mantenerse…)",
+    "aument|cay|cae|cai|hund|supera|baj|sub|mantien|manten|dispar|desplom|repunt|redujo|reduc|recuper|descend|crec|pasa|paso|multiplic|duplic|disminu|triplic|estanc"
+   ],
+   [
+    "a date or a figure",
+    "\\d"
+   ],
+   [
+    "a cause or an explanation",
+    "debe a|debido|gracias a|porque|ya que|a causa|por culpa|reforma|crisis|puesto que|ley|provoc"
+   ]
+  ],
+  "model": "En 1978 casi todas las bodas se celebraban por la Iglesia, pero esa proporción ha caído: en 2024 solo el 16 % eran religiosas. Esto se debe a que la sociedad española se ha vuelto más laica desde el final de la dictadura. Sin embargo, la gente sigue casándose."
+ },
+ "src": [
+  [
+   "INE, indicadores demográficos (serie recogida por el CREM, Murcia)",
+   "https://econet.carm.es/inicio/-/crem/sicrem/PU2099/pdf/sec5.pdf"
+  ],
+  [
+   "INE, Movimiento Natural de la Población 2024",
+   "https://www.ine.es/dyngs/Prensa/es/MNP2024.htm"
+  ],
+  [
+   "El País, 40.º aniversario de la Constitución (the article in the Unit 1 materials): bodas y nacimientos de 1978 a hoy",
+   ""
+  ],
+  [
+   "Bodas religiosas 2015-2022 (INE)",
+   "https://www.periodicodeibiza.es/noticias/nacional/2023/11/22/2055323/matrimonios-espana-aumentan-2022-1.html"
+  ],
+  [
+   "INE, matrimonios 2000-2019 (the graph in lesson 1.2)",
+   ""
+  ],
+  [
+   "INE, notas de prensa sobre nacimientos y matrimonios",
+   "https://www.ine.es/htdocs/prensa/mnp_prensa.htm"
+  ]
+ ],
+ "rounds": [
+ {"title":"Cada vez menos hijos","unit":"hijos por mujer","x":[1975,2024],"y":[0,3],"xt":[1975,1985,1995,2005,2015],"yt":[0,1,2,3],
+  "text":"En 1975, cada mujer tenía **casi tres hijos** de media. En solo quince años, la fecundidad **se redujo a la mitad**. Desde 1990 **se mantiene bastante estable**, en torno a 1,3 hijos, y en los últimos años **ha vuelto a bajar** ligeramente.",
+  "real":[[1975,2.77],[1980,2.21],[1985,1.64],[1990,1.36],[2004,1.32],[2008,1.44],[2013,1.27],[2016,1.33],[2019,1.23],[2024,1.1]],"lab":[1975,1990,2008,2024],"key":"halves between 1975 and 1990, then stays level near 1.3, slight fall at the end",
+  "rules":[{"a":1975,"b":1990,"dir":"down","min":0.32,"m":"«se redujo a la mitad»: a steep fall before 1990."},{"a":1990,"at":1.4,"tol":0.35,"m":"«a la mitad»: half of almost three."},{"a":1990,"b":2015,"dir":"flat","m":"«se mantiene bastante estable»: level from 1990."},{"a":2016,"b":2024,"dir":"down","min":0.015,"m":"«ha vuelto a bajar ligeramente»: the very end goes down a little."}],
+  "note":"This steep fall goes with the end of the dictatorship and women entering work and university: ideal evidence for Theme 1, and a bridge to Theme 4.",
+  "say":{"t":"La fecundidad {0} entre 1975 y 1990 y desde entonces {1} bastante estable.","bank":["se redujo a la mitad","se duplicó","se ha mantenido","se ha disparado"],"ans":["se redujo a la mitad","se ha mantenido"],"why":"A closed period (1975-1990) takes the preterite; «desde entonces» takes the perfect."}},
+ {"title":"Casarse por la Iglesia","unit":"% de bodas religiosas","x":[1978,2024],"y":[0,100],"xt":[1978,1985,1995,2005,2015,2024],"yt":[0,20,40,60,80,100],
+  "text":"En 1978, **casi todas** las bodas se celebraban por la Iglesia. Desde entonces, esa proporción **no ha dejado de caer**: en 2015 ya era de **menos de un tercio**, y en 2024 **se había reducido casi a la mitad** en solo nueve años.",
+  "real":[[1978,97],[2015,30.3],[2024,16.4]],"lab":[1978,2015,2024],"below":[],"key":"falls from almost 100 % to under a third in 2015 and about 16 % in 2024",
+  "rules":[{"a":1978,"b":1997,"dir":"down","min":0.12,"m":"«no ha dejado de caer»: down from the start."},{"a":1997,"b":2015,"dir":"down","min":0.12,"m":"«no ha dejado de caer»: still falling here."},{"a":2015,"at":30.3,"tol":8,"m":"«menos de un tercio»: just under 33 % in 2015."},{"a":2015,"b":2024,"dir":"down","min":0.06,"m":"«se había reducido casi a la mitad»: lower again in 2024."},{"a":2024,"at":16.4,"tol":6,"m":"«casi a la mitad»: about half the height of 2015."}],
+  "note":"People have not stopped marrying: there were 179,823 weddings in 2025. What has changed is where they marry. Fewer church weddings does not mean fewer weddings.",
+  "say":{"t":"Las bodas religiosas {0} de forma constante, {1} la sociedad se ha vuelto más laica.","bank":["han disminuido","han aumentado","puesto que","aunque"],"ans":["han disminuido","puesto que"],"why":"**puesto que** gives a cause, like «porque», but sounds more formal. **volverse** + adjective = to become."}},
+ {"title":"Madres sin casarse","unit":"% de nacimientos","x":[1978,2016],"y":[0,60],"xt":[1978,1985,1995,2005,2016],"yt":[0,20,40,60],
+  "text":"En 1978, ser madre sin estar casada era **una excepción**: no llegaba al **3 %** de los nacimientos. Cuatro décadas más tarde, la proporción **se había multiplicado por casi veinte** y **se acercaba a la mitad**.",
+  "real":[[1978,2.4],[2016,45.9]],"lab":[1978,2016],"below":[],"key":"rises from under 3 % to almost half of all births",
+  "rules":[{"a":1978,"b":1997,"dir":"up","min":0.1,"m":"«se había multiplicado»: the curve climbs."},{"a":1997,"b":2016,"dir":"up","min":0.1,"m":"«se había multiplicado»: it keeps climbing."},{"a":2016,"at":45.9,"tol":7,"m":"«se acercaba a la mitad»: a little under 50 %."}],
+  "note":"In 1978 many people around these mothers condemned them. The graph shows a change in values, not only in habits: say so in Paper 3.",
+  "say":{"t":"Lo que en 1978 era {0} se ha convertido en {1}.","bank":["una excepción","una obligación","algo habitual","algo insólito"],"ans":["una excepción","algo habitual"],"why":"**lo que** = what, the thing that. **convertirse en** + noun = to become."}},
+ {"title":"Menos bodas","unit":"miles de matrimonios","x":[2000,2019],"y":[100,250],"xt":[2000,2005,2010,2015,2019],"yt":[100,150,200,250],
+  "text":"A principios de siglo se celebraban en España **más de doscientas mil** bodas al año. A partir de 2008, con la crisis, la cifra **cayó en picado**, hasta **tocar fondo en 2013**. Después **se recuperó un poco**, pero quedó **muy lejos** del nivel de 2000.",
+  "real":[[2000,216.5],[2001,208.1],[2002,211.5],[2003,212.3],[2004,216.1],[2005,208.1],[2006,203.5],[2007,201.6],[2008,194],[2009,174.1],[2010,167.2],[2011,159.8],[2012,165.1],[2013,153.4],[2014,159.3],[2015,165.2],[2016,171],[2017,169],[2018,162.7],[2019,161.4]],"lab":[2000,2007,2013,2016,2019],"below":[2013],"key":"about 210,000 a year until 2007, steep fall to a low in 2013, small recovery",
+  "rules":[{"a":2000,"b":2006,"dir":"flat","max":0.14,"m":"«más de doscientas mil»: high and fairly level at first."},{"a":2004,"at":214,"tol":22,"m":"«más de doscientas mil»: check the height of the first part."},{"a":2007,"b":2013,"dir":"down","min":0.18,"m":"«cayó en picado»: a steep fall to 2013."},{"a":2013,"b":2016,"dir":"up","min":0.03,"m":"«se recuperó un poco»: a small rise after 2013."},{"a":2000,"b":2019,"dir":"down","min":0.18,"m":"«muy lejos del nivel de 2000»: the end must be much lower than the red dot."}],
+  "note":"Did the crisis stop people from marrying, or only delay the wedding? In 2025 there were almost 180,000: evidence for a nuanced answer.",
+  "say":{"t":"Con la crisis, el número de bodas {0}, y en 2013 {1}.","bank":["cayó en picado","se disparó","tocó fondo","alcanzó su máximo"],"ans":["cayó en picado","tocó fondo"],"why":"Two images worth keeping: **caer en picado** = to nosedive; **tocar fondo** = to hit rock bottom."}}]
+};
+</script>
+<script>window.BBA_KIT = {check:false, save:false, enter:false, core:false, parts:false};</script>
+<script src="bba-kit-es.js" defer></script>
+<script src="bba-games.js" defer></script>
+<script src="bba-send-strip.js" defer></script>
+</body>
+</html>

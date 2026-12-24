@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juego · La curva de los medios — A-Level Spanish</title>
+<meta name="description" content="A-Level Spanish, Theme 2: a game. The figures are hidden. The sentence tells you everything: draw the graph it describes, then watch the real one appear.">
+<link rel="stylesheet" href="bba-games.css">
+<link rel="stylesheet" href="bba-mobile.css">
+</head>
+<body>
+<main class="g"></main>
+<!-- THE CONTENT OF THIS GAME. Edit sentences, answers and explanations here; the engine is in bba-games.js.
+     **bold** makes bold, {{word|explanation}} adds a gloss on hover. -->
+<script>
+window.GAME = {
+ "lang": "es",
+ "engine": "curve",
+ "section": "T2",
+ "sectionName": "Theme 2",
+ "color": "#8E3B6E",
+ "tint": "#F8ECF3",
+ "title": "La curva de los medios",
+ "lead": "The figures are hidden. The sentence tells you everything: draw the graph it describes, then watch the real one appear.",
+ "meta": "Theme 2 · media · 3 graphs · about 8 min · trains you to describe a trend in Paper 3",
+ "how": [
+  "Read the sentence. The red dot is where the curve starts.",
+  "Draw from left to right with a finger or the mouse. You can also tap point by point.",
+  "If part of the curve does not match the words, it turns pink: read that part again and redraw it.",
+  "Then describe the graph yourself with words from the bank."
+ ],
+ "defi": {
+  "task": "Choose one of the three graphs. In two or three sentences, describe the trend and say what it shows about the media in Spain.",
+  "start": "«El gráfico muestra que…», «Tras…, …», «Esto se debe a…»",
+  "ideas": [
+   [
+    "a trend verb (aumentar, caer, mantenerse…)",
+    "aument|cay|cae|cai|hund|supera|baj|sub|mantien|manten|dispar|desplom|repunt|redujo|reduc|recuper|descend|crec|pasa|paso|multiplic|duplic|disminu|triplic|estanc"
+   ],
+   [
+    "a date or a figure",
+    "\\d"
+   ],
+   [
+    "a cause or an explanation",
+    "debe a|debido|gracias a|porque|ya que|a causa|por culpa|reforma|crisis|puesto que|ley|provoc"
+   ]
+  ],
+  "model": "En 2015 el 83 % de los jóvenes decía tener mucho interés por las noticias, pero la proporción ha caído al 33 % en 2026. Quizá se debe a que las redes sociales mezclan información y entretenimiento. Es preocupante, porque una democracia necesita ciudadanos informados."
+ },
+ "src": [
+  [
+   "Público (Barlovento), el consumo de televisión en 2025",
+   "https://www.publico.es/sociedad/consumo-television-marca-nuevo-minimo-2025-superar-tres-horas-dia.html"
+  ],
+  [
+   "Bolsamanía (Barlovento), 1993, 2012, 2018 y 2019",
+   "https://www.bolsamania.com/noticias/tv-series-cine/el-consumo-televisivo-desciende-13-minutos-en-2019-respecto-al-ano-pasado-y-registra-222-minutos-por-espectador-y-dia--7195654.html"
+  ],
+  [
+   "Público (Barlovento), la televisión en 2022",
+   "https://www.publico.es/culturas/television-tradicional-registra-minimo-historico-frente-aumento-conectada-internet.html"
+  ],
+  [
+   "Reuters Institute, Digital News Report: «Así se informan los españoles» (23 de noviembre de 2026)",
+   ""
+  ]
+ ],
+ "rounds": [
+ {"title":"La edad de oro de la tele","unit":"minutos de televisión al día","x":[1993,2025],"y":[100,300],"xt":[1993,2000,2006,2012,2018,2025],"yt":[100,150,200,250,300],
+  "text":"En 1993, cada español veía **más de tres horas** de televisión al día. El consumo **aumentó** durante dos décadas, hasta alcanzar **su récord en 2012**: más de cuatro horas. Desde entonces **ha caído** hasta su nivel **más bajo en más de treinta años**.",
+  "real":[[1993,204],[2012,246],[2025,161]],"lab":[1993,2012,2025],"below":[],"key":"rises to a record in 2012, then falls well below the 1993 level",
+  "rules":[{"a":1993,"b":2012,"dir":"up","min":0.1,"m":"«aumentó durante dos décadas»: up to 2012."},{"a":2012,"at":246,"tol":20,"m":"«más de cuatro horas» is over 240 minutes."},{"a":2012,"b":2025,"dir":"down","min":0.25,"m":"«ha caído»: a long fall after 2012."},{"a":1993,"b":2025,"dir":"down","min":0.08,"m":"«su nivel más bajo»: the end must be lower than the red dot."}],
+  "note":"The green line joins three published figures: 1993, the record and 2025. The next graph zooms in on the last part.",
+  "say":{"t":"El consumo de televisión {0} en 2012 y desde entonces {1}.","bank":["alcanzó su máximo","tocó fondo","no ha dejado de caer","se ha disparado"],"ans":["alcanzó su máximo","no ha dejado de caer"],"why":"**alcanzar su máximo** / **tocar fondo**: the top and the bottom of any graph, in two phrases."}},
+ {"title":"Zoom: 2018-2025","unit":"minutos de televisión al día","x":[2018,2025],"y":[120,260],"xt":[2018,2019,2020,2021,2022,2023,2024,2025],"yt":[120,160,200,240],
+  "text":"Antes de la pandemia, el consumo de televisión ya **iba a la baja**. En 2020, con el confinamiento, **repuntó**. Fue un {{espejismo|a mirage}}: en solo dos años **se perdieron unos cincuenta minutos**, y la caída **continúa**, aunque **a menor ritmo**.",
+  "real":[[2018,235],[2019,222],[2020,240],[2022,190],[2024,171],[2025,161]],"lab":[2018,2019,2020,2022,2025],"below":[2019],"key":"small fall in 2019, rebound in 2020, steep fall to 2022, slower fall to 2025",
+  "rules":[{"a":2018,"b":2019,"dir":"down","min":0.03,"m":"«iba a la baja»: down in 2019."},{"a":2019,"b":2020,"dir":"up","min":0.04,"m":"«repuntó»: up in 2020."},{"a":2020,"b":2022,"dir":"down","min":0.2,"m":"«se perdieron unos cincuenta minutos»: a steep fall in two years."},{"a":2022,"at":190,"tol":15,"m":"«unos cincuenta minutos» less than in 2020."},{"a":2022,"b":2025,"dir":"down","min":0.08,"m":"«la caída continúa»: still going down."}],
+  "note":"Same data, another scale. On the long graph 2020 is invisible; here it is the main event. Always look at the axes before you comment.",
+  "say":{"t":"El consumo repuntó {0} al confinamiento, pero aquello no fue más que {1}.","bank":["debido","gracias","un espejismo","una tendencia"],"ans":["debido","un espejismo"],"why":"**debido a** states a cause without judging it. **no ser más que** = to be nothing but."}},
+ {"title":"¿Interesan las noticias?","unit":"% de jóvenes muy interesados","x":[2015,2026],"y":[0,100],"xt":[2015,2017,2019,2021,2023,2026],"yt":[0,20,40,60,80,100],
+  "text":"En 2015, **más de ocho de cada diez** jóvenes españoles decían tener mucho interés por las noticias. Once años más tarde, esa proporción **se ha hundido**: hoy solo lo dice **uno de cada tres**.",
+  "real":[[2015,83],[2026,33]],"lab":[2015,2026],"below":[],"key":"falls from over 80 % to a third",
+  "rules":[{"a":2015,"b":2020,"dir":"down","min":0.08,"m":"«se ha hundido»: the curve goes down."},{"a":2020,"b":2026,"dir":"down","min":0.08,"m":"«se ha hundido»: it keeps going down."},{"a":2026,"at":33,"tol":8,"m":"«uno de cada tres» is about 33 %."}],
+  "note":"Yet concern about disinformation is at a record 74 %. Less interest but more worry: a paradox you can build a whole answer on.",
+  "say":{"t":"Cada vez {0} jóvenes se interesan por las noticias, {1} la desinformación preocupa más que nunca.","bank":["menos","más","y eso que","para que"],"ans":["menos","y eso que"],"why":"**y eso que** = and that's even though: very natural in speech, and it takes the indicative."}}]
+};
+</script>
+<script>window.BBA_KIT = {check:false, save:false, enter:false, core:false, parts:false};</script>
+<script src="bba-kit-es.js" defer></script>
+<script src="bba-games.js" defer></script>
+<script src="bba-send-strip.js" defer></script>
+</body>
+</html>

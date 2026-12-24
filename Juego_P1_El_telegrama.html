@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juego · El telegrama — A-Level Spanish</title>
+<meta name="description" content="A-Level Spanish, Paper 1 training: a game. In the days of the telegram, every word cost money. Cut a text to the bone without losing its meaning. That is the summary skill of Paper 1, and it is oddly satisfying.">
+<link rel="stylesheet" href="bba-games.css">
+<link rel="stylesheet" href="bba-mobile.css">
+</head>
+<body>
+<main class="g"></main>
+<!-- THE CONTENT OF THIS GAME. Edit sentences, answers and explanations here; the engine is in bba-games.js.
+     **bold** makes bold, {{word|explanation}} adds a gloss on hover. -->
+<script>
+window.GAME = {
+ lang:"es", engine:"telegram", section:"P1L", sectionName:"Paper 1 training", color:"#7A5A12", tint:"#F7EFD9",
+ title:"El telegrama",
+ lead:"In the days of the telegram, every word cost money. Cut a text to the bone without losing its meaning. That is the summary skill of Paper 1, and it is oddly satisfying.",
+ meta:"Paper 1 · summary and gist · 5 messages · about 12 min",
+ how:["Tap a group of words to cut it. Tap again to bring it back.","If you cut something essential, your reader misunderstands, and you will see how.","Then replace a long phrase with a single word."],
+ rounds:[
+ {title:"En la oficina", keys:["la reunión del lunes","es en línea","a las diez","hay huelga de trenes"], look:"politeness, asides, and what the reader already knows.",
+  ch:[["Estimado compañero:"],["te escribo para decirte que"],["la reunión",1,"something is happening on Monday. But what?"],["del lunes,",1,"the meeting is today."],["que iba a celebrarse en la oficina,"],["será"],["finalmente"],["en línea",1,"I must travel to the office."],["a las diez,",1,"I can log on whenever I like."],["porque,"],["como seguramente ya sabes,"],["hay huelga",1,"there are trains, so I will take one."],["de trenes.",1,"it is the office staff who are on strike."]],
+  press:{t:"como seguramente ya sabes",o:[{t:"obviamente",ok:1,why:"One adverb for four words."},{t:"desgraciadamente",why:"That means «unfortunately»: a feeling, not something already known."},{t:"de repente",why:"That means «suddenly»."}]}},
+ {title:"El concierto aplazado", keys:["el concierto del sábado","aplazado a junio","por la tormenta","las entradas siguen siendo válidas"], look:"the formal opening, and every «que» clause.",
+  ch:[["Lamentamos comunicarles que"],["el concierto",1,"the shop is closing until June."],["tan esperado"],["del sábado,",1,"all the concerts are postponed."],["previsto desde hace más de seis meses,"],["se aplaza",1,"the concert goes ahead."],["al mes de junio",1,"no new date: I shall ask for my money back."],["a causa de"],["la tormenta.",1,"the singer must be ill."],["Las entradas",1,"what is still valid?"],["que ustedes ya han comprado"],["siguen siendo válidas,",1,"I need to buy new tickets."],["por supuesto,"],["para la nueva fecha."]],
+  press:{t:"Lamentamos comunicarles que",o:[{t:"desgraciadamente",ok:1,why:"The regret, in a single adverb."},{t:"afortunadamente",why:"That is «fortunately»."},{t:"especialmente",why:"That means «in particular»."}]}},
+ {title:"La vivienda", keys:["en el centro de Madrid o Barcelona","alquilar cuesta tres cuartos del sueldo medio","muchos jóvenes comparten piso"], look:"comments, comparisons and anything the reader can guess.",
+  ch:[["Según se comenta a menudo en la prensa,"],["en el centro",1,"every village has this problem."],["de Madrid o de Barcelona,",1,"which centre? The centre of the country?"],["alquilar",1,"it is about buying."],["un piso pequeño"],["cuesta",1,"it used to cost that."],["hoy en día"],["tres cuartos",1,"it costs a whole salary."],["del sueldo medio,",1,"three quarters of what?"],["lo cual resulta preocupante,"],["y"],["por eso,"],["muchos jóvenes",1,"tourists do this."],["que ya trabajan"],["en lugar de vivir solos,"],["comparten piso.",1,"they live alone, or with their parents."]],
+  press:{t:"en lugar de vivir solos",o:[{t:"acompañados",ok:1,why:"The opposite of «solos» says the same thing as the negative: a useful trick in summaries."},{t:"independientes",why:"They have less independence, not more."},{t:"aislados",why:"«aislado» = cut off from others."}]}},
+ {title:"Mensaje del maquis, 1944", keys:["dos compañeros heridos","en la cueva junto al río","necesitamos un médico el jueves por la noche","la carretera está vigilada"], look:"politeness and description. In 1944, a long message was a dangerous message.",
+  ch:[["Queremos comunicaros que"],["dos compañeros",1,"someone is hurt, but who, and how many?"],["jóvenes y valientes"],["están heridos",1,"your friends are fine."],["en la cueva",1,"they are in the river."],["que ya conocéis,"],["junto al río.",1,"which cave? There are dozens."],["Mandad",1,"a doctor is already here."],["si es posible"],["un médico",1,"send what? Food?"],["el jueves por la noche,",1,"tonight?"],["cuando no haya luna."],["Atención:"],["la carretera",1,"the cave is being watched."],["está vigilada.",1,"take the road."]],
+  press:{t:"jóvenes y valientes",o:[{t:"héroes",ok:1,why:"A noun can swallow two adjectives. Here it also shows the writer's opinion."},{t:"traidores",why:"«traidor» = traitor."},{t:"ancianos",why:"«anciano» = elderly."}]}},
+ {title:"De la ley a la ley", keys:["Suárez legalizó el PCE en abril de 1977","sin avisar al ejército","dos meses antes de las elecciones"], look:"titles, comments and anything said twice.",
+  ch:[["El presidente"],["del Gobierno,"],["Adolfo Suárez,",1,"the King did it."],["un político joven y ambicioso,"],["legalizó",1,"the party was banned."],["por fin"],["el Partido Comunista",1,"all the parties were legalised that day."],["en abril de 1977,",1,"it was done under Franco."],["en plenas vacaciones de Semana Santa,"],["sin avisar al ejército,",1,"the army had agreed."],["dos meses antes",1,"the elections had already taken place."],["de las primeras elecciones",1,"two months before what?"],["realmente libres."]],
+  press:{t:"en plenas vacaciones de Semana Santa",o:[{t:"discretamente",ok:1,why:"Sometimes the best summary gives the **reason** for a detail: he chose a day when nobody was looking."},{t:"violentamente",why:"Nothing violent happened."},{t:"tardíamente",why:"«tardíamente» = late. That is another debate."}]}}],
+ defi:{task:"Take the first paragraph of any article you have read this week. Write it as a telegram: 20 words at most, every key idea in it.", start:"Drop «que…» clauses and adjectives. Use one general verb for several. Keep numbers and dates.", ideas:[["20 words at most","^\\s*(\\S+\\s*){1,20}$"],["at least 8 words","(\\S+ +){7}"]],
+  model:"Concierto sábado aplazado a junio, tormenta. Entradas válidas nueva fecha."},
+ src:[["Texts 3 and 5 rework facts from «La crisis de la vivienda» and «La Transición — de la ley a las urnas» on this site. The other three were written for this game.",""]]
+};
+</script>
+<script>window.BBA_KIT = {check:false, save:false, enter:false, core:false, parts:false};</script>
+<script src="bba-kit-es.js" defer></script>
+<script src="bba-games.js" defer></script>
+<script src="bba-send-strip.js" defer></script>
+</body>
+</html>

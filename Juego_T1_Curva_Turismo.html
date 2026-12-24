@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juego · La curva del turismo — A-Level Spanish</title>
+<meta name="description" content="A-Level Spanish, Theme 1: a game. The figures are hidden. The sentence tells you everything: draw the graph it describes, then watch the real one appear.">
+<link rel="stylesheet" href="bba-games.css">
+<link rel="stylesheet" href="bba-mobile.css">
+</head>
+<body>
+<main class="g"></main>
+<!-- THE CONTENT OF THIS GAME. Edit sentences, answers and explanations here; the engine is in bba-games.js.
+     **bold** makes bold, {{word|explanation}} adds a gloss on hover. -->
+<script>
+window.GAME = {
+ "lang": "es",
+ "engine": "curve",
+ "section": "T1",
+ "sectionName": "Theme 1",
+ "color": "#8A2B2B",
+ "tint": "#FAEDEA",
+ "title": "La curva del turismo",
+ "lead": "The figures are hidden. The sentence tells you everything: draw the graph it describes, then watch the real one appear.",
+ "meta": "Theme 1 · tourism · 4 graphs · about 10 min · trains you to describe a trend in Paper 3",
+ "how": [
+  "Read the sentence. The red dot is where the curve starts.",
+  "Draw from left to right with a finger or the mouse. You can also tap point by point.",
+  "If part of the curve does not match the words, it turns pink: read that part again and redraw it.",
+  "Then describe the graph yourself with words from the bank."
+ ],
+ "defi": {
+  "task": "Choose one of the four graphs. In two or three sentences, describe the trend and say what it shows about tourism in Spain.",
+  "start": "«El gráfico muestra que…», «Tras…, …», «Esto se debe a…»",
+  "ideas": [
+   [
+    "a trend verb (aumentar, caer, mantenerse…)",
+    "aument|cay|cae|cai|hund|supera|baj|sub|mantien|manten|dispar|desplom|repunt|redujo|reduc|recuper|descend|crec|pasa|paso|multiplic|duplic|disminu|triplic|estanc"
+   ],
+   [
+    "a date or a figure",
+    "\\d"
+   ],
+   [
+    "a cause or an explanation",
+    "debe a|debido|gracias a|porque|ya que|a causa|por culpa|reforma|crisis|puesto que|ley|provoc"
+   ]
+  ],
+  "model": "El alquiler se duplicó en La Merced entre 2016 y 2024, mientras que en los barrios con pocos pisos turísticos casi no subió. Esto muestra que el turismo puede expulsar a los vecinos, aunque algunos economistas dicen que el problema se debe a la falta de viviendas nuevas."
+ },
+ "src": [
+  [
+   "Turistas en 1950, 1960 y 1965 (the figures in the Unit 3 cuaderno)",
+   ""
+  ],
+  [
+   "INE, FRONTUR diciembre de 2025",
+   "https://ine.es/dyngs/Prensa/FRONTUR1225.pdf"
+  ],
+  [
+   "elDiario.es, pisos turísticos y alquiler en Málaga (enero de 2025)",
+   "https://www.eldiario.es/andalucia/malaga/estudio-concluye-alquiler-sube-33-ciudades-malaga-sevilla-pisos-turisticos-son-10-total_1_11941284.html"
+  ]
+ ],
+ "rounds": [
+ {"title":"El milagro turístico","unit":"millones de turistas","x":[1950,1965],"y":[0,14],"xt":[1950,1955,1960,1965],"yt":[0,2,4,6,8,10,12,14],
+  "text":"En 1950, España **apenas recibía** turistas extranjeros: **ni medio millón**. En los años cincuenta, su número **creció** hasta pasar de **los cuatro millones**. Pero en 1959 el Gobierno {{devaluó la peseta|made the peseta cheaper}}, y el turismo **se disparó**: en los cinco años siguientes a 1960 **se multiplicó por más de dos**.",
+  "real":[[1950,0.43],[1960,4.3],[1965,11.1]],"lab":[1950,1960,1965],"below":[],"key":"starts near zero, about 4 million in 1960, then much steeper to 11 million in 1965",
+  "rules":[{"a":1950,"b":1960,"dir":"up","min":0.12,"m":"«creció»: a rise in the fifties, but not the steep part yet."},{"a":1960,"at":4.3,"tol":2,"m":"«los cuatro millones»: check the height in 1960."},{"a":1960,"b":1965,"dir":"up","min":0.3,"m":"«se disparó»: much steeper after 1960."},{"a":1965,"at":11.1,"tol":2.2,"m":"«más de dos» times the height of 1960."}],
+  "note":"The dictatorship opened the beaches, not the ballot boxes. Tourism brought money and new ideas: a bridge between Theme 1 and Theme 4.",
+  "say":{"t":"{0} la devaluación de la peseta, España {1} en un destino barato.","bank":["Gracias a","A pesar de","se convirtió","se volvió"],"ans":["Gracias a","se convirtió"],"why":"**convertirse en** + noun; **volverse** + adjective. The word «en» in the sentence tells you which one fits."}},
+ {"title":"El turismo cae y vuelve","unit":"millones de turistas","x":[2019,2025],"y":[0,110],"xt":[2019,2020,2021,2022,2023,2024,2025],"yt":[0,20,40,60,80,100],
+  "text":"En 2020, la llegada de turistas **se desplomó**: España recibió **menos de la cuarta parte** que el año anterior. En 2021 empezó una recuperación {{tímida|timid, slow}}, que **se aceleró en 2022**. En 2024 ya se había **superado** el nivel de 2019, y 2025 marcó **un nuevo récord**.",
+  "real":[[2019,83.5],[2020,18.9],[2021,31.2],[2022,71.7],[2023,85.2],[2024,93.8],[2025,96.8]],"lab":[2019,2020,2022,2025],"below":[2020],"key":"collapses in 2020, slow start in 2021, steep rise in 2022, above 2019 by 2024, record in 2025",
+  "rules":[{"a":2019,"b":2020,"dir":"down","min":0.4,"m":"«se desplomó»: a dramatic drop in 2020."},{"a":2020,"at":19,"tol":12,"m":"«menos de la cuarta parte»: check how low 2020 is."},{"a":2020,"b":2021,"dir":"up","min":0.03,"m":"«una recuperación tímida»: a small rise in 2021."},{"a":2021,"b":2022,"dir":"up","min":0.18,"m":"«se aceleró en 2022»: the climb is much steeper here."},{"a":2019,"b":2024,"dir":"up","min":0.02,"m":"«superado el nivel de 2019»: 2024 must be higher than the red dot."},{"a":2024,"b":2025,"dir":"up","min":0.005,"m":"«un nuevo récord»: 2025 is the highest point."}],
+  "note":"In a debate, the same graph serves both sides: proof of recovery, or proof that there are too many visitors.",
+  "say":{"t":"Tras {0} de 2020, el turismo no solo se recuperó, sino que {1} todos los récords.","bank":["el desplome","el auge","batió","cayó"],"ans":["el desplome","batió"],"why":"«batir un récord» = to break a record. «no solo…, sino que» + verb is a structure that lifts any essay."}},
+ {"title":"Málaga y los pisos turísticos","unit":"pisos turísticos en Málaga","x":[2016,2023],"y":[0,12000],"xt":[2016,2017,2018,2019,2020,2021,2022,2023],"yt":[0,3000,6000,9000,12000],
+  "text":"En 2016, en Málaga **no había ni ochocientos** pisos turísticos. Siete años después, la cifra **se había multiplicado por trece**: ya **superaba los diez mil**.",
+  "real":[[2016,800],[2023,10400]],"lab":[2016,2023],"below":[],"key":"climbs from almost nothing to over 10,000",
+  "rules":[{"a":2016,"b":2020,"dir":"up","min":0.08,"m":"«se había multiplicado»: the curve climbs."},{"a":2020,"b":2023,"dir":"up","min":0.1,"m":"«se había multiplicado»: it keeps climbing."},{"a":2023,"at":10400,"tol":1500,"m":"«superaba los diez mil»: check where the curve ends."}],
+  "note":"The green line joins the two published figures. For owners it is often more profitable to let to tourists than to a neighbour.",
+  "say":{"t":"El número de pisos turísticos {0}, {1} a los vecinos les cuesta encontrar vivienda.","bank":["se ha disparado","se ha estancado","de modo que","a pesar de que"],"ans":["se ha disparado","de modo que"],"why":"**de modo que** + indicative introduces a result. **costar** works like «gustar»: a los vecinos **les cuesta**."}},
+ {"title":"Alquilar en La Merced","unit":"euros por metro cuadrado","x":[2016,2024],"y":[0,25],"xt":[2016,2018,2020,2022,2024],"yt":[0,5,10,15,20,25],
+  "text":"La Merced es un barrio del centro de Málaga lleno de pisos turísticos. En 2016, el alquiler costaba **menos de 9 euros** el metro cuadrado. Ocho años después, el precio **se había duplicado con creces**.",
+  "real":[[2016,8.8],[2024,18]],"lab":[2016,2024],"below":[],"key":"more than doubles, from under 9 to 18 euros",
+  "rules":[{"a":2016,"b":2020,"dir":"up","min":0.05,"m":"«se había duplicado»: the rent goes up."},{"a":2020,"b":2024,"dir":"up","min":0.05,"m":"«se había duplicado»: it keeps going up."},{"a":2024,"at":18.4,"tol":2.8,"m":"«con creces»: a little more than double the red dot."}],
+  "note":"In the north of the city, with very few tourist flats, rent only rose from 10.4 to 11.4 euros. A comparison like this is much stronger than one figure.",
+  "say":{"t":"En La Merced el alquiler {0}, {1} en los barrios del norte apenas ha subido.","bank":["se ha duplicado","se ha reducido a la mitad","mientras que","ya que"],"ans":["se ha duplicado","mientras que"],"why":"**mientras que** contrasts two places or groups. **apenas** = hardly: it makes the verb almost negative."}}]
+};
+</script>
+<script>window.BBA_KIT = {check:false, save:false, enter:false, core:false, parts:false};</script>
+<script src="bba-kit-es.js" defer></script>
+<script src="bba-games.js" defer></script>
+<script src="bba-send-strip.js" defer></script>
+</body>
+</html>

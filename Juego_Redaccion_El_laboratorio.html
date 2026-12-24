@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juego · El laboratorio de la frase — A-Level Spanish</title>
+<meta name="description" content="A-Level Spanish, Essay writing and analytical verbs: a game. The same idea can be worth two marks or five. Move the faders and watch an ordinary sentence turn into analysis, one piece at a time.">
+<link rel="stylesheet" href="bba-games.css">
+<link rel="stylesheet" href="bba-mobile.css">
+</head>
+<body>
+<main class="g"></main>
+<!-- THE CONTENT OF THIS GAME. Edit sentences, answers and explanations here; the engine is in bba-games.js.
+     **bold** makes bold, {{word|explanation}} adds a gloss on hover. -->
+<script>
+(function(){
+var AX=[{n:"Verbo",no:"**The verb is not strong enough, or not precise enough.** Is the writer telling, showing or interpreting?"},{n:"Matiz",no:"**The degree of nuance is not right.** Is this a certainty, a careful claim or an exaggeration?"},{n:"Alcance",no:"**The scope is not right.** Should the sentence stop at the plot, name the technique, or reach the meaning?"}];
+window.GAME = {
+ lang:"es", engine:"mixer", goLabel:"¡Listo!", briefLabel:"Your brief:", tapHint:"Which words carry the argument?", section:"S3", sectionName:"Essay writing and analytical verbs", color:"#1F6F78", tint:"#E8F4F5",
+ title:"El laboratorio de la frase",
+ lead:"The same idea can be worth two marks or five. Move the faders and watch an ordinary sentence turn into analysis, one piece at a time.",
+ meta:"Essay writing · Volver and La casa de Bernarda Alba · 5 sentences · about 12 min · trains the critical style of Paper 2",
+ how:["The faders have no labels and change places every time. Move one and read what changes.","Set all three to what the examiner is asking for, then press ¡Listo!","Afterwards, tap the words that earn the marks."],
+ rounds:[
+ {title:"El color rojo", axes:AX, target:[2,1,2], start:[0,0,0], brief:"The examiner wants: a verb of **interpretation**, a **careful** claim, and the **meaning**, not only the image.",
+  seg:["El color rojo ",[1,"siempre ","a menudo ","tal vez "],[0,"aparece","se ve","simboliza"]," ",[2,"en la cocina de Raimunda.","en numerosos planos de la película.","la pasión y la violencia que marcan a los personajes."]],
+  why:"«simboliza» needs a meaning after it, not a place. «a menudo» protects you: with «siempre», one blue shot is enough to prove you wrong.",
+  tap:{q:"Tap the verb that turns description into analysis.",hit:[2],hint:"Which verb gives a meaning?",why:"Others to keep: **evoca, refleja, sugiere, encarna**."}},
+ {title:"El calor", axes:AX, target:[2,1,2], start:[2,0,0], brief:"The examiner wants: a verb of **interpretation**, a **careful** claim, and the **effect** on the whole play.",
+  seg:["El calor del acto II ",[1,"sin ninguna duda ","en gran medida ","quizás "],[0,"está","se menciona","intensifica"]," ",[2,"en la habitación de las hijas.","en las acotaciones de Lorca.","la tensión sexual que acabará en tragedia."]],
+  why:"«en gran medida» (to a large extent) is confident and careful at once. «intensifica» says what the heat **does**.",
+  tap:{q:"Tap the words that make the claim careful without making it weak.",hit:[1],hint:"To a large extent…",why:"Others to keep: **en cierto modo, hasta cierto punto, en buena parte**."}},
+ {title:"La canción", axes:AX, target:[1,0,1], start:[0,1,0], brief:"First half of a paragraph. The examiner wants: a neutral verb that **presents**, a plain **fact**, and the **film technique**.",
+  seg:["En esta escena, ",[1,"","probablemente ","quizá "],[0,"Almodóvar pone","Almodóvar utiliza","Almodóvar denuncia"]," ",[2,"una canción muy bonita.","un primer plano del rostro de Raimunda.","el dolor que ella nunca ha podido contar."]],
+  why:"A paragraph needs its evidence before its interpretation. Here you state what is on the screen, so no «quizá» and no big claims yet.",
+  tap:{q:"Tap the technical term.",hit:[4],hint:"The camera is very close.",why:"«un primer plano» = a close-up. Others: **un plano cenital, un travelling, la banda sonora**."}},
+ {title:"La verde rebeldía", axes:AX, target:[2,0,2], start:[1,2,0], brief:"Your conclusion. The examiner wants: a verb of **interpretation**, full **conviction**, and the **meaning** of the play.",
+  seg:["El vestido verde de Adela ",[1,"","de algún modo ","quizás "],[0,"es","muestra","encarna"]," ",[2,"nuevo y muy bonito.","un contraste con el negro de las demás.","el deseo de libertad que la casa condena."]],
+  why:"You have proved it, so say it: no «quizás» in a conclusion. «encarnar» = to embody, for a person or an object that carries an idea.",
+  tap:{q:"Tap the words that go from the object to the idea.",hit:[4],hint:"What does the dress stand for?",why:"From a dress to a theme in six words: that is a conclusion."}},
+ {title:"El silencio", axes:AX, target:[2,1,2], start:[0,2,1], brief:"The examiner wants: a verb that **questions**, a **careful** claim, and a link to the **Spain of the time**.",
+  seg:["Con el silencio que impone Bernarda, Lorca ",[1,"evidentemente ","en cierto modo ","a lo mejor "],[0,"cuenta","presenta","cuestiona"]," ",[2,"la vida de una familia de pueblo.","el poder absoluto de una madre.","el autoritarismo de toda una sociedad."]],
+  why:"«a lo mejor» is for conversation; «en cierto modo» is for essays. And the family becomes an image of a whole country.",
+  tap:{q:"Tap the verb that means «challenges, calls into question».",hit:[2],hint:"It looks like «question».",why:"**cuestionar** is what writers do to society. To ask a question is **hacer una pregunta**."}}],
+ defi:{task:"Take this weak sentence and put it through your own laboratory: «Las mujeres se ayudan en la película.» Improve the verb, the nuance and the meaning.", start:"Verbs: **refleja, subraya, reivindica**. Nuance: **en gran medida, hasta cierto punto**. Meaning: **la solidaridad, la ausencia de los hombres**", ideas:[["a verb of analysis","reflej|subray|reivindic|simboliz|encarn|muestr|denunci|suger|sugier|cuestion|revel"],["a careful phrase","en gran medida|hasta cierto punto|en cierto modo|en buena parte|a menudo"],["an idea, not only the plot","solidari|libertad|ausencia|patriarc|independ|superviv|fuerza"]],
+  model:"La ayuda constante entre vecinas reivindica, en gran medida, una solidaridad femenina que sustituye a unos hombres ausentes o violentos."}
+};
+})();
+</script>
+<script>window.BBA_KIT = {check:false, save:false, enter:false, core:false, parts:false};</script>
+<script src="bba-kit-es.js" defer></script>
+<script src="bba-games.js" defer></script>
+<script src="bba-send-strip.js" defer></script>
+</body>
+</html>

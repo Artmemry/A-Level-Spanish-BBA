@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juego · El rumor — A-Level Spanish</title>
+<meta name="description" content="A-Level Spanish, Theme 3: a game. A true sentence is passed from phone to phone. By the end of the street, it is false. Find the exact word where the truth broke, and repair it before it spreads.">
+<link rel="stylesheet" href="bba-games.css">
+<link rel="stylesheet" href="bba-mobile.css">
+</head>
+<body>
+<main class="g"></main>
+<!-- THE CONTENT OF THIS GAME. Edit sentences, answers and explanations here; the engine is in bba-games.js.
+     **bold** makes bold, {{word|explanation}} adds a gloss on hover. -->
+<script>
+window.GAME = {
+ lang:"es", engine:"rumour", section:"T3", sectionName:"Theme 3", color:"#B3452C", tint:"#FCEEE9",
+ title:"El rumor",
+ lead:"A true sentence is passed from phone to phone. By the end of the street, it is false. Find the exact word where the truth broke, and repair it before it spreads.",
+ meta:"Theme 3 · immigration, work, housing · 6 rumours · about 14 min · trains the close reading Paper 1 rewards",
+ how:["Read the source first: it is the only truth here.","Phones may use other words and still be right. Hunt for the change of **meaning**, not the change of words.","Tap the words where it breaks, then choose the correction."],
+ rounds:[
+ {title:"Los empleos nuevos", src:"Entre 2019 y 2025, **dos de cada tres nuevos empleos** fueron ocupados por personas nacidas fuera de España.",
+  chain:["Entre 2019 y 2025, ((alrededor del 66 %|Two out of three is about 66 %.)) de los nuevos empleos fueron para personas nacidas ((en el extranjero|«fuera de España» = «en el extranjero».)).","((La mayoría|66 % is a majority.)) de los puestos de trabajo ((creados|«creados» = new. The key idea is still here.)) desde 2019 los han ocupado personas nacidas en el extranjero.","La mayoría de [[los empleos de España]] los ocupan personas nacidas en el extranjero.","¡Los extranjeros se han quedado con todo el trabajo!"],
+  why:"The source is about **new** jobs. One missing adjective turns a figure about growth into a figure about the whole country.",
+  fixed:"La mayoría de **los empleos creados desde 2019** los han ocupado personas nacidas en el extranjero.",
+  fix:[{t:"**los empleos creados** desde 2019",ok:1,why:"«creados» is all it takes: new jobs, not all jobs."},{t:"**los peores empleos** de España",why:"The source says nothing about the quality of the jobs."},{t:"**los empleos públicos** de España",why:"Public jobs are not mentioned."}]},
+ {title:"La media y el mínimo", src:"El 80 % de los asalariados extranjeros percibe un salario **inferior a la media nacional**.",
+  chain:["((Ocho de cada diez|80 % = 8 out of 10.)) asalariados extranjeros ((cobran|«percibir un salario» = «cobrar».)) menos que la media.","La gran mayoría de los asalariados extranjeros gana menos que ((el sueldo medio|«la media» and «el sueldo medio»: the same thing.)).","La gran mayoría de los asalariados extranjeros gana menos que [[el salario mínimo]].","¡A los extranjeros los contratan casi gratis!"],
+  why:"«medio» and «mínimo» look alike and are miles apart. Below the average is common; below the minimum wage is illegal.",
+  fixed:"La gran mayoría de los asalariados extranjeros gana menos que **el salario medio**.",
+  fix:[{t:"menos que **el salario medio**",ok:1,why:"«el salario medio» = the average wage. «el salario mínimo» = the legal minimum."},{t:"menos que **el salario mínimo legal**",why:"«mínimo» is the word that broke the message."},{t:"**más** que el salario medio",why:"That is the reverse."}]},
+ {title:"La madre y el bebé", src:"En 2024, el 25,6 % de los nacimientos en España fueron de **madre con nacionalidad extranjera**.",
+  chain:["En 2024, ((uno de cada cuatro|25.6 % is about one in four.)) nacimientos en España fue de madre extranjera.","((Una cuarta parte|«uno de cada cuatro» = «una cuarta parte».)) de los bebés nacidos en España en 2024 ((tiene madre extranjera|Still about the mother: correct.)).","Una cuarta parte de los bebés nacidos en España [[es extranjera]].","¡En España ya casi no nacen españoles!"],
+  why:"The figure is about the **mother's** nationality. The baby may be Spanish, for example through the father.",
+  fixed:"Una cuarta parte de los bebés nacidos en España **tiene madre extranjera**.",
+  fix:[{t:"**tiene madre extranjera**",ok:1,why:"Always ask who the figure is about."},{t:"**no tiene nacionalidad española**",why:"The figure is about the mothers, not about the babies."},{t:"**vive en el extranjero**",why:"They were born in Spain. Where they live is not mentioned."}]},
+ {title:"Las viviendas que faltan", src:"Según el Banco de España, entre 2021 y 2025 el país aprobó **unas 750.000 viviendas menos de las que necesitaba**.",
+  chain:["Entre 2021 y 2025, España ((necesitaba|The same comparison, seen from the other side.)) unas 750.000 viviendas ((más|«necesitaba más de las que aprobó» = «aprobó menos de las que necesitaba».)) de las que aprobó.","A España le ((faltan|«faltar» = to be missing. A good summary.)) unas 750.000 viviendas, según el Banco de España.","Entre 2021 y 2025, España [[solo aprobó]] 750.000 viviendas.","¡En España ya no se construye nada!"],
+  why:"750,000 is what is **missing**, not what was approved. «menos de las que necesitaba» is a comparison, and the comparison has gone.",
+  fixed:"Entre 2021 y 2025, España **aprobó 750.000 viviendas menos** de las que necesitaba.",
+  fix:[{t:"aprobó 750.000 viviendas **menos de las que necesitaba**",ok:1,why:"«menos de **las que**»: the article agrees with viviendas. A structure worth stealing."},{t:"aprobó 750.000 viviendas **en lugar de las que necesitaba**",why:"Still the wrong figure: 750,000 is what is **missing**."},{t:"**derribó** 750.000 viviendas",why:"«derribar» = to knock down."}]},
+ {title:"Demasiada formación", src:"Muchos inmigrantes trabajan en empleos **por debajo de su nivel formativo**.",
+  chain:["Muchos inmigrantes están ((sobrecualificados|«sobrecualificado» = overqualified. Exactly the same idea.)) para el trabajo que tienen.","Muchos inmigrantes tienen ((más formación de la que exige|More training than required: the same idea, seen from the other side.)) su trabajo.","Muchos inmigrantes [[no tienen la formación]] que exige su trabajo.","¡Los inmigrantes no están preparados para trabajar!"],
+  why:"The source says too **much** training for the job. The rumour says too **little**. The problem has moved from the job to the person.",
+  fixed:"Muchos inmigrantes **tienen más formación** de la que exige su trabajo.",
+  fix:[{t:"**tienen más formación** de la que exige su trabajo",ok:1,why:"«más… de la que» + verb: more than. Not «más que» before a clause."},{t:"**tienen menos formación** de la que exige su trabajo",why:"That is the reverse: their level is above the job, not below."},{t:"**olvidan la formación** que exige su trabajo",why:"Nothing in the source says so."}]},
+ {title:"La primera preocupación", src:"Según el CIS, la vivienda es hoy **la primera preocupación** de los votantes.",
+  chain:["((De acuerdo con|«según» = «de acuerdo con».)) el CIS, a los votantes les preocupa ((sobre todo|«sobre todo» = above all. Correct.)) la vivienda.","La vivienda ((encabeza|«encabezar» = to be at the top of.)) la lista de preocupaciones de los votantes.","La vivienda es [[la única]] preocupación de los votantes.","¡A nadie le importa nada más que la vivienda!"],
+  why:"First on the list means there **is** a list. «la única» wipes out all the rest.",
+  fixed:"La vivienda es **la principal** preocupación de los votantes.",
+  fix:[{t:"**la principal** preocupación",ok:1,why:"«la principal» = the main one. The others still exist."},{t:"**la última** preocupación",why:"«la última» = the last."},{t:"**una antigua** preocupación",why:"«antigua» before the noun = former. The source says «hoy»."}]}],
+ defi:{task:"Now you write the correction. A friend posts: «En España, los inmigrantes ocupan todos los empleos.» In two sentences, say what is true, what is false, and why the difference matters.", start:"«No es cierto que… (+ subjuntivo)», «Lo que dicen los datos es que…», «No es lo mismo… que…»", ideas:[["no es cierto que + subjunctive","no es (cierto|verdad) que"],["new jobs, not all jobs","nuevos|creados|desde 2019"],["a contrast (sino, pero, sin embargo…)","sino|pero|sin embargo|en cambio|no es lo mismo"]],
+  model:"No es cierto que los inmigrantes ocupen todos los empleos: lo que dicen los datos es que dos de cada tres empleos creados desde 2019 han sido para personas nacidas fuera. No es lo mismo hablar de los empleos nuevos que de todos los empleos."},
+ src:[["INE, nacimientos en 2024","https://ine.es/dyngs/Prensa/MNP2024.htm"],["Rumours 1, 2 and 5: facts from «Inmigración y economía» on this site","spanish-migration-exercise.html"],["Rumours 4 and 6: facts from «La crisis de la vivienda» on this site","unidad8-crisis-vivienda-espana.html"]]
+};
+</script>
+<script>window.BBA_KIT = {check:false, save:false, enter:false, core:false, parts:false};</script>
+<script src="bba-kit-es.js" defer></script>
+<script src="bba-games.js" defer></script>
+<script src="bba-send-strip.js" defer></script>
+</body>
+</html>

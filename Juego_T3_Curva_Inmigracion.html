@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juego · La curva de la inmigración — A-Level Spanish</title>
+<meta name="description" content="A-Level Spanish, Theme 3: a game. The figures are hidden. The sentence tells you everything: draw the graph it describes, then watch the real one appear.">
+<link rel="stylesheet" href="bba-games.css">
+<link rel="stylesheet" href="bba-mobile.css">
+</head>
+<body>
+<main class="g"></main>
+<!-- THE CONTENT OF THIS GAME. Edit sentences, answers and explanations here; the engine is in bba-games.js.
+     **bold** makes bold, {{word|explanation}} adds a gloss on hover. -->
+<script>
+window.GAME = {
+ "lang": "es",
+ "engine": "curve",
+ "section": "T3",
+ "sectionName": "Theme 3",
+ "color": "#B3452C",
+ "tint": "#FCEEE9",
+ "title": "La curva de la inmigración",
+ "lead": "The figures are hidden. The sentence tells you everything: draw the graph it describes, then watch the real one appear.",
+ "meta": "Theme 3 · immigration · 3 graphs · about 8 min · trains you to describe a trend in Paper 3",
+ "how": [
+  "Read the sentence. The red dot is where the curve starts.",
+  "Draw from left to right with a finger or the mouse. You can also tap point by point.",
+  "If part of the curve does not match the words, it turns pink: read that part again and redraw it.",
+  "Then describe the graph yourself with words from the bank."
+ ],
+ "defi": {
+  "task": "Choose one of the three graphs. In two or three sentences, describe the trend and say what it shows about immigration in Spain.",
+  "start": "«El gráfico muestra que…», «Tras…, …», «Esto se debe a…»",
+  "ideas": [
+   [
+    "a trend verb (aumentar, caer, mantenerse…)",
+    "aument|cay|cae|cai|hund|supera|baj|sub|mantien|manten|dispar|desplom|repunt|redujo|reduc|recuper|descend|crec|pasa|paso|multiplic|duplic|disminu|triplic|estanc"
+   ],
+   [
+    "a date or a figure",
+    "\\d"
+   ],
+   [
+    "a cause or an explanation",
+    "debe a|debido|gracias a|porque|ya que|a causa|por culpa|reforma|crisis|puesto que|ley|provoc"
+   ]
+  ],
+  "model": "Entre 1998 y 2008 la proporción de extranjeros se multiplicó por siete, porque la economía crecía y necesitaba mano de obra. En solo diez años España pasó de ser un país de emigrantes a ser un país de acogida."
+ },
+ "src": [
+  [
+   "INE, población extranjera en 1998 y 2008 (the reading text of lesson 7.2)",
+   ""
+  ],
+  [
+   "Ministerio del Interior, balances anuales de inmigración irregular 2018-2025 (the graph in the Unit 8 lesson)",
+   ""
+  ],
+  [
+   "La Moncloa, inmigración irregular en 2022",
+   "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/interior/Paginas/2023/030123-datos-inmigracion-irregular.aspx"
+  ],
+  [
+   "La Moncloa, afiliados extranjeros a finales de 2025",
+   "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/inclusion/Paginas/2026/160126-balance-anual-afiliados-extranjeros.aspx"
+  ]
+ ],
+ "rounds": [
+ {"title":"Diez años que lo cambiaron todo","unit":"% de extranjeros","x":[1998,2008],"y":[0,15],"xt":[1998,2000,2002,2004,2006,2008],"yt":[0,3,6,9,12,15],
+  "text":"En 1998, los extranjeros **no llegaban al 2 %** de la población. En solo una década, su peso **se multiplicó por siete**: en 2008 ya eran **más de uno de cada diez** habitantes.",
+  "real":[[1998,1.6],[2008,11.4]],"lab":[1998,2008],"below":[],"key":"rises steeply from under 2 % to over 11 %",
+  "rules":[{"a":1998,"b":2003,"dir":"up","min":0.12,"m":"«se multiplicó por siete»: a clear climb."},{"a":2003,"b":2008,"dir":"up","min":0.12,"m":"«se multiplicó por siete»: it keeps climbing."},{"a":2008,"at":11.4,"tol":1.8,"m":"«más de uno de cada diez»: a little above 10 %."}],
+  "note":"637,085 people became 5,268,762. In the same years Spain created hundreds of thousands of jobs, many of them taken by new arrivals.",
+  "say":{"t":"En diez años, España {0} ser un país de emigrantes {1} ser un país de acogida.","bank":["dejó de","volvió a","para","por"],"ans":["dejó de","para"],"why":"**dejar de** + infinitive = to stop doing. **para** + infinitive here means «and became»: it links a before and an after."}},
+ {"title":"Llegadas irregulares","unit":"miles de personas al año","x":[2018,2025],"y":[0,80],"xt":[2018,2019,2020,2021,2022,2023,2024,2025],"yt":[0,20,40,60,80],
+  "text":"En 2018 se registró **un récord** de llegadas irregulares. Al año siguiente **se redujeron a la mitad**. Hasta 2022 **oscilaron** entre treinta y algo más de cuarenta mil. En 2023 y 2024 **volvieron a dispararse**, casi hasta el récord. Y en 2025 **cayeron de nuevo**, más de un 40 %.",
+  "real":[[2018,64.3],[2019,32.5],[2020,41.9],[2021,41.9],[2022,31.2],[2023,56.9],[2024,64],[2025,36.8]],"lab":[2018,2019,2022,2024,2025],"below":[2019,2022],"key":"halves in 2019, moves between 30 and 42 thousand to 2022, back near the record in 2024, falls again in 2025",
+  "rules":[{"a":2018,"b":2019,"dir":"down","min":0.25,"m":"«se redujeron a la mitad»: a big drop in 2019."},{"a":2019,"at":32.5,"tol":9,"m":"«a la mitad»: half of the red dot."},{"a":2021,"at":40,"tol":11,"m":"«entre treinta y algo más de cuarenta mil»: stay in that band."},{"a":2022,"b":2024,"dir":"up","min":0.22,"m":"«volvieron a dispararse»: a steep rise to 2024."},{"a":2024,"at":64,"tol":8,"m":"«casi hasta el récord»: almost the height of 2018."},{"a":2024,"b":2025,"dir":"down","min":0.2,"m":"«cayeron de nuevo»: a big drop in 2025."}],
+  "note":"If you compare 2022 with 2024, arrivals double; if you compare 2018 with 2025, they almost halve. Always ask who chose the dates, and why.",
+  "say":{"t":"Las llegadas irregulares no siguen una tendencia clara: {0} de un año a otro {1} las rutas y los acuerdos.","bank":["varían mucho","aumentan siempre","según","contra"],"ans":["varían mucho","según"],"why":"**según** = depending on. Saying that there is NO clear trend is also a description, and often the most accurate one."}},
+ {"title":"Trabajadores extranjeros","unit":"millones de afiliados","x":[2021,2025],"y":[0,4],"xt":[2021,2022,2023,2024,2025],"yt":[0,1,2,3,4],
+  "text":"A finales de 2021 había en España **unos 2,3 millones** de trabajadores extranjeros {{afiliados a la Seguridad Social|registered and paying contributions}}. Desde entonces, la cifra **no ha dejado de crecer** y en 2025 **superó por primera vez los tres millones**.",
+  "real":[[2021,2.33],[2024,2.93],[2025,3.14]],"lab":[2021,2024,2025],"below":[2024],"key":"steady rise from about 2.3 to over 3 million",
+  "rules":[{"a":2021,"b":2023,"dir":"up","min":0.05,"m":"«no ha dejado de crecer»: up from the start."},{"a":2023,"b":2025,"dir":"up","min":0.05,"m":"«no ha dejado de crecer»: still rising here."},{"a":2025,"at":3.14,"tol":0.3,"m":"«superó los tres millones»: just above 3."}],
+  "note":"They are 14.1 % of all workers who pay contributions, so they help to pay for pensions: a figure for the « enriquecimiento » side of the debate.",
+  "say":{"t":"Los trabajadores extranjeros, {0} número no deja de crecer, {1} a pagar las pensiones.","bank":["cuyo","cuya","contribuyen","renuncian"],"ans":["cuyo","contribuyen"],"why":"**cuyo** (whose) agrees with what follows, **número**, not with «trabajadores». One «cuyo» used well stands out in an essay."}}]
+};
+</script>
+<script>window.BBA_KIT = {check:false, save:false, enter:false, core:false, parts:false};</script>
+<script src="bba-kit-es.js" defer></script>
+<script src="bba-games.js" defer></script>
+<script src="bba-send-strip.js" defer></script>
+</body>
+</html>

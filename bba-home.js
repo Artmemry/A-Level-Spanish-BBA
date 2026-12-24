@@ -53,6 +53,10 @@ DATA.forEach(function (T) { T.units.forEach(function (u) { u.items.forEach(funct
   if (it.retired) return; LIVE.push(it); BYID[it.id] = it;
   BYFILE[decodeURIComponent(it.file)] = it;
 }); }); });
+/* the game of each section, after everything else, as on the page itself */
+DATA.forEach(function (T) { (T.games || []).forEach(function (it) {
+  if (it.retired) return; LIVE.push(it); BYID[it.id] = it; BYFILE[decodeURIComponent(it.file)] = it;
+}); });
 function urlOf(it) { return it.file; }
 function store() { try { return JSON.parse(localStorage.getItem(CFG.ls) || "{}") || {}; } catch (e) { return {}; } }
 function scores() { try { return JSON.parse(localStorage.getItem("bba-scores") || "{}") || {}; } catch (e) { return {}; } }

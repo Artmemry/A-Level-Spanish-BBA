@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juego · La mesa de mezclas — A-Level Spanish</title>
+<meta name="description" content="A-Level Spanish, Theme 2: a game. Same news, twenty-seven ways to say it. Move the faders and hear how one sentence changes voice: chatty or formal, certain or unconfirmed, admiring or critical.">
+<link rel="stylesheet" href="bba-games.css">
+<link rel="stylesheet" href="bba-mobile.css">
+</head>
+<body>
+<main class="g"></main>
+<!-- THE CONTENT OF THIS GAME. Edit sentences, answers and explanations here; the engine is in bba-games.js.
+     **bold** makes bold, {{word|explanation}} adds a gloss on hover. -->
+<script>
+(function(){
+var AX=[{n:"Registro",no:"**The register is not right.** Is it chatty, everyday or formal Spanish that the producer wants?"},{n:"Certeza",no:"**The degree of certainty is not right.** Is this news a fact, a probability, or unconfirmed?"},{n:"Tono",no:"**The attitude is not right.** Should the sentence admire, stay neutral, or criticise?"}];
+window.GAME = {
+ lang:"es", engine:"mixer", section:"T2", sectionName:"Theme 2", color:"#8E3B6E", tint:"#F8ECF3",
+ title:"La mesa de mezclas",
+ lead:"Same news, twenty-seven ways to say it. Move the faders and hear how one sentence changes voice: chatty or formal, certain or unconfirmed, admiring or critical.",
+ meta:"Theme 2 · music, media, festivals · 5 broadcasts · about 12 min · trains register and nuance for Papers 1, 2 and 3",
+ how:["The faders have no labels and change places every time. Move one and read what changes.","Set all three for the producer's order, then press ¡En antena!","Afterwards, tap the words that do a particular job."],
+ rounds:[
+ {title:"El programa en peligro", axes:AX, target:[2,2,1], start:[0,0,0], brief:"National evening news. Formal Spanish. Our source has **not been confirmed**. No opinion, please.",
+  seg:["La cadena ",[1,"eliminará","probablemente eliminará","eliminaría"]," ",[2,"este estupendo programa","este programa","este programa sin interés"]," ",[0,"porque la gente pasa de verlo.","porque lo ve poca gente.","debido a su escasa audiencia."]],
+  why:"«eliminaría» is not «would axe» here: it is the **conditional of rumour**, common in the press for anything unconfirmed. «debido a» is the formal «por culpa de».",
+  tap:{q:"Tap the word that protects the journalist if the news turns out to be false.",hit:[1],why:"«eliminaría»: is reportedly going to axe. English needs an extra word; Spanish only needs the tense."}},
+ {title:"La cantante y el estadio", axes:AX, target:[0,0,0], brief:"Youth radio, breakfast show. Talk like a friend. The figures are **official**. The presenter is a **fan**.",
+  seg:[[2,"Esta cantante genial","Esta cantante","Esta cantante sobrevalorada"]," ",[1,"ha llenado","debe de haber llenado","habría llenado"]," el estadio ",[0,"en un pispás, ¡qué pasada!","en pocos minutos.","en un tiempo sorprendentemente breve."]],
+  why:"Three signals: «genial» admires, «ha llenado» states a fact, «¡qué pasada!» is for friends, never for an essay.",
+  tap:{q:"Tap the words you should never write in an essay.",hit:[4],hint:"Look for spoken Spanish.",why:"«en un pispás, ¡qué pasada!» is fine with friends. In an essay: «en pocos minutos»."}},
+ {title:"El editorial", axes:AX, target:[2,0,2], brief:"Opinion column in a serious newspaper. Formal. The writer is **sure of the facts** and **distrusts social media**.",
+  seg:[[0,"El periódico en papel ya no mola:","La prensa en papel pierde lectores:","La prensa impresa atraviesa un notable declive:"]," los lectores ",[1,"prefieren","parecen preferir","preferirían"]," ",[2,"la libertad de las redes sociales.","la información de las redes sociales.","los bulos de las redes sociales."]],
+  why:"One noun gives the writer away: «los bulos» (hoaxes). «atravesar un declive» is the formal way to say «perder lectores».",
+  tap:{q:"Tap the words that reveal the writer's opinion.",hit:[4],hint:"Which noun is a judgement?",why:"«bulos» instead of «información»: a single noun is enough to criticise. Paper 1 often asks about the author's attitude."}},
+ {title:"¿Fiesta cancelada?", axes:AX, target:[1,1,1], start:[2,2,2], brief:"Local news website. Everyday Spanish. The town hall has **not decided, but it looks likely**. Neutral.",
+  seg:[[2,"Esta fiesta maravillosa","Esta fiesta","Esta fiesta tan ruidosa"]," ",[1,"no se celebrará","probablemente no se celebrará","no se celebraría"]," este año ",[0,"porque no hay pasta.","por falta de dinero.","por falta de recursos económicos."]],
+  why:"«probablemente» comes before «no». And «por falta de» (for lack of) takes no article: **por falta de dinero**.",
+  tap:{q:"Tap the words that say «likely».",hit:[2],hint:"Look for the adverb.",why:"«**probablemente** no se celebrará»: an adverb plus the future. Not certain, not a rumour: in between."}},
+ {title:"La canción de la máquina", axes:AX, target:[2,2,2], start:[0,0,0], brief:"Review in an arts magazine. Very formal. **Nobody can prove it.** The critic **dislikes the song**.",
+  seg:["Una inteligencia artificial ",[1,"ha compuesto","probablemente ha compuesto","habría compuesto"]," ",[2,"esta canción sorprendente","esta canción","esta canción sin alma"]," ",[0,"y se la han colado a todo el mundo.","y nadie se ha dado cuenta.","sin que nadie lo haya advertido."]],
+  why:"«habría compuesto» is the **past** conditional of rumour: is said to have composed. «sin que» always takes the subjunctive: haya advertido.",
+  tap:{q:"Tap the words that mean «nobody noticed», in the most formal Spanish.",hit:[5],hint:"Look at the end of the sentence.",why:"«sin que nadie lo haya advertido»: «advertir» here = to notice. And you have just met a subjunctive you can reuse."}}],
+ defi:{task:"Write the same piece of news twice, about a festival, a singer or a website: first for a friend, then for a national newspaper that has no confirmation.", start:"«¿Te has enterado? …», «Según algunas fuentes, …», a verb in the conditional: **sería**, **habría**, **dejaría**", ideas:[["a verb in the conditional of rumour","\\b\\w+(ria|rian)\\b"],["a source (según…)","segun|fuente"],["a formal expression (debido a, por falta de…)","debido a|falta de|a causa de|como consecuencia|declive|sin que"]],
+  model:"¿Te has enterado? Este año no hay festival, ¡se han quedado sin un duro! — Según varias fuentes, el festival no se celebraría este año debido a dificultades económicas. La organización todavía no ha confirmado la información."}
+};
+})();
+</script>
+<script>window.BBA_KIT = {check:false, save:false, enter:false, core:false, parts:false};</script>
+<script src="bba-kit-es.js" defer></script>
+<script src="bba-games.js" defer></script>
+<script src="bba-send-strip.js" defer></script>
+</body>
+</html>

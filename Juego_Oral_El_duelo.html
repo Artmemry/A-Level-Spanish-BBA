@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juego · El duelo — A-Level Spanish</title>
+<meta name="description" content="A-Level Spanish, Speaking-exam skills: a game. Your opponent speaks loudly and argues badly. Find his weak word, then answer him aloud: you have twenty seconds.">
+<link rel="stylesheet" href="bba-games.css">
+<link rel="stylesheet" href="bba-mobile.css">
+</head>
+<body>
+<main class="g"></main>
+<!-- THE CONTENT OF THIS GAME. Edit sentences, answers and explanations here; the engine is in bba-games.js.
+     **bold** makes bold, {{word|explanation}} adds a gloss on hover. -->
+<script>
+window.GAME = {
+ "lang": "es",
+ "engine": "duel",
+ "section": "S1",
+ "sectionName": "Speaking-exam skills",
+ "color": "#9A2F2A",
+ "tint": "#FBEDEB",
+ "title": "El duelo",
+ "lead": "Your opponent speaks loudly and argues badly. Find his weak word, then answer him aloud: you have twenty seconds.",
+ "meta": "Speaking · Paper 3, Task 1 · 6 bouts · about 15 min · you speak, then you write",
+ "how": [
+  "Tap the word that claims too much: all, always, only…",
+  "He attacks aloud, then you have 20 seconds: concede, turn, prove. Your fact is on the screen.",
+  "Listen to yourself. Your voice stays on this page: it is not saved or sent, and it disappears when you leave the round.",
+  "Write your best version. The game checks your three ingredients, then shows a model.",
+  "No microphone, or no quiet place? Say it to a partner, or go straight to writing."
+ ],
+ "rounds": [
+  {
+   "title": "El matrimonio",
+   "stim": "Theme 1 · La estructura familiar",
+   "att": "En España ya no se casa [[nadie]].",
+   "why": "«nadie» is easy to attack: a single wedding is enough. Offer «cada vez menos gente» instead.",
+   "say": [
+    "es verdad que mucha gente vive en pareja sin casarse",
+    "sin embargo",
+    "en 2024 hubo más de 175.000 bodas"
+   ],
+   "ammo": "bodas en 2024: más de 175.000",
+   "fact": "17\\d ?000|2024",
+   "model": "Es verdad que muchos viven en pareja sin casarse; sin embargo, en 2024 hubo más de 175.000 bodas.",
+   "mwhy": "Concession, turn, figure. The examiner has something to discuss."
+  },
+  {
+   "title": "El paro",
+   "stim": "Theme 1 · El mundo laboral",
+   "att": "En España el paro [[nunca]] baja.",
+   "hint": "Look for the word that rules out any change.",
+   "why": "«nunca» turns a cliché into a fact. The answer to a cliché is a trend with two dates.",
+   "say": [
+    "sigue siendo alto, lo reconozco",
+    "pero",
+    "ha pasado de casi el 24 % en 2014 a menos del 10 % a finales de 2025"
+   ],
+   "ammo": "paro: casi el 24 % en 2014 → menos del 10 % a finales de 2025",
+   "fact": "24 ?%|10 ?%|2014|2025",
+   "model": "Sigue siendo alto, lo reconozco, pero ha pasado de casi el 24 % en 2014 a menos del 10 % a finales de 2025.",
+   "mwhy": "«lo reconozco» is a natural concession, and «ha pasado de… a…» gives the trend in one breath."
+  },
+  {
+   "title": "El turismo",
+   "stim": "Theme 1 · El impacto turístico",
+   "att": "El turismo [[solo]] trae problemas.",
+   "why": "«solo» rules out everything else. Bring one benefit back, and keep the nuance.",
+   "say": [
+    "encarece la vivienda, no lo niego",
+    "ahora bien",
+    "en 2025 los turistas gastaron más de 134.000 millones de euros"
+   ],
+   "ammo": "gasto de los turistas internacionales en 2025: más de 134.000 millones de euros",
+   "fact": "134|millones|2025",
+   "model": "Encarece la vivienda, no lo niego; ahora bien, en 2025 los turistas internacionales gastaron más de 134.000 millones de euros.",
+   "mwhy": "«ahora bien» is a turn examiners rarely hear. And the figure is official."
+  },
+  {
+   "title": "La inmigración",
+   "stim": "Theme 3 · La inmigración",
+   "att": "Los inmigrantes vienen [[únicamente]] a recibir ayudas.",
+   "why": "«únicamente» rules out every other reason. Your job is to bring one back: work.",
+   "say": [
+    "es lógico que quien lo necesita pida ayuda",
+    "no obstante",
+    "dos de cada tres empleos nuevos desde 2019 los han ocupado personas nacidas fuera"
+   ],
+   "ammo": "empleos nuevos desde 2019: 2 de cada 3, para personas nacidas fuera",
+   "fact": "dos de cada tres|2 de cada 3|2019|dos tercios",
+   "model": "Es lógico que quien lo necesita pida ayuda; no obstante, dos de cada tres empleos nuevos desde 2019 los han ocupado personas nacidas fuera.",
+   "mwhy": "«es lógico que» + subjunctive, and a fact that answers the argument without raising your voice."
+  },
+  {
+   "title": "La vivienda",
+   "stim": "Theme 3 · La integración",
+   "att": "Si no hay pisos, es [[por culpa]] de los inmigrantes.",
+   "hint": "Look for the words that name a single guilty party.",
+   "why": "One cause for a complicated problem is always the weak point. Add another.",
+   "say": [
+    "la población ha crecido mucho, es cierto",
+    "con todo",
+    "entre 2021 y 2025 se aprobaron 750.000 viviendas menos de las necesarias"
+   ],
+   "ammo": "2021-2025: 750.000 viviendas aprobadas menos de las necesarias",
+   "fact": "750|2021|no se constru|se construy|faltan",
+   "model": "La población ha crecido mucho, es cierto; con todo, entre 2021 y 2025 se aprobaron 750.000 viviendas menos de las necesarias.",
+   "mwhy": "You move the debate from who arrives to what is not being built."
+  },
+  {
+   "title": "La Transición",
+   "stim": "Theme 4 · La Transición",
+   "att": "La Transición fue obra de [[un solo hombre]], el rey.",
+   "hint": "Look for the words that leave everyone else out.",
+   "why": "«un solo hombre» wipes out Suárez, the parties and millions of voters.",
+   "say": [
+    "el rey tuvo un papel clave, sin duda",
+    "ahora bien",
+    "en el referéndum de 1976 participó casi el 78 % de los españoles"
+   ],
+   "ammo": "referéndum de 1976: votó casi el 78 % de los españoles",
+   "fact": "1976|78 ?%|referendum",
+   "model": "El rey tuvo un papel clave, sin duda; ahora bien, en el referéndum de 1976 votó casi el 78 % de los españoles.",
+   "mwhy": "You keep the king and add the people. A date, a figure, a nuance."
+  }
+ ],
+ "defi": {
+  "task": "Your opponent says: «Las redes sociales tienen la culpa de todos los problemas de los jóvenes.» Write your reply in one or two sentences, then say it aloud.",
+  "start": "«Es verdad que…; sin embargo, …», «No lo niego, pero…», «Por poner un ejemplo, …»",
+  "ideas": [
+   [
+    "a concession",
+    "es verdad|es cierto|no lo niego|lo reconozco|sin duda|por supuesto"
+   ],
+   [
+    "a turn",
+    "sin embargo|pero|ahora bien|no obstante|con todo|en cambio"
+   ],
+   [
+    "an example or a fact",
+    "ejemplo|\\d|segun|como|gracias a|permiten"
+   ]
+  ],
+  "model": "Es verdad que las redes pueden aislar a algunos jóvenes; ahora bien, también les permiten informarse y organizarse. El precio de la vivienda o la dificultad para encontrar un primer empleo pesan al menos tanto en su vida."
+ },
+ "src": [
+  [
+   "INE, matrimonios en 2024",
+   "https://ine.es/prensa/mnp_prensa.htm"
+  ],
+  [
+   "INE, tasa de paro",
+   "https://ine.es/prensa/epa_tabla.htm"
+  ],
+  [
+   "Ministerio de Industria y Turismo, gasto turístico en 2025",
+   "https://www.mintur.gob.es/es-es/gabineteprensa/notasprensa/2026/documents/20260203%20ndp%20frontur%20egatur%20diciembre.pdf"
+  ],
+  [
+   "Bouts 4 to 6: facts from the immigration, housing and Transition pages on this site",
+   "unidad8-crisis-vivienda-espana.html"
+  ]
+ ]
+};
+</script>
+<script>window.BBA_KIT = {check:false, save:false, enter:false, core:false, parts:false};</script>
+<script src="bba-kit-es.js" defer></script>
+<script src="bba-games.js" defer></script>
+<script src="bba-send-strip.js" defer></script>
+</body>
+</html>

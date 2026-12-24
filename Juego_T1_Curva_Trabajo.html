@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juego · La curva del trabajo — A-Level Spanish</title>
+<meta name="description" content="A-Level Spanish, Theme 1: a game. The figures are hidden. The sentence tells you everything: draw the graph it describes, then watch the real one appear.">
+<link rel="stylesheet" href="bba-games.css">
+<link rel="stylesheet" href="bba-mobile.css">
+</head>
+<body>
+<main class="g"></main>
+<!-- THE CONTENT OF THIS GAME. Edit sentences, answers and explanations here; the engine is in bba-games.js.
+     **bold** makes bold, {{word|explanation}} adds a gloss on hover. -->
+<script>
+window.GAME = {
+ "lang": "es",
+ "engine": "curve",
+ "section": "T1",
+ "sectionName": "Theme 1",
+ "color": "#8A2B2B",
+ "tint": "#FAEDEA",
+ "title": "La curva del trabajo",
+ "lead": "The figures are hidden. The sentence tells you everything: draw the graph it describes, then watch the real one appear.",
+ "meta": "Theme 1 · the world of work · 4 graphs · about 10 min · trains you to describe a trend in Paper 3",
+ "how": [
+  "Read the sentence. The red dot is where the curve starts.",
+  "Draw from left to right with a finger or the mouse. You can also tap point by point.",
+  "If part of the curve does not match the words, it turns pink: read that part again and redraw it.",
+  "Then describe the graph yourself with words from the bank."
+ ],
+ "defi": {
+  "task": "Choose one of the four graphs. In two or three sentences, describe the trend and say what it shows about work in Spain.",
+  "start": "«El gráfico muestra que…», «Tras…, …», «Esto se debe a…»",
+  "ideas": [
+   [
+    "a trend verb (aumentar, caer, mantenerse…)",
+    "aument|cay|cae|cai|hund|supera|baj|sub|mantien|manten|dispar|desplom|repunt|redujo|reduc|recuper|descend|crec|pasa|paso|multiplic|duplic|disminu|triplic|estanc"
+   ],
+   [
+    "a date or a figure",
+    "\\d"
+   ],
+   [
+    "a cause or an explanation",
+    "debe a|debido|gracias a|porque|ya que|a causa|por culpa|reforma|crisis|puesto que|ley|provoc"
+   ]
+  ],
+  "model": "Entre 2007 y 2013 la tasa de paro se disparó del 8 % a casi el 27 % a causa de la crisis. Desde entonces ha bajado mucho, gracias en parte a la reforma laboral, pero sigue siendo una de las más altas de Europa."
+ },
+ "src": [
+  [
+   "INE, EPA: serie histórica del paro",
+   "https://ine.es/prensa/epa_tabla.htm"
+  ],
+  [
+   "elDiario.es, el paro cae por debajo del 10 % (enero de 2026)",
+   "https://www.eldiario.es/economia/espana-logra-rebajar-tasa-paro-debajo-10-primera-vez-18-anos_1_12938230.amp.html"
+  ],
+  [
+   "BBVA Research, temporalidad en 2019 y 2025",
+   "https://www.bbvaresearch.com/wp-content/uploads/2025/06/Rafael_Domenech_Juan_Ramon_Garcia_Menos_temporalidad_mas_estabilidad_Expansion__WB.pdf"
+  ],
+  [
+   "CCOO, informe EPA 2024",
+   "https://docpublicos.ccoo.es/cendoc/070448InformeEPA2024.pdf"
+  ],
+  [
+   "Laboral-Social, el SMI de 2026 ",
+   "https://www.laboral-social.com/consejo-ministros-acuerda-subida-3-1-por-ciento-SMI-hasta-1221-euros-mensuales-sin-tributacion"
+  ]
+ ],
+ "rounds": [
+ {"title":"La crisis de 2008","unit":"% de paro","x":[2007,2014],"y":[0,32],"xt":[2007,2008,2009,2010,2011,2012,2013,2014],"yt":[0,10,20,30],
+  "text":"En 2007, el paro estaba en su nivel más bajo del siglo: **menos del 8 %**. Con la crisis **se disparó**, hasta **rozar el 27 %** a principios de 2013. Solo entonces **empezó a bajar**, muy despacio.",
+  "real":[[2007,7.9],[2013,26.9],[2014,23.7]],"lab":[2007,2013,2014],"key":"climbs from under 8 % to almost 27 % in 2013, then starts to fall",
+  "rules":[{"a":2007,"b":2013,"dir":"up","min":0.4,"m":"«se disparó»: a steep climb up to 2013."},{"a":2013,"at":27,"tol":4,"m":"«rozar el 27 %»: check the height of the peak."},{"a":2013,"b":2014,"dir":"down","min":0.02,"m":"«empezó a bajar»: after 2013 the curve turns down."}],
+  "note":"The green line joins three official figures: the lowest rate (spring 2007), the highest (early 2013) and the end of 2014.",
+  "say":{"t":"Entre 2007 y 2013, la tasa de paro {0}: pasó del 8 % a {1} el 27 %.","bank":["se triplicó con creces","se redujo","rozar","superar con creces"],"ans":["se triplicó con creces","rozar"],"why":"«con creces» = by far, more than. «rozar» = to almost reach: 26.9 %, not 27 %."}},
+ {"title":"El paro baja","unit":"% de paro","x":[2014,2025],"y":[0,30],"xt":[2014,2016,2018,2020,2022,2025],"yt":[0,10,20,30],
+  "text":"A finales de 2014, **casi uno de cada cuatro** trabajadores estaba en paro. La tasa **bajó sin parar hasta 2019**, {{repuntó|rose again after falling}} en 2020 con la pandemia y desde entonces **no ha dejado de caer**: a finales de 2025 estaba **por debajo del 10 %**.",
+  "real":[[2014,23.7],[2015,20.9],[2016,18.6],[2017,16.6],[2018,14.5],[2019,13.8],[2020,16.1],[2021,13.4],[2022,13],[2023,11.8],[2024,10.6],[2025,9.9]],"lab":[2014,2019,2020,2025],"below":[2019],"key":"falls to 2019, small rise in 2020, falls again to under 10 % in 2025",
+  "rules":[{"a":2014,"b":2019,"dir":"down","min":0.2,"m":"«bajó sin parar hasta 2019»: down all the way here."},{"a":2019,"b":2020,"dir":"up","min":0.02,"m":"«repuntó en 2020»: a small bump upwards."},{"a":2020,"b":2025,"dir":"down","min":0.1,"m":"«no ha dejado de caer»: down again from 2020."},{"a":2025,"at":9.4,"tol":3,"m":"«por debajo del 10 %»: check where the curve ends."}],
+  "note":"Good news, but still one of the highest rates in the European Union: a nuance examiners like.",
+  "say":{"t":"La tasa de paro {0} en 2020, pero desde entonces no ha dejado de {1}.","bank":["repuntó","se hundió","descender","crecer"],"ans":["repuntó","descender"],"why":"«no dejar de» + infinitive = to keep on doing. «repuntar» is only for a rise after a fall."}},
+ {"title":"Contratos temporales","unit":"% de asalariados","x":[2019,2025],"y":[0,35],"xt":[2019,2021,2023,2025],"yt":[0,10,20,30],
+  "text":"En 2019, **más de uno de cada cuatro** asalariados tenía un contrato temporal. Tras la {{reforma laboral|labour law reform}} aprobada a finales de 2021, esta proporción **cayó casi diez puntos**. Desde 2023 **sigue bajando, pero mucho más despacio**.",
+  "real":[[2019,26.3],[2023,16.6],[2024,15.5],[2025,15.1]],"lab":[2019,2023,2025],"key":"falls about ten points between 2019 and 2023, then slows down near 15 %",
+  "rules":[{"a":2019,"b":2023,"dir":"down","min":0.17,"m":"«cayó casi diez puntos»: a clear fall by 2023."},{"a":2023,"at":16.6,"tol":4.5,"m":"«casi diez puntos» less than the start: check the height in 2023."},{"a":2023,"b":2025,"dir":"flat","m":"«mucho más despacio»: nearly level at the end."},{"a":2023,"b":2025,"dir":"down","min":0.004,"m":"«sigue bajando»: slightly down, not up."}],
+  "note":"The reform changed the contracts. Whether it changed insecurity is a question for your Paper 3 debate.",
+  "say":{"t":"Gracias a la reforma, la temporalidad ha caído {0}, aunque ahora {1} a menor ritmo.","bank":["de forma notable","de forma imperceptible","desciende","asciende"],"ans":["de forma notable","desciende"],"why":"«de forma» + adjective is a natural way to avoid long adverbs in -mente."}},
+ {"title":"El salario mínimo","unit":"euros al mes (14 pagas)","x":[2018,2026],"y":[600,1400],"xt":[2018,2020,2022,2024,2026],"yt":[600,800,1000,1200,1400],
+  "text":"Entre 2018 y 2026, el {{salario mínimo interprofesional|national minimum wage, SMI}} **ha subido alrededor de dos tercios**. La última subida, de 2026, fue mucho **más moderada**: **un 3 %**, hasta superar **los 1200 euros**.",
+  "real":[[2018,736],[2025,1184],[2026,1221]],"lab":[2018,2025,2026],"below":[2025],"key":"rises by two thirds, from about 740 to over 1200 euros",
+  "rules":[{"a":2018,"b":2022,"dir":"up","min":0.12,"m":"«ha subido»: a clear rise."},{"a":2022,"b":2025,"dir":"up","min":0.1,"m":"«ha subido»: it keeps rising."},{"a":2025,"b":2026,"dir":"up","min":0.015,"m":"«la última subida»: still up at the end, but gently."},{"a":2026,"at":1221,"tol":70,"m":"«superar los 1200 euros»: check where the curve ends."}],
+  "note":"The green line joins three official amounts: 2018, 2025 and 2026. Spaniards are paid 14 times a year, so compare yearly totals (17,094 euros) with other countries.",
+  "say":{"t":"El salario mínimo {0} un 66 % desde 2018, {1} los alquileres suben todavía más deprisa.","bank":["ha subido","ha bajado","pero","por eso"],"ans":["ha subido","pero"],"why":"Percentages take an article in Spanish: subir **un** 66 %. Leaving it out is a very common mistake."}}]
+};
+</script>
+<script>window.BBA_KIT = {check:false, save:false, enter:false, core:false, parts:false};</script>
+<script src="bba-kit-es.js" defer></script>
+<script src="bba-games.js" defer></script>
+<script src="bba-send-strip.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juego · El móvil de Calder — A-Level Spanish</title>
+<meta name="description" content="A-Level Spanish, Core grammar: a game. A Spanish sentence hangs in balance, like one of Calder's mobiles. Change one word and the whole thing tips. Turn the other plates until it hangs level again.">
+<link rel="stylesheet" href="bba-games.css">
+<link rel="stylesheet" href="bba-mobile.css">
+</head>
+<body>
+<main class="g"></main>
+<!-- THE CONTENT OF THIS GAME. Edit sentences, answers and explanations here; the engine is in bba-games.js.
+     **bold** makes bold, {{word|explanation}} adds a gloss on hover. -->
+<script>
+window.GAME = {
+ lang:"es", engine:"mobile", section:"S2", sectionName:"Core grammar", color:"#1F6F78", tint:"#E8F4F5",
+ title:"El móvil de Calder",
+ lead:"A Spanish sentence hangs in balance, like one of Calder's mobiles. Change one word and the whole thing tips. Turn the other plates until it hangs level again.",
+ meta:"Grammar · agreement, tense and mood · 10 sentences · about 12 min · the slips that cost most AO3 marks",
+ how:["The red word is new. The coloured plates turn when you tap them.","Decide what must change **before** you let go.","Beware: some plates are already right."],
+ rounds:[
+ {title:"De la certeza a la duda", before:"Creo que está enfermo y que tiene miedo.", trig:0, w:["No creo","que",["está","esté","estará"],"enfermo ni que",["tiene","tenga","tendrá"],"miedo"], sol:{2:"esté",4:"tenga"}, hint:"What does «no creo que» call for?", why:"**creo que** + indicative, **no creo que** + **subjunctive**, for both verbs: esté, tenga."},
+ {title:"Del singular al plural", before:"El nuevo texto es largo y ambiguo.", trig:0, w:["Las nuevas leyes",["es","son"],["largo","larga","largos","largas"],"y",["ambiguo","ambigua","ambiguos","ambiguas"]], sol:{1:"son",2:"largas",4:"ambiguas"}, hint:"Feminine **and** plural, everywhere.", why:"«ley» is feminine: larg**as**, ambigu**as**. The verb follows too: son."},
+ {title:"Hoy y ayer", before:"Hoy hace sol y la gente está en la calle.", trig:0, w:["Aquel día",["hace","hacía","hizo"],"sol, la gente",["está","estaba","estuvo"],"en la calle y, de repente,",["llega","llegaba","llegó"],"la noticia"], sol:{1:"hacía",3:"estaba",5:"llegó"}, hint:"Two verbs paint the background. One makes something happen.", why:"The scene: **imperfect** (hacía, estaba). The event, after «de repente»: **preterite** (llegó)."},
+ {title:"Cuando llegue mañana", before:"Cuando llueve, nos quedamos aquí y leemos.", trig:0, w:["Mañana, cuando",["llueve","llueva","lloverá"],"nos",["quedamos","quedaremos","quedemos"],"aquí y",["leemos","leeremos","leamos"]], sol:{1:"llueva",3:"quedaremos",5:"leeremos"}, hint:"English says «when it rains». Spanish asks: has it happened yet?", why:"**cuando** + subjunctive for what has not happened yet, and the future in the main verbs."},
+ {title:"Ser o estar", before:"La casa es grande y bonita.", trig:0, w:["La puerta",["es","está"],"abierta y la fiesta",["es","está"],"en el jardín"], sol:{1:"está",3:"es"}, hint:"One verb gives a state. The other says where an **event** takes place.", why:"**está** abierta: the result of an action. But an event **is** held somewhere with **ser**: la fiesta es en el jardín."},
+ {title:"De lo real a la hipótesis", before:"Si tengo tiempo, iré y te ayudaré.", trig:0, w:["Si tuviera","tiempo,",["iré","iría","iba"],"y te",["ayudaré","ayudaría","ayudaba"]], sol:{2:"iría",4:"ayudaría"}, hint:"si + imperfect subjunctive calls for…", why:"**si** tuviera → **conditional**: iría, ayudaría."},
+ {title:"Dos negaciones", before:"Siempre dice algo a alguien.", trig:0, w:["Nunca dice",["algo","nada"],"a",["alguien","nadie"],"y",["también","tampoco"],"escribe"], sol:{1:"nada",3:"nadie",5:"tampoco"}, hint:"In Spanish, a negative is contagious.", why:"**nunca** turns everything after it: alg**o** → nada, alguien → nadie, también → tampoco."},
+ {title:"Le y lo se pelean", before:"Doy el libro a mi madre.", trig:0, w:["¿El libro?",["Le","Se","Les"],["lo","la","le"],"doy a mi madre y ella",["lo","le","la"],"lee"], sol:{1:"Se",2:"lo",4:"lo"}, hint:"Two pronouns beginning with l cannot stand side by side.", why:"le + lo → **se lo**. And «lo» goes with el libro, not with mi madre."},
+ {title:"Gustar en plural", before:"Me gusta la novela y me interesa el autor.", trig:2, w:["Me",["gusta","gustan"],"los libros de Lorca y me",["interesa","interesan"],"su vida"], sol:{1:"gustan",3:"interesa"}, hint:"Look at what comes **after** each verb.", why:"The thing you like is the subject: los libros → gust**an**, su vida → interes**a**."},
+ {title:"Para que", before:"Trabajo para vivir mejor.", trig:0, w:["Trabajo para que mis hijos",["vivir","viven","vivan"],"mejor y no",["tener","tienen","tengan"],"que emigrar"], sol:{1:"vivan",3:"tengan"}, hint:"Same person: infinitive. Another person: …", why:"**para** + infinitive when the subject is the same, **para que** + **subjunctive** when it changes."}],
+ defi:{task:"Build your own mobile. Write a sentence that starts «Creo que…», then rewrite it with «Es una lástima que…» and change everything that must change.", start:"Choose a subject you will need in Paper 3. Irregular subjunctives: **sea, haya, tenga, pueda, vaya**", ideas:[["the certain version","creo que"],["the version that tips it","lastima que"],["a subjunctive","sea|sean|haya|hayan|tenga|tengan|pueda|puedan|vaya|vayan|este|esten|haga|hagan"]],
+  model:"Creo que los jóvenes tienen miedo al futuro y que ya no confían en la prensa. — Es una lástima que los jóvenes tengan miedo al futuro y que ya no confíen en la prensa."}
+};
+</script>
+<script>window.BBA_KIT = {check:false, save:false, enter:false, core:false, parts:false};</script>
+<script src="bba-kit-es.js" defer></script>
+<script src="bba-games.js" defer></script>
+<script src="bba-send-strip.js" defer></script>
+</body>
+</html>
