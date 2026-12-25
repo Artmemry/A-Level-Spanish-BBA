@@ -386,7 +386,7 @@
         <h1>🇪🇸 La opinión pública sobre la inmigración en España</h1>
         <p class="subtitle">Actividad interactiva - Nivel B2 | Basada en un estudio difundido por OBERAXE (2024; encuesta de 2020)</p>
         
-        <div class="timer" id="timer">Tiempo: 60:00</div>
+        <div class="timer" id="timer" hidden style="display:none"></div>
 
         <!-- DO NOW -->
         <div class="do-now">
@@ -760,17 +760,7 @@
         let timeLeft = 3600;
         const timerDisplay = document.getElementById('timer');
         
-        const timerInterval = setInterval(() => {
-            timeLeft--;
-            const minutes = Math.floor(timeLeft / 60);
-            const seconds = timeLeft % 60;
-            timerDisplay.textContent = `Tiempo: ${minutes}:${seconds.toString().padStart(2, '0')}`;
-            
-            if (timeLeft <= 0) {
-                clearInterval(timerInterval);
-                alert('¡Tiempo terminado!');
-            }
-        }, 1000);
+
 
         // Scoring
         let scores = {
@@ -1235,14 +1225,12 @@
         // Export results
         function exportResults() {
             const total = scores.comprehension + scores.synonyms + scores.gaps + scores.dialog;
-            const timeUsed = 60 - Math.floor(timeLeft / 60);
             
             let results = `LA INMIGRACIÓN EN ESPAÑA - RESULTADOS
 ================================
 
 Nombre del estudiante: ___________________
 Fecha: ${new Date().toLocaleDateString('es-ES')}
-Tiempo empleado: ${timeUsed} minutos
 
 PUNTUACIÓN POR SECCIÓN:
 - Actividad 1 (Comprensión): ${scores.comprehension}/30
