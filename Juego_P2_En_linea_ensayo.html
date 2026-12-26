@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juego · En línea: el ensayo — A-Level Spanish</title>
+<meta name="description" content="A-Level Spanish, Paper 2: build an essay sentence with sliders and send it to an invented online coach.">
+<link rel="stylesheet" href="bba-games.css">
+<link rel="stylesheet" href="bba-mobile.css">
+</head>
+<body>
+<main class="g"></main>
+<!-- THE CONTENT OF THIS GAME. Edit sentences and explanations here; the engine is in bba-games.js.
+     q: 2 = strong, 1 = correct but plain, 0 = to change. "clash" lists parts that are good alone and bad together. -->
+<script>
+window.GAME = {
+ "lang": "es",
+ "engine": "coach",
+ "section": "P2",
+ "sectionName": "Set works",
+ "color": "#2B5C8A",
+ "tint": "#EEF4FA",
+ "title": "En línea: el ensayo",
+ "lead": "An online session with a coach who has marked too many essays. Build one good sentence with the sliders, send it, and see what comes back in the chat.",
+ "meta": "Paper 2 essays · La casa de Bernarda Alba and Volver · 4 sentences · about 15 min",
+ "how": [
+  "Each part of the sentence has a slider. On the left it is plain ; on the right it is often too much. The end of the slider is not always the best place.",
+  "The **connector** matters most. It asks a question, and only a real answer to that question is analysis.",
+  "Send it. Your coach answers in the chat with the words of the mark scheme. The messages take a moment: tap the chat to get them all at once.",
+  "You have three messages to get it right, then you write the key words from memory.",
+  "You can search the internet during the call. It finds three answers and does not say which is right. Your coach notices, and the round has to be played again to count.",
+  "**The score:** each round counts twice, once for the sentence and once for the words from memory. The voice message and the Reto do not count."
+ ],
+ "rounds": [
+  {
+   "title": "La casa de Bernarda Alba: la tirana",
+   "q": "¿En qué medida es Bernarda una tirana?",
+   "parts": [
+    {
+     "k": "Opening",
+     "opts": [
+      {
+       "t": "En la obra,",
+       "q": 1,
+       "k": "str",
+       "w": "It gives a place, not an opinion.",
+       "en": "in the play"
+      },
+      {
+       "t": "Creo que",
+       "q": 1,
+       "k": "str",
+       "w": "Correct, and everybody writes it.",
+       "en": "I think that"
+      },
+      {
+       "t": "Cabe destacar que",
+       "q": 2,
+       "en": "it should be stressed that",
+       "g": [
+        "Cabe destacar que",
+        "it should be stressed that"
+       ]
+      },
+      {
+       "t": "No es de extrañar que",
+       "q": 2,
+       "en": "it is not surprising that (+ subjunctive)",
+       "g": [
+        "No es de extrañar que",
+        "it is not surprising that"
+       ],
+       "m": "subj"
+      },
+      {
+       "t": "Todo el mundo sabe que",
+       "q": 0,
+       "k": "over",
+       "w": "If everybody knows it, why write the essay?",
+       "en": "everybody knows that"
+      }
+     ],
+     "ao": "3"
+    },
+    {
+     "k": "Adjective",
+     "opts": [
+      {
+       "t": "fuerte",
+       "q": 1,
+       "k": "str",
+       "w": "It adds almost nothing.",
+       "en": "strong"
+      },
+      {
+       "t": "total",
+       "q": 1,
+       "k": "str",
+       "w": "Strong, but it does not say what it feels like.",
+       "en": "total"
+      },
+      {
+       "t": "asfixiante",
+       "q": 2,
+       "en": "suffocating",
+       "g": [
+        "asfixiante",
+        "suffocating"
+       ]
+      },
+      {
+       "t": "implacable",
+       "q": 2,
+       "en": "relentless",
+       "g": [
+        "implacable",
+        "relentless"
+       ]
+      },
+      {
+       "t": "cariñosa",
+       "q": 0,
+       "k": "con",
+       "w": "Affectionate? Ask her daughters.",
+       "en": "affectionate"
+      }
+     ],
+     "ao": "3",
+     "pre": {
+      "ind": "Bernarda ejerce sobre sus hijas una autoridad",
+      "subj": "Bernarda ejerza sobre sus hijas una autoridad"
+     }
+    },
+    {
+     "k": "Connector",
+     "conn": [
+      {
+       "t": "y",
+       "asks": "nothing. «y» only adds one more thing, so you end up telling the story.",
+       "ends": [
+        {
+         "t": ", y lleva un bastón",
+         "q": 0,
+         "k": "desc",
+         "w": "True. What does the stick mean?"
+        },
+        {
+         "t": ", y es muy autoritaria",
+         "q": 0,
+         "k": "rep",
+         "w": "You have already said so."
+        },
+        {
+         "t": ", y tiene cinco hijas",
+         "q": 0,
+         "k": "desc",
+         "w": "True, and it is only the cast list."
+        }
+       ],
+       "q": 1,
+       "w": "«y» asks for no analysis. Choose a connector that forces you to explain.",
+       "k": "str"
+      },
+      {
+       "t": "porque",
+       "asks": "for a reason. Not the same idea again.",
+       "ends": [
+        {
+         "t": " porque teme lo que puedan decir los vecinos",
+         "q": 2,
+         "en": "temer = to fear"
+        },
+        {
+         "t": " porque es una tirana",
+         "q": 0,
+         "k": "rep",
+         "w": "It goes round in a circle."
+        },
+        {
+         "t": " porque hace mucho calor",
+         "q": 0,
+         "k": "off",
+         "w": "The heat matters in the play, but it does not explain this."
+        }
+       ],
+       "q": 1,
+       "w": "A good reason, but the plainest connector for it.",
+       "k": "str"
+      },
+      {
+       "t": "hasta el punto de",
+       "asks": "how far does it go? You need the extreme case.",
+       "ends": [
+        {
+         "t": " hasta el punto de imponerles ocho años de luto",
+         "q": 2
+        },
+        {
+         "t": " hasta el punto de vivir en un pueblo",
+         "q": 0,
+         "k": "con",
+         "w": "Living in a village is not an extreme case of authority."
+        },
+        {
+         "t": " hasta el punto de ser autoritaria",
+         "q": 0,
+         "k": "rep",
+         "w": "The same idea again."
+        }
+       ],
+       "q": 2,
+       "g": [
+        "hasta el punto de",
+        "to the point of"
+       ]
+      },
+      {
+       "t": "aunque",
+       "asks": "what does not fit your idea?",
+       "ends": [
+        {
+         "t": ", aunque no logra controlar el deseo de Adela",
+         "q": 2,
+         "en": "lograr = to manage to"
+        },
+        {
+         "t": ", aunque grita mucho",
+         "q": 0,
+         "k": "con",
+         "w": "Shouting goes **with** tyranny. «aunque» needs something against it."
+        },
+        {
+         "t": ", aunque Poncia trabaja en la casa",
+         "q": 0,
+         "k": "off",
+         "w": "Poncia's job is not a contrast."
+        }
+       ],
+       "q": 2,
+       "g": [
+        "aunque",
+        "although"
+       ]
+      },
+      {
+       "t": "como si",
+       "asks": "what does it look like? (+ imperfect subjunctive)",
+       "ends": [
+        {
+         "t": ", como si la casa fuera una cárcel",
+         "q": 2,
+         "en": "una cárcel = a prison"
+        },
+        {
+         "t": ", como si la casa es una cárcel",
+         "q": 0,
+         "k": "gram",
+         "w": "Good image. After «como si»: fuera."
+        },
+        {
+         "t": ", como si fuera su madre",
+         "q": 0,
+         "k": "con",
+         "w": "She **is** their mother."
+        }
+       ],
+       "q": 2,
+       "g": [
+        "como si",
+        "as if"
+       ]
+      }
+     ],
+     "ao": "3"
+    },
+    {
+     "k": "What follows",
+     "after": 1,
+     "ao": "4",
+     "post": "."
+    },
+    {
+     "k": "Interpretation",
+     "opts": [
+      {
+       "t": "Es un personaje muy interesante.",
+       "q": 0,
+       "k": "vag",
+       "w": "Interesting how? This fits any character."
+      },
+      {
+       "t": "Esto demuestra que es una tirana.",
+       "q": 0,
+       "k": "rep",
+       "w": "That is where your sentence started."
+      },
+      {
+       "t": "Lorca denuncia así una sociedad que vive pendiente de las apariencias.",
+       "q": 2,
+       "en": "pendiente de = obsessed with",
+       "g": [
+        "denuncia",
+        "denounces"
+       ]
+      },
+      {
+       "t": "El bastón simboliza un poder que acabará roto.",
+       "q": 2,
+       "en": "roto = broken",
+       "g": [
+        "simboliza",
+        "symbolises"
+       ]
+      },
+      {
+       "t": "Por eso, todas las madres de la época eran crueles.",
+       "q": 0,
+       "k": "over",
+       "w": "One house, one play. That is a big jump."
+      }
+     ],
+     "ao": "4"
+    }
+   ],
+   "clash": [],
+   "why": "The connector asked a question (why? how far? like what?) and you answered it. That is analysis. The last sentence says what it means."
+  },
+  {
+   "title": "La casa de Bernarda Alba: Adela",
+   "q": "¿Representa Adela la libertad?",
+   "parts": [
+    {
+     "k": "Opening",
+     "opts": [
+      {
+       "t": "En esta obra,",
+       "q": 1,
+       "k": "str",
+       "w": "It gives a place, not an opinion.",
+       "en": "in this play"
+      },
+      {
+       "t": "Pienso que",
+       "q": 1,
+       "k": "str",
+       "w": "Correct, and everybody writes it.",
+       "en": "I think that"
+      },
+      {
+       "t": "Se podría afirmar que",
+       "q": 2,
+       "en": "one could state that",
+       "g": [
+        "Se podría afirmar que",
+        "one could state that"
+       ]
+      },
+      {
+       "t": "Resulta significativo que",
+       "q": 2,
+       "en": "it is significant that (+ subjunctive)",
+       "g": [
+        "Resulta significativo que",
+        "it is significant that"
+       ],
+       "m": "subj"
+      },
+      {
+       "t": "Es obvio para todos que",
+       "q": 0,
+       "k": "over",
+       "w": "Nothing in an essay is obvious to everybody.",
+       "en": "it is obvious to everybody that"
+      }
+     ],
+     "ao": "3"
+    },
+    {
+     "k": "Adjective",
+     "opts": [
+      {
+       "t": "grande",
+       "q": 1,
+       "k": "str",
+       "w": "It adds almost nothing.",
+       "en": "great"
+      },
+      {
+       "t": "fuerte",
+       "q": 1,
+       "k": "str",
+       "w": "Correct, and very plain.",
+       "en": "strong"
+      },
+      {
+       "t": "irreprimible",
+       "q": 2,
+       "en": "irrepressible",
+       "g": [
+        "irreprimible",
+        "irrepressible"
+       ]
+      },
+      {
+       "t": "desesperado",
+       "q": 2,
+       "en": "desperate",
+       "g": [
+        "desesperado",
+        "desperate"
+       ]
+      },
+      {
+       "t": "tranquilo",
+       "q": 0,
+       "k": "con",
+       "w": "Calm? She breaks her mother's stick.",
+       "en": "calm"
+      }
+     ],
+     "ao": "3",
+     "pre": {
+      "ind": "Adela encarna un deseo de libertad",
+      "subj": "Adela encarne un deseo de libertad"
+     }
+    },
+    {
+     "k": "Connector",
+     "conn": [
+      {
+       "t": "y",
+       "asks": "nothing. «y» only adds one more thing, so you end up telling the story.",
+       "ends": [
+        {
+         "t": ", y se pone un vestido verde",
+         "q": 0,
+         "k": "desc",
+         "w": "True. What does green say in that house?"
+        },
+        {
+         "t": ", y quiere ser libre",
+         "q": 0,
+         "k": "rep",
+         "w": "You have already said so."
+        },
+        {
+         "t": ", y es la hija menor",
+         "q": 0,
+         "k": "desc",
+         "w": "True, and it proves nothing yet."
+        }
+       ],
+       "q": 1,
+       "w": "«y» asks for no analysis. Choose a connector that forces you to explain.",
+       "k": "str"
+      },
+      {
+       "t": "ya que",
+       "asks": "for a reason. Not the same idea again.",
+       "ends": [
+        {
+         "t": ", ya que rechaza el luto que le impone su madre",
+         "q": 2,
+         "en": "rechazar = to reject"
+        },
+        {
+         "t": ", ya que quiere libertad",
+         "q": 0,
+         "k": "rep",
+         "w": "It goes round in a circle."
+        },
+        {
+         "t": ", ya que Angustias tiene dinero",
+         "q": 0,
+         "k": "off",
+         "w": "True, and it explains something else."
+        }
+       ],
+       "q": 1,
+       "w": "A good reason, but the plainest connector for it.",
+       "k": "str"
+      },
+      {
+       "t": "hasta",
+       "asks": "how far does she go? You need the extreme point.",
+       "ends": [
+        {
+         "t": ", hasta romper el bastón de Bernarda",
+         "q": 2
+        },
+        {
+         "t": " hasta el patio",
+         "q": 0,
+         "k": "con",
+         "w": "Here «hasta» is a direction. You need an act."
+        },
+        {
+         "t": " hasta querer ser libre",
+         "q": 0,
+         "k": "rep",
+         "w": "The same idea again."
+        }
+       ],
+       "q": 2,
+       "g": [
+        "hasta romper",
+        "to the point of breaking"
+       ]
+      },
+      {
+       "t": "a diferencia de",
+       "asks": "who is she different from, and in what?",
+       "ends": [
+        {
+         "t": ", a diferencia de sus hermanas, que se resignan",
+         "q": 2,
+         "en": "resignarse = to accept one's fate"
+        },
+        {
+         "t": ", a diferencia de sus hermanas, que también viven en la casa",
+         "q": 0,
+         "k": "desc",
+         "w": "That is what they have in common."
+        },
+        {
+         "t": ", a diferencia de los vecinos, que viven en el pueblo",
+         "q": 0,
+         "k": "off",
+         "w": "The neighbours are not the comparison that matters."
+        }
+       ],
+       "q": 2,
+       "g": [
+        "a diferencia de",
+        "unlike"
+       ]
+      },
+      {
+       "t": "sin que",
+       "asks": "what does not happen? (+ subjunctive)",
+       "ends": [
+        {
+         "t": ", sin que nadie en la casa se atreva a ayudarla",
+         "q": 2,
+         "en": "atreverse a = to dare to"
+        },
+        {
+         "t": ", sin que nadie en la casa se atreve a ayudarla",
+         "q": 0,
+         "k": "gram",
+         "w": "The idea is right. After «sin que»: se atreva."
+        },
+        {
+         "t": ", sin que haga calor",
+         "q": 0,
+         "k": "off",
+         "w": "The weather again."
+        }
+       ],
+       "q": 2,
+       "g": [
+        "sin que",
+        "without"
+       ]
+      }
+     ],
+     "ao": "3"
+    },
+    {
+     "k": "What follows",
+     "after": 1,
+     "ao": "4",
+     "post": "."
+    },
+    {
+     "k": "Interpretation",
+     "opts": [
+      {
+       "t": "Es mi personaje favorito.",
+       "q": 0,
+       "k": "off",
+       "w": "Your taste is not an interpretation."
+      },
+      {
+       "t": "Esto demuestra que quiere ser libre.",
+       "q": 0,
+       "k": "rep",
+       "w": "That is where your sentence started."
+      },
+      {
+       "t": "Su muerte revela el precio de la rebeldía en una sociedad cerrada.",
+       "q": 2,
+       "en": "la rebeldía = rebellion",
+       "g": [
+        "revela",
+        "reveals"
+       ]
+      },
+      {
+       "t": "El vestido verde simboliza la vida frente al luto de la casa.",
+       "q": 2,
+       "en": "frente a = against",
+       "g": [
+        "simboliza",
+        "symbolises"
+       ]
+      },
+      {
+       "t": "Lorca invita así a todas las jóvenes a escaparse.",
+       "q": 0,
+       "k": "over",
+       "w": "Where does he say so? Look at how it ends."
+      }
+     ],
+     "ao": "4"
+    }
+   ],
+   "clash": [],
+   "why": "«a diferencia de» compares, «hasta» goes to the limit, «sin que» shows her solitude. Each one makes you think differently."
+  },
+  {
+   "title": "Volver: la solidaridad",
+   "q": "¿Es Volver una película sobre la solidaridad entre mujeres?",
+   "parts": [
+    {
+     "k": "Opening",
+     "opts": [
+      {
+       "t": "En la película,",
+       "q": 1,
+       "k": "str",
+       "w": "It gives a place, not an opinion.",
+       "en": "in the film"
+      },
+      {
+       "t": "Yo diría que",
+       "q": 1,
+       "k": "str",
+       "w": "Correct, a little shy.",
+       "en": "I would say that"
+      },
+      {
+       "t": "Es innegable que",
+       "q": 2,
+       "en": "it is undeniable that",
+       "g": [
+        "Es innegable que",
+        "it is undeniable that"
+       ]
+      },
+      {
+       "t": "Llama la atención que",
+       "q": 2,
+       "en": "it is striking that (+ subjunctive)",
+       "g": [
+        "Llama la atención que",
+        "it is striking that"
+       ],
+       "m": "subj"
+      },
+      {
+       "t": "Todos los críticos dicen que",
+       "q": 0,
+       "k": "over",
+       "w": "All of them? Name one.",
+       "en": "all the critics say that"
+      }
+     ],
+     "ao": "3"
+    },
+    {
+     "k": "Adjective",
+     "opts": [
+      {
+       "t": "bonita",
+       "q": 1,
+       "k": "str",
+       "w": "A compliment, not an analysis.",
+       "en": "lovely"
+      },
+      {
+       "t": "grande",
+       "q": 1,
+       "k": "str",
+       "w": "It adds almost nothing.",
+       "en": "great"
+      },
+      {
+       "t": "cotidiana",
+       "q": 2,
+       "en": "everyday",
+       "g": [
+        "cotidiana",
+        "everyday"
+       ]
+      },
+      {
+       "t": "inquebrantable",
+       "q": 2,
+       "en": "unbreakable",
+       "g": [
+        "inquebrantable",
+        "unbreakable"
+       ]
+      },
+      {
+       "t": "interesada",
+       "q": 0,
+       "k": "con",
+       "w": "Self-interested? Who gains anything by burying a freezer?",
+       "en": "self-interested"
+      }
+     ],
+     "ao": "3",
+     "pre": {
+      "ind": "Almodóvar presenta una solidaridad femenina",
+      "subj": "Almodóvar presente una solidaridad femenina"
+     }
+    },
+    {
+     "k": "Connector",
+     "conn": [
+      {
+       "t": "y",
+       "asks": "nothing. «y» only adds one more thing, so you end up telling the story.",
+       "ends": [
+        {
+         "t": ", y Raimunda trabaja mucho",
+         "q": 0,
+         "k": "desc",
+         "w": "True, and it is only the story."
+        },
+        {
+         "t": ", y las mujeres se ayudan",
+         "q": 0,
+         "k": "rep",
+         "w": "You have already said so."
+        },
+        {
+         "t": ", y hay un restaurante",
+         "q": 0,
+         "k": "desc",
+         "w": "There is. What happens there that matters?"
+        }
+       ],
+       "q": 1,
+       "w": "«y» asks for no analysis. Choose a connector that forces you to explain.",
+       "k": "str"
+      },
+      {
+       "t": "porque",
+       "asks": "for a reason. Not the same idea again.",
+       "ends": [
+        {
+         "t": " porque las vecinas ayudan sin hacer preguntas",
+         "q": 2
+        },
+        {
+         "t": " porque son solidarias",
+         "q": 0,
+         "k": "rep",
+         "w": "It goes round in a circle."
+        },
+        {
+         "t": " porque Penélope Cruz es famosa",
+         "q": 0,
+         "k": "off",
+         "w": "The actress is not an argument."
+        }
+       ],
+       "q": 1,
+       "w": "A good reason, but the plainest connector for it.",
+       "k": "str"
+      },
+      {
+       "t": "hasta el punto de que",
+       "asks": "how far does it go? You need the extreme case.",
+       "ends": [
+        {
+         "t": " hasta el punto de que Raimunda asume un crimen para proteger a su hija",
+         "q": 2,
+         "en": "asumir = to take on"
+        },
+        {
+         "t": " hasta el punto de que son mujeres",
+         "q": 0,
+         "k": "con",
+         "w": "That is not an extreme case of anything."
+        },
+        {
+         "t": " hasta el punto de que se ayudan",
+         "q": 0,
+         "k": "rep",
+         "w": "The same idea again."
+        }
+       ],
+       "q": 2,
+       "g": [
+        "hasta el punto de que",
+        "to such a point that"
+       ]
+      },
+      {
+       "t": "frente a",
+       "asks": "what stands opposite?",
+       "ends": [
+        {
+         "t": ", frente a unos hombres ausentes o violentos",
+         "q": 2
+        },
+        {
+         "t": ", frente al restaurante",
+         "q": 0,
+         "k": "con",
+         "w": "Here «frente a» is an address. You need an idea."
+        },
+        {
+         "t": ", frente a las mujeres del pueblo",
+         "q": 0,
+         "k": "con",
+         "w": "The village women are on the same side."
+        }
+       ],
+       "q": 2,
+       "g": [
+        "frente a",
+        "as opposed to"
+       ]
+      },
+      {
+       "t": "a pesar de",
+       "asks": "what could have broken it?",
+       "ends": [
+        {
+         "t": ", a pesar de los silencios que separan a madres e hijas",
+         "q": 2
+        },
+        {
+         "t": ", a pesar de la solidaridad",
+         "q": 0,
+         "k": "con",
+         "w": "«a pesar de» needs an obstacle."
+        },
+        {
+         "t": ", a pesar del viento",
+         "q": 0,
+         "k": "off",
+         "w": "It is windy in the village. Nobody stops helping because of it."
+        }
+       ],
+       "q": 2,
+       "g": [
+        "a pesar de",
+        "in spite of"
+       ]
+      }
+     ],
+     "ao": "3"
+    },
+    {
+     "k": "What follows",
+     "after": 1,
+     "ao": "4",
+     "post": "."
+    },
+    {
+     "k": "Interpretation",
+     "opts": [
+      {
+       "t": "Me ha gustado mucho.",
+       "q": 0,
+       "k": "off",
+       "w": "A review, not an answer."
+      },
+      {
+       "t": "Esto demuestra que son solidarias.",
+       "q": 0,
+       "k": "rep",
+       "w": "That is where your sentence started."
+      },
+      {
+       "t": "El grupo de mujeres sustituye así a la familia tradicional.",
+       "q": 2,
+       "en": "sustituir a = to replace",
+       "g": [
+        "sustituye",
+        "replaces"
+       ]
+      },
+      {
+       "t": "El director convierte la cocina en un espacio de resistencia.",
+       "q": 2,
+       "en": "convertir en = to turn into",
+       "g": [
+        "convierte",
+        "turns"
+       ]
+      },
+      {
+       "t": "Los hombres no sirven para nada.",
+       "q": 0,
+       "k": "over",
+       "w": "The film criticises some men. You have condemned them all."
+      }
+     ],
+     "ao": "4"
+    }
+   ],
+   "clash": [],
+   "why": "«frente a» sets two worlds against each other, «a pesar de» shows what the solidarity had to overcome."
+  },
+  {
+   "title": "Volver: la muerte",
+   "q": "¿Cómo trata Almodóvar el tema de la muerte?",
+   "parts": [
+    {
+     "k": "Opening",
+     "opts": [
+      {
+       "t": "En Volver,",
+       "q": 1,
+       "k": "str",
+       "w": "It gives a place, not an opinion.",
+       "en": "in Volver"
+      },
+      {
+       "t": "Creo que",
+       "q": 1,
+       "k": "str",
+       "w": "Correct, and everybody writes it.",
+       "en": "I think that"
+      },
+      {
+       "t": "Conviene subrayar que",
+       "q": 2,
+       "en": "it is worth underlining that",
+       "g": [
+        "Conviene subrayar que",
+        "it is worth underlining that"
+       ]
+      },
+      {
+       "t": "Es revelador que",
+       "q": 2,
+       "en": "it is revealing that (+ subjunctive)",
+       "g": [
+        "Es revelador que",
+        "it is revealing that"
+       ],
+       "m": "subj"
+      },
+      {
+       "t": "La ciencia ha demostrado que",
+       "q": 0,
+       "k": "over",
+       "w": "Which science?",
+       "en": "science has shown that"
+      }
+     ],
+     "ao": "3"
+    },
+    {
+     "k": "Adjective",
+     "opts": [
+      {
+       "t": "grande",
+       "q": 1,
+       "k": "str",
+       "w": "It adds almost nothing.",
+       "en": "great"
+      },
+      {
+       "t": "normal",
+       "q": 1,
+       "k": "str",
+       "w": "Natural and normal: the same thing twice.",
+       "en": "normal"
+      },
+      {
+       "t": "sorprendente",
+       "q": 2,
+       "en": "surprising",
+       "g": [
+        "sorprendente",
+        "surprising"
+       ]
+      },
+      {
+       "t": "desconcertante",
+       "q": 2,
+       "en": "disconcerting",
+       "g": [
+        "desconcertante",
+        "disconcerting"
+       ]
+      },
+      {
+       "t": "aterradora",
+       "q": 0,
+       "k": "con",
+       "w": "Terrifying? They polish the graves and chat.",
+       "en": "terrifying"
+      }
+     ],
+     "ao": "3",
+     "pre": {
+      "ind": "Almodóvar trata la muerte con una naturalidad",
+      "subj": "Almodóvar trate la muerte con una naturalidad"
+     }
+    },
+    {
+     "k": "Connector",
+     "conn": [
+      {
+       "t": "y",
+       "asks": "nothing. «y» only adds one more thing, so you end up telling the story.",
+       "ends": [
+        {
+         "t": ", y hay un cementerio",
+         "q": 0,
+         "k": "desc",
+         "w": "There is. What do the women do in it?"
+        },
+        {
+         "t": ", y la muerte es natural",
+         "q": 0,
+         "k": "rep",
+         "w": "You have already said so."
+        },
+        {
+         "t": ", y hace mucho viento",
+         "q": 0,
+         "k": "desc",
+         "w": "It does. What does the wind bring?"
+        }
+       ],
+       "q": 1,
+       "w": "«y» asks for no analysis. Choose a connector that forces you to explain.",
+       "k": "str"
+      },
+      {
+       "t": "puesto que",
+       "asks": "for a reason. Not the same idea again.",
+       "ends": [
+        {
+         "t": ", puesto que las mujeres limpian las tumbas como si fueran sus casas",
+         "q": 2
+        },
+        {
+         "t": ", puesto que es algo natural",
+         "q": 0,
+         "k": "rep",
+         "w": "It goes round in a circle."
+        },
+        {
+         "t": ", puesto que Paula es joven",
+         "q": 0,
+         "k": "off",
+         "w": "Her age does not explain it."
+        }
+       ],
+       "q": 1,
+       "w": "A good reason, but the plainest connector for it.",
+       "k": "str"
+      },
+      {
+       "t": "como demuestra",
+       "asks": "for evidence. Name a precise moment.",
+       "ends": [
+        {
+         "t": ", como demuestra la primera escena en el cementerio",
+         "q": 2
+        },
+        {
+         "t": ", como demuestra la película",
+         "q": 0,
+         "k": "vag",
+         "w": "Which scene, which moment?"
+        },
+        {
+         "t": ", como demuestra la muerte",
+         "q": 0,
+         "k": "rep",
+         "w": "The same idea is not evidence."
+        }
+       ],
+       "q": 2,
+       "g": [
+        "como demuestra",
+        "as shown by"
+       ]
+      },
+      {
+       "t": "incluso cuando",
+       "asks": "where would you least expect it?",
+       "ends": [
+        {
+         "t": ", incluso cuando Raimunda tiene que esconder un cadáver",
+         "q": 2,
+         "en": "esconder = to hide"
+        },
+        {
+         "t": ", incluso cuando habla de la muerte",
+         "q": 0,
+         "k": "rep",
+         "w": "The same idea again."
+        },
+        {
+         "t": ", incluso cuando hace sol",
+         "q": 0,
+         "k": "off",
+         "w": "The weather is not the test."
+        }
+       ],
+       "q": 2,
+       "g": [
+        "incluso cuando",
+        "even when"
+       ]
+      },
+      {
+       "t": "no para… sino para",
+       "asks": "which obvious purpose is wrong, and what is the real one?",
+       "ends": [
+        {
+         "t": ", no para reírse de los muertos, sino para acercarlos a los vivos",
+         "q": 2,
+         "en": "reírse de = to laugh at"
+        },
+        {
+         "t": ", no para enterrarlos, sino para limpiarlos",
+         "q": 0,
+         "k": "desc",
+         "w": "A description of the job, not of the director's aim."
+        },
+        {
+         "t": ", no para hablar de la muerte, sino para hablar de los muertos",
+         "q": 0,
+         "k": "rep",
+         "w": "That is the same purpose twice."
+        }
+       ],
+       "q": 2,
+       "g": [
+        "sino para",
+        "but in order to"
+       ]
+      }
+     ],
+     "ao": "3"
+    },
+    {
+     "k": "What follows",
+     "after": 1,
+     "ao": "4",
+     "post": "."
+    },
+    {
+     "k": "Interpretation",
+     "opts": [
+      {
+       "t": "Da un poco de miedo.",
+       "q": 0,
+       "k": "vag",
+       "w": "A feeling, not an interpretation."
+      },
+      {
+       "t": "Esto demuestra que la muerte es natural.",
+       "q": 0,
+       "k": "rep",
+       "w": "That is where your sentence started."
+      },
+      {
+       "t": "El humor permite así hablar de un dolor que nadie nombra.",
+       "q": 2,
+       "en": "un dolor = a pain",
+       "g": [
+        "permite así",
+        "thus makes it possible"
+       ]
+      },
+      {
+       "t": "El regreso de Irene simboliza todo lo que quedó sin decir.",
+       "q": 2,
+       "en": "el regreso = the return",
+       "g": [
+        "simboliza",
+        "symbolises"
+       ]
+      },
+      {
+       "t": "En España nadie tiene miedo a la muerte.",
+       "q": 0,
+       "k": "over",
+       "w": "One village, one film."
+      }
+     ],
+     "ao": "4"
+    }
+   ],
+   "clash": [],
+   "why": "A film answer needs a scene. «como demuestra» forces you to name one, and «incluso cuando» forces you to choose the most surprising."
+  }
+ ],
+ "defi": {
+  "task": "Write two sentences of your own on another character or scene. Use one connector from the session, and let it do the analysis.",
+  "start": "«Cabe destacar que…», «… hasta el punto de…», «…, a diferencia de…», «… denuncia así…»",
+  "ideas": [
+   [
+    "a connector that asks for analysis",
+    "hasta el punto|en la medida|de modo que|aunque|mientras que|a diferencia de|frente a|a pesar de|como si|sin que|de ahi que|lo que no significa|lo cual|a costa de|como demuestra|incluso cuando|sino|siempre que|ya que|puesto que|ahora que|lo que demuestra|para que"
+   ],
+   [
+    "a word of interpretation (revelar, denunciar, simbolizar, subrayar…)",
+    "revel|denunci|simboli|subray|sugier|refleja|encarn|pone de manifiesto|metafora"
+   ]
+  ],
+  "model": "Cabe destacar que Martirio traiciona a Adela, hasta el punto de mentir sobre la muerte de Pepe. Este gesto revela unos celos que el encierro ha convertido en odio."
+ },
+ "srcTitle": "Where the words and facts come from",
+ "src": [
+  [
+   "Pearson Edexcel, A-Level Spanish 9SP0, mark schemes and marking principles",
+   ""
+  ],
+  [
+   "La casa de Bernarda Alba (Federico García Lorca, 1936) and Volver (Pedro Almodóvar, 2006). The sentences are about the works; none of them is a quotation.",
+   ""
+  ]
+ ]
+};
+</script>
+<script>window.BBA_KIT = {check:false, save:false, enter:false, core:false, parts:false};</script>
+<script src="bba-kit-es.js" defer></script>
+<script src="bba-games.js" defer></script>
+<script src="bba-send-strip.js" defer></script>
+</body>
+</html>

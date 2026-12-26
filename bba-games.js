@@ -62,7 +62,7 @@ function finish(){ var z = report(), left = []; ROUNDS.forEach(function(r,i){ if
   endBox.innerHTML=""; endBox.appendChild(el("p","big", left.length? z.c+" of "+z.n+" right so far":"All "+z.n+" right"));
   if (left.length){ endBox.appendChild(el("p",null,"Replay a round to put it right. Every one you correct counts.")); var rw=el("div","row"); left.forEach(function(i){ rw.appendChild(el("button","b",L.round+" "+(i+1),function(){ go(i); stage.scrollIntoView({behavior:"smooth"}); })); }); endBox.appendChild(rw); }
   else endBox.appendChild(el("p",null,"Try the "+L.defi+" below, or download your revision sheet from the bar at the bottom."));
-  endBox.scrollIntoView({behavior:"smooth",block:"center"}); }
+  var fo=document.querySelector("details.fold"); if(fo) fo.open=true; endBox.scrollIntoView({behavior:"smooth",block:"center"}); }
 
 /* choose the best of several sentences. done(ok, option, tries) */
 function choose(host, opts, done, noShuffle){ var box = el("div","row"), f = fbox(), n = 0, over = false;
@@ -342,10 +342,279 @@ ENG.duel = {items:function(){ return ["weak","rip"]; }, play:function(r,h){
         mark("rip",ok,{q:r.att,a:t.value.trim(),want:r.model,why:r.mwhy,tries:n}); if(!ok) again(row); nextBtn(row); w.appendChild(row); })); }
   }
 }};
+/* the people of the online coaching sessions, all invented */
+var CAST=[{n:["Camille","Álex"],skin:"#E8B98F",hair:"#3A2418",top:"#2F7D62",style:"curly",glasses:1},
+ {n:["Gaspard","Gonzalo"],skin:"#F4CDAE",hair:"#8A4B22",top:"#3B4F8C",style:"side"},
+ {n:["Inès","Inés"],skin:"#C98E63",hair:"#17131A",top:"#B4384F",style:"long",ear:1},
+ {n:["Malik","Samuel"],skin:"#8A5736",hair:"#17120F",top:"#D9982B",style:"short",beard:1},
+ {n:["Naomi","Noa"],skin:"#6F4429",hair:"#1B1210",top:"#2E86A8",style:"bun",ear:1}];
+/* invented examiners: no real person, no exam board */
+var EXAM=[{n:"Brenda",from:"Billericay",brow:"#8A5A12",skin:"#F2C6A6",hair:"#F0CF6B",top:"#D6478A",style:"curly",ear:1,glasses:1,bore:"nails",say:"has marked two hundred essays since Tuesday"},
+ {n:"Gareth",from:"Grimsby",skin:"#EDBE9C",hair:"#8C3F1D",top:"#33506B",style:"short",beard:1,bore:"watch",say:"has a train at ten and a red pen in every pocket"},
+ {n:"Clive",from:"Clacton-on-Sea",brow:"#6F7480",skin:"#F4D3BC",hair:"#D5D7DE",top:"#5B2E3F",style:"side",tache:1,bow:1,bore:"watch",say:"last smiled at an essay in 1998"},
+ {n:"Maureen",from:"Morecambe",brow:"#6B6E7C",skin:"#F0C9AE",hair:"#B9BCC8",top:"#6A4C93",style:"bun",pearls:1,glasses:1,bore:"phone",say:"knits while she marks, and never drops a stitch"},
+ {n:"Sandra",from:"Sunderland",skin:"#F3CDB2",hair:"#B5421F",top:"#1E8A85",style:"long",ear:1,bore:"phone",say:"can hear a plot summary coming from three streets away"},
+ {n:"Barry",from:"Bolton",brow:"#5B5F6B",skin:"#F0C4A4",hair:"#7A7F8C",top:"#1C2F5C",style:"short",tache:1,bore:"phone",say:"has never marked an essay without shouting at it"}];
+/* every pose is a set of numbers, so faces and arms can glide from one to the next */
+var POSE={
+ wait:{bl:0,br:0,bly:0,bry:0,px:0,py:0,lid:.12,m:0,mo:0,lx:-52,ly:196,rx:52,ry:196,t:0,s:1},
+ brow:{bl:8,br:-16,bly:3,bry:-13,px:0,py:0,lid:.3,m:-.25,mo:0,lx:-52,ly:196,rx:52,ry:196,t:-3,s:1},
+ yawn:{bl:-8,br:8,bly:-8,bry:-8,px:0,py:0,lid:.9,m:0,mo:1,lx:-52,ly:196,rx:16,ry:112,t:5,s:1},
+ watch:{bl:-4,br:-12,bly:0,bry:-7,px:-5,py:5,lid:.35,m:-.6,mo:0,lx:-34,ly:150,rx:-8,ry:160,t:-4,s:1,p:"watch"},
+ phone:{bl:0,br:-10,bly:0,bry:-5,px:5,py:6,lid:.45,m:-.3,mo:0,lx:-52,ly:196,rx:42,ry:140,t:6,s:1,p:"phone"},
+ nails:{bl:0,br:-14,bly:0,bry:-9,px:6,py:3,lid:.4,m:-.4,mo:0,lx:-52,ly:196,rx:50,ry:126,t:5,s:1,p:"nails"},
+ roll:{bl:-6,br:6,bly:-9,bry:-9,px:3,py:-7,lid:.05,m:-.5,mo:0,lx:-30,ly:192,rx:30,ry:192,t:-6,s:1},
+ more:{bl:-10,br:10,bly:-10,bry:-10,px:0,py:0,lid:0,m:.1,mo:.25,lx:-78,ly:140,rx:78,ry:140,t:3,s:1},
+ lost:{bl:18,br:-6,bly:5,bry:-12,px:-3,py:-2,lid:.1,m:-.45,mo:.12,lx:-52,ly:196,rx:36,ry:62,t:11,s:1,p:"q"},
+ palm:{bl:14,br:-14,bly:4,bry:4,px:0,py:4,lid:.95,m:-.7,mo:0,lx:-52,ly:196,rx:4,ry:70,t:8,s:1},
+ coat:{bl:14,br:-14,bly:3,bry:3,px:-6,py:0,lid:.25,m:-.8,mo:0,lx:-60,ly:150,rx:60,ry:150,t:-3,s:1,p:"hat"},
+ lean:{bl:-6,br:6,bly:-10,bry:-10,px:0,py:1,lid:0,m:.55,mo:.1,lx:-24,ly:128,rx:24,ry:128,t:0,s:1.09},
+ wow:{bl:-10,br:10,bly:-15,bry:-15,px:0,py:0,lid:0,m:.7,mo:.55,lx:-20,ly:120,rx:20,ry:120,t:0,s:1.08},
+ clap:{bl:-6,br:6,bly:-11,bry:-11,px:0,py:0,lid:.05,m:1,mo:.4,lx:-9,ly:118,rx:9,ry:118,t:0,s:1.08,p:"clap"},
+ sweat:{bl:-14,br:14,bly:-4,bry:-4,px:7,py:1,lid:.05,m:-.4,mo:.1,lx:-52,ly:196,rx:20,ry:86,t:-5,s:1,p:"sweat"},
+ glad:{bl:-4,br:4,bly:-7,bry:-7,px:5,py:0,lid:.1,m:.8,mo:.1,lx:-52,ly:196,rx:52,ry:196,t:3,s:1.02}};
+var calm=false; try{ calm=matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
+function person(c){
+  var g=document.createElementNS("http://www.w3.org/2000/svg","g"), hb="", hf="";
+  if(c.style==="long") hb='<path d="M-44 44C-52-14 52-14 44 44l8 92h-104z" fill="'+c.hair+'"/>';
+  if(c.style==="curly") hb=[[-36,16],[-40,38],[36,16],[40,38],[-26,-4],[26,-4],[0,-12],[-38,58],[38,58]].map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="18" fill="'+c.hair+'"/>';}).join("");
+  if(c.style==="bun") hb='<circle cx="0" cy="-20" r="17" fill="'+c.hair+'"/><ellipse cx="0" cy="24" rx="41" ry="36" fill="'+c.hair+'"/>';
+  hf={long:'<path d="M-38 34C-40-14 40-14 38 34 24 12 4 6-8 4-14 18-28 24-38 34z"/>',curly:'<path d="M-36 24C-34-10 34-10 36 24 20 6-20 6-36 24z"/>',bun:'<path d="M-37 30C-40-12 40-12 37 30 26 10 10 4 0 4S-26 10-37 30z"/>',side:'<path d="M-38 32C-44-16 34-24 39 26 24 14 4 12-18 8-26 14-32 22-38 32z"/>',short:'<path d="M-37 28C-40-14 40-14 37 28 34 12 22 6 0 6S-34 12-37 28z"/>'}[c.style].replace("<path",'<path fill="'+c.hair+'"');
+  g.innerHTML='<g class="body"><path d="M-74 220c0-70 22-94 74-94s74 24 74 94z" fill="'+c.top+'"/><path d="M-13 92h26v34c-6 12-20 12-26 0z" fill="'+c.skin+'"/>'+(c.pearls?'<path d="M-24 126q24 26 48 0" fill="none" stroke="#FFF7E6" stroke-width="6" stroke-dasharray="1 8" stroke-linecap="round"/>':'')+(c.bow?'<path d="M0 130l-17-9v18zM0 130l17-9v18z" fill="#C0392B"/>':'')+'</g>'+
+   '<g class="head"><g>'+hb+'</g><circle cx="-38" cy="50" r="8" fill="'+c.skin+'"/><circle cx="38" cy="50" r="8" fill="'+c.skin+'"/>'+(c.ear?'<circle cx="-39" cy="64" r="4" fill="#E8C24A"/><circle cx="39" cy="64" r="4" fill="#E8C24A"/>':'')+
+   '<ellipse cx="0" cy="50" rx="37" ry="46" fill="'+c.skin+'"/>'+(c.beard?'<path d="M-36 56c0 34 18 46 36 46s36-12 36-46c-6 14-14 16-36 16s-30-2-36-16z" fill="'+c.hair+'"/>':'')+hf+
+   '<ellipse cx="-15" cy="47" rx="9" ry="8" fill="#fff"/><ellipse cx="15" cy="47" rx="9" ry="8" fill="#fff"/><g class="pu"><circle cx="-15" cy="47" r="4.4" fill="#201A18"/><circle cx="15" cy="47" r="4.4" fill="#201A18"/></g>'+
+   '<rect class="l1" x="-25" y="38" width="20" height="0" fill="'+c.skin+'"/><rect class="l2" x="5" y="38" width="20" height="0" fill="'+c.skin+'"/>'+
+   (c.glasses?'<g fill="none" stroke="#222B45" stroke-width="2.4"><circle cx="-15" cy="47" r="12.5"/><circle cx="15" cy="47" r="12.5"/><path d="M-3 46q3-3 6 0"/></g>':'')+
+   '<path class="b1" d="M-27 32q12-7 23 0" fill="none" stroke="'+(c.brow||c.hair)+'" stroke-width="5.5" stroke-linecap="round"/><path class="b2" d="M4 32q12-7 23 0" fill="none" stroke="'+(c.brow||c.hair)+'" stroke-width="5.5" stroke-linecap="round"/>'+
+   '<path d="M0 50q6 9 0 12" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="2.6" stroke-linecap="round"/><path class="mo" fill="#7A2230" stroke="'+(c.beard?"#E9B9A0":"#7A2230")+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+(c.tache?'<path d="M0 68c-8-6-20-2-24 5 10-1 18 2 24-1 6 3 14 0 24 1-4-7-16-11-24-5z" fill="'+c.hair+'"/>':'')+
+   '<path class="hat" d="M-52 12h104v7h-104zM-32 13c0-42 64-42 64 0z" fill="#2B2F3D" opacity="0"/></g>'+
+   '<path class="a1" fill="none" stroke="'+c.top+'" stroke-width="22" stroke-linecap="round"/><path class="a2" fill="none" stroke="'+c.top+'" stroke-width="22" stroke-linecap="round"/><g class="h1"><circle r="13" fill="'+c.skin+'"/><g class="wa" opacity="0"><rect x="-16" y="8" width="30" height="9" rx="3" fill="#333"/><circle cx="0" cy="12" r="9" fill="#F3E9C8" stroke="#333" stroke-width="2.4"/><path d="M0 12V7M0 12h4" stroke="#333" stroke-width="1.6"/></g></g>'+
+   '<g class="h2"><g class="ph" opacity="0"><rect x="-13" y="-30" width="22" height="38" rx="4" fill="#20242F"/><rect x="-10" y="-26" width="16" height="28" fill="#9FD4F5"/></g><g class="gla" opacity="0"><path d="M-10-42h20l-3 22c-3 8-11 8-14 0z" fill="#B4384F" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><path d="M0-14V8" stroke="#fff" stroke-width="3"/></g><circle r="13" fill="'+c.skin+'"/><g class="na" opacity="0" fill="#E2476B"><circle cx="-8" cy="-10" r="3"/><circle cx="0" cy="-13" r="3"/><circle cx="8" cy="-10" r="3"/></g></g>'+
+   '<text class="qq" x="48" y="4" font-size="42" font-weight="800" fill="#F6E9B8" opacity="0">?</text><path class="sw" d="M-44 14c-7 11-5 17 0 17s7-6 0-17z" fill="#8FD0F0" opacity="0"/>';
+  var now={}, q=function(s){return g.querySelector(s);}, raf=0, prop="";
+  function draw(v,tm){ var o=v.mo, m=v.m, cy=80, w=13-3*o, top=cy-o*6, d, cl=prop==="clap"&&!calm?Math.abs(Math.sin(tm/90))*13:0, bob=calm?0:Math.sin(tm/900)*1.2;
+    q(".head").setAttribute("transform","translate(0 "+bob+") rotate("+v.t+" 0 96)");
+    q(".b1").setAttribute("transform","translate(0 "+v.bly+") rotate("+v.bl+" -15 32)"); q(".b2").setAttribute("transform","translate(0 "+v.bry+") rotate("+v.br+" 15 32)");
+    q(".pu").setAttribute("transform","translate("+v.px+" "+v.py+")"); var bl=!calm&&(tm%3900)<130?1:v.lid; q(".l1").setAttribute("height",18*bl); q(".l2").setAttribute("height",18*bl);
+    d="M"+(-w)+" "+(top-m*4)+"Q0 "+(top+m*9-o*4)+" "+w+" "+(top-m*4); d+= o>.06||m>.75 ? "Q0 "+(cy+m*13+o*24)+" "+(-w)+" "+(top-m*4)+"z" : ""; q(".mo").setAttribute("d",d); q(".mo").setAttribute("fill-opacity",o>.06||m>.75?1:0);
+    var L=[v.lx-cl,v.ly],R=[v.rx+cl,v.ry]; q(".a1").setAttribute("d","M-60 160Q"+(-86+(L[0]+52)*.1)+" "+(200+(L[1]-196)*.25)+" "+L[0]+" "+L[1]); q(".a2").setAttribute("d","M60 160Q"+(86+(R[0]-52)*.1)+" "+(200+(R[1]-196)*.25)+" "+R[0]+" "+R[1]);
+    q(".h1").setAttribute("transform","translate("+L+")"); q(".h2").setAttribute("transform","translate("+R+")"); }
+  function pr(n){ prop=n||""; [["wa","watch"],["ph","phone"],["gla","glass"],["na","nails"],["qq","q"],["hat","hat"],["sw","sweat"]].forEach(function(x){ q("."+x[0]).setAttribute("opacity",x[1]===prop?1:0); }); }
+  var from=null,to=null,t0=0; for(var z in POSE.wait) now[z]=POSE.wait[z];
+  function loop(tm){ if(!g.isConnected){ raf=0; return; } if(to){ var k=calm?1:Math.min(1,(tm-t0)/420), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2; for(var z in POSE.wait) now[z]=from[z]+(to[z]-from[z])*e; if(k>=1) to=null; }
+    draw(now,tm); if(!calm||to) raf=requestAnimationFrame(loop); else raf=0; }
+  g.pose=function(n){ var P=POSE[n]; from={}; for(var z in POSE.wait) from[z]=now[z]; to=P; t0=performance.now(); pr(P.p); g.dataset.pose=n; if(!raf) raf=requestAnimationFrame(loop); };
+  draw(now,1000); return g; }
+function mini(c){ var s=document.createElementNS("http://www.w3.org/2000/svg","svg"); s.setAttribute("viewBox","-62 -42 124 176"); s.setAttribute("aria-hidden","true"); s.appendChild(person(c)); s.querySelectorAll(".a1,.a2,.h1,.h2").forEach(function(x){ x.remove(); }); return s; }
+function guests(){ return S.who||(S.who={me:0,you:0}); }
+function nameOf(i){ return CAST[i].n[ES?1:0]; }
+/* ================================================================ EN LIGNE
+   An online coaching session: a video call, a chat whose answers arrive with a delay, and voice messages.
+   One sentence, one slider for each part. Every slider runs from plain to too much. The connector is the slider that
+   matters: it decides which kind of ending may follow. "Search the internet" is the cheat: boastful rubbish and one
+   sober, useful result; the coach always notices. */
+POSE.type={bl:3,br:-3,bly:2,bry:2,px:-3,py:6,lid:.35,m:-.15,mo:0,lx:-30,ly:190,rx:30,ry:190,t:5,s:1};
+POSE.glare={bl:16,br:-16,bly:5,bry:5,px:-2,py:0,lid:.42,m:-.3,mo:0,lx:-52,ly:196,rx:52,ry:196,t:-7,s:1.06};
+/* each coach has a picture on the wall: 150 x 108, drawn here, no brand and no badge */
+var WALL={
+ Brenda:["#5E7F93","#F3B9CB",'<path d="M14 90q0-8 14-11 24-6 42-27 12-16 26-28 8-6 15 2 5 8 1 20-5 12-16 16-14 5-22 16-8 13-24 13H20q-6 0-6-1z" fill="#fff" stroke="#6B6F80" stroke-width="2.5" stroke-linejoin="round"/><path d="M58 63q8 2 18-6 14-11 24-32" fill="#E9DDE3" stroke="#6B6F80" stroke-width="2" stroke-linejoin="round"/><path d="M112 44q3 26 4 47h-6q-1-20-13-30 11-5 15-17z" fill="#fff" stroke="#6B6F80" stroke-width="2.5" stroke-linejoin="round"/>'],
+ Gareth:["#4B5D52","#DCE9EC",'<path d="M26 54q34-34 74 0-40 34-74 0z" fill="#8FB0BC" stroke="#4E6A75" stroke-width="2.5"/><path d="M98 54l26-20v40z" fill="#8FB0BC" stroke="#4E6A75" stroke-width="2.5" stroke-linejoin="round"/><circle cx="44" cy="49" r="4" fill="#20242F"/><path d="M58 40q8 14 0 28M70 38q8 16 0 32" fill="none" stroke="#4E6A75" stroke-width="2"/>'],
+ Clive:["#5C4A55","#BFE1EE",'<path d="M0 78h150v30H0z" fill="#EBD39B"/><path d="M38 88L98 30M98 88L52 40" stroke="#8A5A2B" stroke-width="5" stroke-linecap="round"/><path d="M54 34q10 30 50 44l-8 10Q52 74 44 44z" fill="#fff" stroke="#C9372C" stroke-width="2"/><path d="M57 45q14 24 44 36M50 40q12 30 48 45" stroke="#C9372C" stroke-width="4" fill="none"/><circle cx="124" cy="22" r="11" fill="#F5C542"/>'],
+ Maureen:["#6D6483","#D6E8EE",'<path d="M0 88h150v20H0z" fill="#E6D3A3"/><path d="M40 48q31-58 62 0" fill="none" stroke="#7E8794" stroke-width="3"/><g transform="translate(50 42) rotate(-18)"><path d="M-11 3A11 11 0 1 1 11 3L3 10H-3z" fill="#F6E7CB" stroke="#A07C48" stroke-width="1.8" stroke-linejoin="round"/><path d="M0 9V-8M-1 9L-7-5M1 9L7-5M-2 9L-10 1M2 9L10 1" stroke="#C39A60" stroke-width="1.3"/></g><g transform="translate(71 37) rotate(6)"><path d="M-11 3A11 11 0 1 1 11 3L3 10H-3z" fill="#F6E7CB" stroke="#A07C48" stroke-width="1.8" stroke-linejoin="round"/><path d="M0 9V-8M-1 9L-7-5M1 9L7-5M-2 9L-10 1M2 9L10 1" stroke="#C39A60" stroke-width="1.3"/></g><g transform="translate(92 41) rotate(20)"><path d="M-11 3A11 11 0 1 1 11 3L3 10H-3z" fill="#F6E7CB" stroke="#A07C48" stroke-width="1.8" stroke-linejoin="round"/><path d="M0 9V-8M-1 9L-7-5M1 9L7-5M-2 9L-10 1M2 9L10 1" stroke="#C39A60" stroke-width="1.3"/></g><g transform="translate(60 26) rotate(-8)"><path d="M-11 3A11 11 0 1 1 11 3L3 10H-3z" fill="#F6E7CB" stroke="#A07C48" stroke-width="1.8" stroke-linejoin="round"/><path d="M0 9V-8M-1 9L-7-5M1 9L7-5M-2 9L-10 1M2 9L10 1" stroke="#C39A60" stroke-width="1.3"/></g><g transform="translate(82 25) rotate(14)"><path d="M-11 3A11 11 0 1 1 11 3L3 10H-3z" fill="#F6E7CB" stroke="#A07C48" stroke-width="1.8" stroke-linejoin="round"/><path d="M0 9V-8M-1 9L-7-5M1 9L7-5M-2 9L-10 1M2 9L10 1" stroke="#C39A60" stroke-width="1.3"/></g><path d="M36 48h70l-9 50H45z" fill="#C9372C" stroke="#7E1F18" stroke-width="2.5" stroke-linejoin="round"/><path d="M36 48h70l-2 10H38z" fill="#E05A4E"/>'],
+ Sandra:["#3F6F78","#E7ECF2",'<path d="M16 76v-14q2-8 14-10l12-2q12-20 34-20h16q18 0 28 20l10 3q6 3 6 12v11z" fill="#C9372C" stroke="#7E1F18" stroke-width="2.5" stroke-linejoin="round"/><path d="M50 50q8-13 24-13h4v13zM84 50V37h8q12 0 19 13z" fill="#CFE6F2"/><circle cx="42" cy="77" r="12" fill="#262B36"/><circle cx="42" cy="77" r="5" fill="#C8CDD8"/><circle cx="110" cy="77" r="12" fill="#262B36"/><circle cx="110" cy="77" r="5" fill="#C8CDD8"/><path d="M130 60h6" stroke="#F5C542" stroke-width="5" stroke-linecap="round"/>'],
+ Barry:["#52606E","#CFE3C6",'<path d="M46 24l16-8q13 10 26 0l16 8 14 22-15 9-6-9v44H53V46l-6 9-15-9z" fill="#fff" stroke="#1C2F5C" stroke-width="2.5" stroke-linejoin="round"/><path d="M62 16q13 12 26 0" fill="none" stroke="#1C2F5C" stroke-width="5"/><path d="M34 48l13 7M116 48l-13 7" stroke="#C9372C" stroke-width="4"/><circle cx="124" cy="86" r="13" fill="#fff" stroke="#20242F" stroke-width="2"/><path d="M124 79l6 5-2 7h-8l-2-7z" fill="#20242F"/>']};
+var TALK={Brenda:["I had this very sentence on Tuesday. Forty times.","Better. I have put my nail file away.","I may have to tell my sister about this one."],
+ Gareth:["At this rate I'll be logged off by five past.","I've turned the kettle off for this. Carry on.","Forget the time. Say that again."],
+ Clive:["I have seen parking tickets with more to say.","Hm. One of my eyebrows moved. Did you see?","That was a smile. It will not happen again."],
+ Maureen:["I've knitted a whole sleeve waiting for the point.","Ooh. I nearly dropped a stitch.","There. You've made me drop one."],
+ Sandra:["I heard that one coming from Newcastle.","Now I'm listening with both ears.","Say that again. Slowly. I want to enjoy it."],
+ Barry:["That's gone over the bar and into the car park.","On target. The keeper saved it.","Top corner! Get in!"]};
+var CAUGHT={Brenda:["Your face has just gone blue. Is that another window?","The blue face again. I am not saying anything. I am only writing it down."],
+ Gareth:["I can hear typing. I'm not typing.","That's your typing, that is. I've got a cat and even she noticed."],
+ Clive:["Your eyes are going from left to right. I am in the middle.","You are reading. I can always tell. It is my only joy."],
+ Maureen:["What are you looking up, there?","That's two rows I've knitted while you were on the internet."],
+ Sandra:["I can see a search box in your eyeballs.","Same search box. Same eyeballs."],
+ Barry:["Offside! You're looking at another window.","That's a second yellow. Eyes on the pitch."]};
+var SITES=ES?[["frases-magicas","★★★★★ Guaranteed A*! Teachers HATE this phrase!"],["deberes-en-2-minutos","Copied by 14,000 students. What could go wrong?"],["lo-dijo-mi-profe","My cousin used it and he passed, I think."],["top-10-de-frases","Number 4 will amaze your examiner!"]]:[["phrases-magiques","★★★★★ Guaranteed A*! Teachers HATE this phrase!"],["devoirs-finis-en-2-minutes","Copied by 14,000 students. What could go wrong?"],["ma-prof-ma-dit","My cousin used it and he passed, I think."],["top-10-des-phrases","Number 4 will amaze your examiner!"]];
+var NOTE={desc:["DESCRIPTIVE","RELIES ON DESCRIPTION RATHER THAN ANALYSIS","GENERALISED COMMENTS"],rep:["REPETITIVE EXPRESSION","REPETITIVE","REPETITIVE"],vag:["LIMITED INTERPRETATION","MOSTLY GENERALISED","LIMITED JUSTIFICATION"],over:["SIMPLISTIC JUSTIFICATION","LIMITED JUSTIFICATION","LIMITED JUSTIFICATION"],off:["LOSES FOCUS ON THE QUESTION","LOSS OF FOCUS","LOSES FOCUS ON THE WRITTEN SOURCES"],con:["CONFUSION","CONTRADICTORY","LACKS CLARITY"],gram:["COMPLEX LANGUAGE… ALMOST","COMPLEX LANGUAGE… ALMOST","COMPLEX LANGUAGE… ALMOST"],int:["","REQUIRES PROMPTING",""],one:["","","LIMITED REFERENCE TO NAMED WRITTEN SOURCES"],str:["STRAIGHTFORWARD","STRAIGHTFORWARD","STRAIGHTFORWARD"]};
+var NOTE2={3:{lift:"UNTARGETED LIFT",con:"REJECT",vag:"NO ELABORATION",over:"REJECT",off:"REJECT: NOT IN THE TEXT",pro:"WRONG USE OF PRONOUN",cmp:"NO COMPARISON",str:"ACCEPTED, BUT THIN"},
+ 4:{lit:"REJECT: NOT ENGLISH YET",con:"REJECT: CHANGES THE MEANING",tense:"REJECT: TENSE",over:"REJECT: YOU HAVE ADDED SOMETHING",str:"ACCEPTABLE"},
+ 5:{tense:"REJECT: TENSE",verb:"REJECT: VERB ENDING",agr:"REJECT: AGREEMENT",lit:"REJECT: WORD FOR WORD",gram:"REJECT: STRUCTURE",con:"REJECT: CHANGES THE MEANING",str:"ACCEPTABLE"}};
+function noteOf(k,P){ return P<3?NOTE[k||"str"][P]:NOTE2[P][k||"str"]; }
+var AOS={"4":"Ideas and analysis (AO4)","3":"Range of language (AO3)","1":"Interaction (AO1)","2":"Response to written sources (AO2)"}, BAND=["low","lower middle","upper middle","top"];
+
+/* speech to text, on the device or not at all: the voice of a student never goes to an outside service. */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition||null, TR={mode:null,chosen:null}, TL=function(){ return ES?"es-ES":"fr-FR"; };
+function trCheck(cb){ if(!SR||typeof SR.available!=="function"){ TR.mode="none"; return cb(); } if(TR.chosen){ TR.mode=TR.chosen; return cb(); }
+  var done=false, fin=function(m){ if(!done){ done=true; TR.mode=m; cb(); } }; setTimeout(function(){ fin("none"); },2500); try{ SR.available({langs:[TL()],processLocally:true}).then(function(s){ fin(s==="available"?"local":s==="downloadable"||s==="downloading"?"pack":"none"); },function(){ fin("none"); }); }catch(e){ fin("none"); } }
+function listen(live){ var r, txt="", on=true, last="", err=""; try{ r=new SR(); r.lang=TL(); r.continuous=true; r.interimResults=true; if(!("processLocally" in r)) return null; r.processLocally=true; }catch(e){ return null; }
+  var base=""; r.onresult=function(e){ txt=""; var mid=""; for(var i=0;i<e.results.length;i++){ if(e.results[i].isFinal) txt+=e.results[i][0].transcript+" "; else mid+=e.results[i][0].transcript; } last=(base+txt+mid).replace(/\s+/g," ").trim(); live(last); };
+  r.onerror=function(e){ err=e.error||"error"; if(/not-allowed|service|language|audio-capture|network/.test(err)) on=false; }; r.onend=function(){ if(!on) return; base=last?last+" ":""; try{ r.start(); }catch(e){ on=false; } };
+  try{ r.start(); }catch(e){ return null; }
+  return {stop:function(cb){ on=false; try{ r.stop(); }catch(e){} setTimeout(function(){ cb(last,err); },900); },kill:function(){ on=false; try{ r.abort(); }catch(e){} }}; }
+
+ENG.coach={items:function(){ return ["build","keep"]; }, play:function(r,h){
+  var W=guests(), tutor=r.place==="tutor", X=EXAM[tutor?1:W.you], N=X.n, P=r.paper||0, sends=0, over=false, val=r.parts.map(function(){ return 0; }), flag={}, looked=0, bill=S.bill||0, idle=0;
+  if(P>2&&!r.mixed){ r.mixed=1; r.parts.forEach(function(p){ if(!p.opts) return; do{ p.opts=shuffle(p.opts); }while(p.opts[0].q>0); }); }
+  var ci=-1; r.parts.forEach(function(p,i){ if(p.conn) ci=i; }); if(ci>=0) r.parts[ci].conn.forEach(function(c){ if(!c.mix) c.mix=shuffle(c.ends); });
+  function opts(i){ var p=r.parts[i]; return p.conn?p.conn:p.after?r.parts[ci].conn[val[ci]].mix:p.opts; }
+  function opt(i){ return opts(i)[val[i]]; }
+  var pick=el("details","who",'<summary>Who is on the call: you are <b>'+nameOf(W.me)+'</b>'+(tutor?"":', your coach is <b>'+N+' from '+X.from+'</b>')+'. Change</summary>'); if(!S.chosen) pick.open=true;
+  [["me","You are",CAST],["you","Your coach",EXAM]].slice(0,tutor?1:2).forEach(function(z){ var b=el("div","casting"); b.appendChild(el("p","task",z[1])); z[2].forEach(function(c,i){ var x=el("button","b face"+(W[z[0]]===i?" on":""),"",function(){ W[z[0]]=i; S.chosen=1; save(); go(cur); }); x.appendChild(mini(c)); x.appendChild(el("span",null,c.from?c.n+"<small>"+c.from+"</small>":nameOf(i))); x.setAttribute("aria-pressed",W[z[0]]===i); b.appendChild(x); }); pick.appendChild(b); }); h.appendChild(pick);
+  var D=WALL[N], uid="k"+Math.random().toString(36).slice(2,7);
+  var sc=svg('<svg class="dt" viewBox="0 0 640 400" role="img" aria-label="A video call. The coach fills the screen; you are in a small window."><defs><clipPath id="'+uid+'a"><rect width="640" height="352" rx="10"/></clipPath><clipPath id="'+uid+'b"><rect x="476" y="222" width="150" height="116" rx="9"/></clipPath></defs><rect width="640" height="400" rx="12" fill="#14181F"/><g clip-path="url(#'+uid+'a)"><rect width="640" height="352" fill="'+D[0]+'"/><g transform="translate(18 44)"><rect x="-7" y="-7" width="164" height="122" rx="3" fill="#5A3E28"/><rect width="150" height="108" fill="'+D[1]+'"/>'+D[2]+'</g><g class="pB" transform="translate(310 92) scale(1.28)"></g><g class="frz" opacity="0"><rect width="640" height="352" fill="#14181F" fill-opacity=".45"/><circle cx="320" cy="176" r="20" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="80 60"/><text x="320" y="232" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">Reconnecting…</text></g></g>'+
+   '<g><rect x="473" y="219" width="156" height="122" rx="11" fill="#fff"/><g clip-path="url(#'+uid+'b)"><rect x="476" y="222" width="150" height="116" fill="#D8CDB9"/><g class="pA" transform="translate(551 242) scale(.66)"></g><rect class="blue" x="476" y="222" width="150" height="116" fill="#3E8BFF" opacity="0"/></g><text x="486" y="331" font-size="13" font-weight="700" fill="#fff" stroke="#14181F" stroke-width="3" paint-order="stroke">You</text></g>'+
+   '<text x="14" y="342" font-size="15" font-weight="700" fill="#fff" stroke="#14181F" stroke-width="3" paint-order="stroke">'+N+' · '+X.from+'</text><g transform="translate(248 358)"><rect width="36" height="34" rx="9" fill="#2E3542"/><path d="M18 7a4 4 0 0 1 4 4v6a4 4 0 0 1-8 0v-6a4 4 0 0 1 4-4zM10 17a8 8 0 0 0 16 0M18 25v4" fill="none" stroke="#fff" stroke-width="2"/><rect x="50" width="36" height="34" rx="9" fill="#2E3542"/><path d="M58 11h12v12H58zM72 15l7-4v12l-7-4z" fill="#fff"/><rect x="100" width="48" height="34" rx="9" fill="#C9372C"/><path d="M112 20q12-9 24 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>'+
+   (tutor?'<text class="mt" x="622" y="381" text-anchor="end" font-family="ui-monospace,Menlo,monospace" font-size="17" font-weight="700" fill="#FF8A4C"></text>':'')+'</svg>');
+  var me=person(CAST[W.me]), you=person(X); sc.querySelector(".pA").appendChild(me); sc.querySelector(".pB").appendChild(you);
+  function pose(n){ if(n==="bore") n=X.bore; you.pose(n); }
+  var box=el("div","dtb"), bub=el("div","bub"), sub=el("div","subt"), chat=el("div","chat"), log=el("div","log"), typing=el("p","typing"), tbl=el("div","tbl"), sent=el("p","read nsent"), dl=el("div","dials"+(P>2?" flat":"")), row=el("div","row"), net=el("div","net"), low=el("div");
+  log.setAttribute("aria-live","polite"); log.tabIndex=0; add(box,sc,bub,sub); add(chat,el("p","chh","Chat with "+N),log,typing); add(tbl,box,chat,net);
+  var hd=P===0?"Essay question: ":P===1&&!tutor?N+" says: ":P===3?"Question: ":"", src=null;
+  add(h,el("p","task",hd+md(r.q)));
+  if(r.text){ src=el("div","srct"+(r.listen?" shut":"")); if(r.listen){ var bar2=el("div","row"), hv=!!voice(), openT=function(){ src.classList.remove("shut"); };
+      if(hv){ bar2.appendChild(el("button","b","▶ Voice message",function(){ say(r.text); })); bar2.appendChild(el("button","b","▶ Slower",function(){ say(r.text,null,.78); })); } else { src.appendChild(el("p","wh","This device has no "+(ES?"Spanish":"French")+" voice, so read the message instead.")); }
+      src.appendChild(el("p","wh","A "+(ES?"Spanish":"French")+" friend of "+N+" left this message. You may play it as often as you like.")); src.appendChild(bar2); src.appendChild(el("p","read tx",md(r.text))); if(!hv) openT(); else src.appendChild(el("button","b rd","I need to read it",function(){ openT(); this.remove(); })); }
+    else src.appendChild(el("p","read tx",md(r.text))); h.appendChild(src); }
+  add(h,tbl,el("p","meta",P===1||P===2?"What you say":P===4?"Your translation":P===3?"Your answer":P===5?"Your translation":"Your sentence"),sent,dl,row,low);
+  function bubble(t,k){ bub.className="bub on "+(k||""); bub.textContent=t; }
+  function money(n){ bill+=n; S.bill=bill; var m=sc.querySelector(".mt"); if(m) m.textContent="Session £"+bill.toFixed(2); } if(tutor) money(0);
+  /* the chat: messages wait in a queue and arrive one by one. A tap on the chat brings them all at once. */
+  var Q=[], tm=0;
+  function put(m){ var d=el("div","msg "+(m.me?"me ":"")+(m.c||""),m.h); log.appendChild(d); if(m.fr&&voice()) d.appendChild(el("button","b vb","▶ Voice message",function(){ say(m.fr); })); if(m.b) d.appendChild(m.b); if(m.f) m.f(); log.scrollTop=log.scrollHeight; }
+  function next(){ clearTimeout(tm); if(!Q.length){ typing.textContent=""; return; } typing.textContent=N+" is typing…"; tm=setTimeout(function(){ if(!h.isConnected||!log.isConnected) return; put(Q.shift()); next(); },calm?0:Q[0].w||950); }
+  function post(a){ a.forEach(function(m){ if(m.me) put(m); else Q.push(m); }); next(); }
+  function flush(){ clearTimeout(tm); while(Q.length) put(Q.shift()); typing.textContent=""; }
+  log.addEventListener("click",function(e){ if(Q.length&&!e.target.closest("button")) flush(); });
+  function stub(s){ return typeof s==="string"?s:s[opt(0).m||"ind"]; }
+  function text(){ return r.parts.map(function(p,i){ return (p.pre?md(stub(p.pre))+" ":"")+'<span class="pt'+(p.after?" cn":"")+(flag[i]===0?" bad":"")+'">'+md(p.conn?"":opt(i).t)+"</span>"+(p.post||""); }).join(" ").replace(/<span class="pt[^"]*"><\/span>/g,"").replace(/\s+/g," ").replace(/ (<span class="[^"]*">)([,.])/g,"$1$2").replace(/ ([,.])/g,"$1").replace(ES?/ ([;:?!])/g:/(?!)/g,"$1").replace(ES?/ (<span class="[^"]*">)([;:])/g:/(?!)/g,"$1$2").replace(ES?/(?!)/g:/(que|Que) (<span[^>]*>)?(il |ils |on |une |un |elle |à )/g,function(m,a,b,c){ return a.slice(0,-1)+"'"+(b||"")+c; }).trim(); }
+  function paint(){ sent.innerHTML=text(); dl.querySelectorAll(".dial").forEach(function(d){ d.upd(); }); }
+  function setTo(i,v){ val[i]=v; delete flag[i]; if(r.parts[i].conn) r.parts.forEach(function(q,j){ if(q.after){ val[j]=0; delete flag[j]; } }); }
+  r.parts.forEach(function(p,i){ var d=el("div","dial"+(p.conn?" key":"")), lab=el("label","dl",md(p.k)), inp=el("input"), v=el("div","dv"), a=el("p","da"); inp.type="range"; inp.min=0; inp.step=1; inp.id="dial"+i; lab.htmlFor=inp.id;
+    d.upd=function(){ var O=opts(i), o=O[val[i]]; inp.max=O.length-1; inp.value=val[i]; inp.setAttribute("aria-valuetext",plain(o.t)); v.innerHTML=md(p.conn?"<b>"+o.t+"</b>":o.t.replace(/^[,;.] ?/,""))+(o.en?' <span class="den">'+o.en+"</span>":""); d.classList.toggle("hit",flag[i]===0); d.classList.toggle("yes",flag[i]===2); d.classList.toggle("mid",flag[i]===1); if(p.conn) a.innerHTML=md("**It asks you:** "+o.asks); };
+    inp.addEventListener("input",function(){ if(over) return; setTo(i,+inp.value); paint(); pose("type"); if(!Q.length){ typing.textContent=N+" is typing…"; clearTimeout(idle); idle=setTimeout(function(){ if(!Q.length) typing.textContent=N+" has stopped typing."; },1100); } tone(300+val[i]*60,.06); });
+    add(d,lab,inp,v,p.conn?a:null); dl.appendChild(d); });
+  function clashes(){ return (r.clash||[]).filter(function(c){ return c.w.every(function(z){ return opt(z[0]).t===z[1]; }); }); }
+  function show(){ var b=(src&&src.style.display!=="none"?src:tbl).getBoundingClientRect(); if(b.top<0||tbl.getBoundingClientRect().bottom>innerHeight+60) scrollBy({top:b.top-8,behavior:calm?"auto":"smooth"}); }
+  function send(){ if(over) return; flush(); clearTimeout(idle); sends++; net.innerHTML=""; tbl.classList.remove("srch"); blue(false); if(tutor) money(4.5); flag={}; var notes=[], sum={}, cnt={}, zero={}, plainN=0, C=clashes();
+    r.parts.forEach(function(p,i){ var o=opt(i); flag[i]=o.q; if(o.q<2) notes.push({i:i,q:o.q,n:noteOf(o.k,P),w:o.w}); });
+    C.forEach(function(c){ c.w.forEach(function(z){ flag[z[0]]=0; }); notes.push({i:c.w[1][0],q:0,n:noteOf(c.k,P),w:c.why}); });
+    r.parts.forEach(function(p,i){ var z=p.ao; sum[z]=(sum[z]||0)+flag[i]; cnt[z]=(cnt[z]||0)+1; if(flag[i]===0) zero[z]=1; if(flag[i]===1) plainN++; });
+    if(P>2){ sum={}; } notes.sort(function(a,b){ return a.q-b.q; }); var bads=notes.filter(function(n){ return n.q===0; }).length, won=!bads&&plainN<=1, avg=0; r.parts.forEach(function(p,i){ avg+=flag[i]; }); avg/=2*r.parts.length;
+    var rows=Object.keys(sum).sort().reverse().map(function(z){ var b=Math.floor(3*sum[z]/(2*cnt[z])); if(zero[z]) b=Math.min(b,1); if(won) b=3; return "<p class='bd'><b>"+AOS[z]+"</b> <span class='bx'>"+[0,1,2,3].map(function(q){ return "<i class='"+(q<=b?"f":"")+"'></i>"; }).join("")+"</span> "+BAND[b]+"</p>"; }).join(""); if(P>2){ var pt=r.parts.filter(function(p,i){ return flag[i]>0; }).length; rows="<p class='bd'><b>Marks</b> <span class='bx'>"+r.parts.map(function(_,i){ return "<i class='"+(i<pt?"f":"")+"'></i>"; }).join("")+"</span> "+pt+" out of "+r.parts.length+"</p>"; }
+    post([{me:1,h:"<span class='read'>"+md(plain(text()))+"</span><small>Message "+sends+" · delivered ✓✓</small>"}]); show();
+    if(won){ win(rows,notes); return; }
+    var lvl=avg>.6?1:0; bad(); me.pose("sweat"); paint();
+    var face=C.length?"lost":bads===0?"lean":lvl?"brow":bads>2?"bore":notes[0].n.indexOf("ALMOST")>0?"palm":"roll";
+    /* now and then the picture freezes, always on the worst face */
+    if(sends===2&&cur%2===0&&!calm){ pose("yawn"); var fz=sc.querySelector(".frz"); setTimeout(function(){ fz.setAttribute("opacity",1); },450); setTimeout(function(){ fz.setAttribute("opacity",0); pose(face); },1900); } else pose(face);
+    bubble(notes[0].n,"no");
+    var ms=notes.slice(0,3).map(function(n,i){ return {w:i?1100:1300,h:"<b class='mk'>"+n.n+"</b><br><span class='wh'>"+md("**"+plain(r.parts[n.i].k)+":** "+n.w)+"</span>"}; }); ms.push({w:800,c:"bands",h:rows});
+    ms.push({w:900,h:TALK[N][lvl]+(notes.length>3?"<br><span class='wh'>(Sort these out first. There "+(notes.length===4?"is one":"are "+(notes.length-3))+" more.)</span>":"")}); if(sends===3) ms.push({w:700,h:"<span class='wh'>Three messages used. Finish this one for practice, then play the round again to make it count.</span>"}); post(ms); }
+
+  /* the cheat: three results for the weakest part. Two shout, one is sober. Only the sober one is any good. */
+  function blue(on){ sc.querySelector(".blue").setAttribute("opacity",on?.38:0); }
+  function search(){ if(over) return; flush(); looked++; blue(true); me.pose("sweat"); me.pose("type"); net.innerHTML="";
+    var i=-1; [0,1].forEach(function(pass){ r.parts.forEach(function(p,j){ if(i<0&&opt(j).q<2&&(pass||!p.after)) i=j; }); });
+    var C=clashes(), w=el("div","win"), kill=function(){ net.innerHTML=""; tbl.classList.remove("srch"); blue(false); me.pose("wait"); log.scrollTop=log.scrollHeight; }, ask;
+    if(i>=0){ var p=r.parts[i]; ask=P===4?"translate this for me please":P>2?(ES?"respuesta correcta rápido":"bonne réponse vite"):p.after?(ES?"qué poner después de «"+opt(ci).t+"»":"que mettre après « "+opt(ci).t+" »"):p.conn?(ES?"conector para analizar y no contar":"connecteur pour analyser et pas raconter"):i===0?(ES?(P===1?"cómo responder a un examinador rápido":"cómo empezar una frase sin dar pena"):(P===1?"comment répondre à un examinateur vite":"comment commencer une phrase sans faire pitié")):(ES?"frase inteligente ayuda urgente":"phrase intelligente aide urgent"); } else ask=ES?"por qué mi frase suena rara":"pourquoi ma phrase est bizarre";
+    var top=el("div","wtop","<span class='q'>🔎 "+ask+"</span>"); top.appendChild(el("button","b","Close, quick!",kill)); w.appendChild(top);
+    if(i>=0){ var O=opts(i), good=O.filter(function(o){ return o.q===2; }), wrong=O.filter(function(o){ return o.q===0; }), list;
+      if(!good.length){ kill(); return; } good=shuffle(good)[0]; list=shuffle([good].concat(shuffle(wrong).slice(0,2))); var ads=shuffle(SITES), a=0;
+      list.forEach(function(o){ var ok=o===good, s=ok?[ES?"una-gramatica-tranquila":"une-grammaire-tranquille",r.parts[i].conn?"This connector asks: "+o.asks:(o.en?"Meaning: "+o.en+". ":"")+(r.parts[i].after?"Ask yourself whether it answers the question that the connector asks.":P>2?"No promises. Check it against the text, word by word.":"It says something precise. Check that it fits the rest of your sentence.")]:ads[a++], x=el("div","res","<small>"+s[0]+" (invented)</small><p class='read'>"+md(o.t.replace(/^[,;.] ?/,""))+"</p><p class='wh'>"+s[1]+"</p>"); x.appendChild(el("button","b","Use this one",function(){ setTo(i,O.indexOf(o)); paint(); kill(); })); w.appendChild(x); });
+      w.appendChild(el("p","wh","Three answers. The internet does not tell you which one is right. Who sounds serious?")); }
+    else if(C.length) w.appendChild(el("div","res","<small>"+(ES?"una-gramatica-tranquila":"une-grammaire-tranquille")+" (invented)</small><p>Two good parts can spoil each other. "+md(C[0].why)+"</p>")); else w.appendChild(el("p",null,"No results. Your sentence may already be ready to send."));
+    net.appendChild(w); tbl.classList.add("srch"); show(); setTimeout(function(){ if(over||!log.isConnected) return; pose("glare"); bubble("…"); post([{w:900,h:CAUGHT[N][Math.min(looked,2)-1]}]); },700); if(tutor) money(1); }
+
+  function win(rows,notes){ over=true; var first=sends<=3&&!looked, full=plain(text()); dl.querySelectorAll("input").forEach(function(x){ x.disabled=true; }); row.innerHTML=""; S.out=S.out||{}; S.out[cur]=full; mark("build",first,{q:plain(r.q),a:full,want:full,why:r.why,tries:sends}); pose(["clap","wow","glad"][cur%3]); me.pose("glad"); bubble(r.win||(P>2?"FULL MARKS":"CONVINCING"),"ok"); paint(); if(src) src.classList.remove("shut");
+    var bt=el("button","b p","Next: from memory →",function(){ flush(); keep(full); });
+    post([{w:900,h:"<b class='mk ok'>"+(r.win||(P>2?"FULL MARKS":"CONVINCING"))+"</b>"},{w:700,c:"bands",h:rows},{w:1000,h:"<span class='wh'>"+md(r.why)+(notes.length?"<br>One part is still plain, and that is fine. "+md("**"+plain(r.parts[notes[0].i].k)+":** "+notes[0].w):"")+"</span>"}].concat(r.reply?[{w:900,h:"<span class='read'>"+md(r.reply)+"</span>",fr:r.reply}]:[],[{w:800,h:TALK[N][2]+(first?"":"<br><span class='wh'>"+(looked?"You had help from the internet":"It took more than three messages")+": play the round again to make it count.</span>")}]));
+    var rw=el("div","row"); rw.appendChild(bt); row.appendChild(bt); }
+
+  /* the message disappears: the rich words come back from memory, in the student's own sentence or in the source text */
+  function keep(full){ if(r.keep){ full=plain(r.text); }  var gs=[], cg=ci>=0&&opt(ci).g; if(cg) gs.push(cg); r.parts.forEach(function(p,i){ var o=opt(i); if(i!==ci&&o.g) gs.push(o.g); }); if(r.keep) gs=r.keep; gs=gs.slice(0,3); if(src) src.style.display="none"; var lo=full.toLowerCase(); gs=gs.filter(function(g){ return lo.indexOf(g[0].toLowerCase())>=0; }).sort(function(a,b){ return lo.indexOf(a[0].toLowerCase())-lo.indexOf(b[0].toLowerCase()); });
+    row.innerHTML=""; sent.previousElementSibling.style.display=sent.style.display=dl.style.display="none"; log.innerHTML=""; put({h:"<i>This message has disappeared.</i>"}); put({h:"Now you. From memory, and no blue face this time."}); pose("wait"); bubble("FROM MEMORY…");
+    low.appendChild(el("p","task",r.keep?"The text is back, with holes. Write the missing "+(ES?"Spanish":"French")+" words.":"Write the missing words from memory.")); var p=el("p","read nsent"), at=0, ins=[]; gs.forEach(function(g){ var j=lo.indexOf(g[0].toLowerCase(),at); p.appendChild(document.createTextNode(full.slice(at,j))); var i=el("input","t gapi"); i.size=Math.max(6,g[0].length); i.autocomplete="off"; i.spellcheck=false; i.setAttribute("aria-label",g[1]); i.placeholder=g[1]; p.appendChild(i); ins.push(i); at=j+g[0].length; }); p.appendChild(document.createTextNode(full.slice(at))); low.appendChild(p);
+    var n=0, done=false, f=fbox(), rw=el("div","row"), ck=el("button","b p",L.check,test); rw.appendChild(ck); add(low,rw,f); show(); ins[0].focus({preventScroll:true});
+    function test(){ if(done) return; if(ins.every(function(i){ return !norm(i.value); })){ f.say("hint","Write at least one of them. The English is in the gap."); return; } n++; var ok=true; ins.forEach(function(i,k){ var j=judge(i.value,[gs[k][0]]), y=j==="ok"||j==="accent"; ok=ok&&y; i.classList.toggle("ok",y); i.classList.toggle("no",!y); if(y) i.value=gs[k][0]; });
+      if(!ok&&n<3){ bad(); f.say("no","The red ones are not there yet. "+(n===2?"They begin: "+gs.filter(function(g,k){ return ins[k].classList.contains("no"); }).map(function(g){ return "**"+g[0].slice(0,Math.min(4,g[0].length-2))+"…**"; }).join(" ; "):"")); return; }
+      done=true; var said=ins.map(function(i){ return i.value; }).join(" ; "); ins.forEach(function(i,k){ i.value=gs[k][0]; i.disabled=true; }); ck.remove(); mark("keep",ok,{q:"Rich words from memory: "+gs.map(function(g){ return g[1]; }).join(" ; "),a:said,want:gs.map(function(g){ return g[0]; }).join(" ; "),why:full,tries:n}); f.say(ok?"ok":"hint",ok?"**Yours now.** They work "+(P===0?"in any essay":P===1?"in any conversation":P===2?"in any presentation":"in the exam translation too")+".":"**Here they are.** Play the round again to make them count."); pose(ok?"glad":"brow"); bubble(ok?"THAT'S IT.":"SO CLOSE.",ok?"ok":"");
+      if(P<3) speak("Now say it, without reading.",25,full,gs,P===1?r.q:null); if(r.full) whole(); var r2=el("div","row"); if(voice()) r2.appendChild(el("button","b","🔊 "+(ES?"Escuchar":"Écouter"),function(){ say(full); })); again(r2); nextBtn(r2); low.appendChild(r2); }
+    ins.forEach(function(i,k){ i.addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); if(ins[k+1]&&!norm(ins[k+1].value)) ins[k+1].focus(); else test(); } }); i.addEventListener("input",function(){ i.classList.remove("no"); }); }); }
+  function whole(){ var t=ROUNDS.map(function(_,i){ return i<4?(S.out||{})[i]:null; }).filter(Boolean); if(t.length<4) return; low.appendChild(el("h2",null,"The whole presentation: two minutes, no more")); low.appendChild(el("p",null,"These are the four parts you built: question, first source, second source, comparison. In the exam you may keep your RP3 form in front of you. Say it all once, then once more with less reading.")); t.forEach(function(x,i){ low.appendChild(el("p","read","<b>"+(i+1)+".</b> "+x)); }); speak("Two minutes. Slowly: this version takes well under that, so there is room for one more detail from each source.",120,t.join(" "),null,null); }
+
+  /* a voice message: recording to listen back to, live captions, and a transcript */
+  function speak(task,T,full,gs,cue){ var d=el("div","spk"), bar=el("div","tbar","<i></i>"), rw=el("div","row"), tn=el("div","trn"), au=el("div"), f=fbox(), fin=null, st=el("button","b","I have finished",function(){ if(fin) fin(); }), g=el("button","b p",(canMic()?"🎤 ":"⏱ ")+(T>60?"Voice message: 2 minutes":"Voice message: "+T+" seconds"),start); st.style.display="none"; add(rw,g,st); add(d,el("p","task",task),tn,bar,rw,f,au); low.appendChild(d); var busy=false;
+    function state(){ tn.innerHTML=""; var m=TR.mode; if(m==="local") tn.appendChild(el("p","wh","<b>Transcript on.</b> Your voice stays on this device."));
+      else if(m==="pack"){ var x=el("div","row"); x.appendChild(el("button","b","Turn on the transcript (one download)",function(){ this.disabled=true; this.textContent="Downloading the language pack…"; SR.install({langs:[TL()],processLocally:true}).then(function(ok){ TR.mode=ok?"local":"none"; TR.chosen=ok?"local":null; state(); },function(){ TR.mode="none"; state(); }); })); tn.appendChild(x); tn.appendChild(el("p","wh","The transcript is written on this device. Your voice does not leave it.")); }
+      else if(m) tn.appendChild(el("p","wh","No transcript in this browser: it would have to send your voice elsewhere. You can still record and listen. For a transcript, open this page in Chrome on a computer.")); }
+    trCheck(state);
+    function start(){ if(busy) return; busy=true; g.style.display="none"; au.innerHTML=""; f.className="fb"; f.innerHTML=""; var go2=function(rec){ if(cue) say(plain(cue),function(){ run(rec); }); else run(rec); }, tr=TR.mode==="local"; if(tr&&/Android|iPhone|iPad/i.test(navigator.userAgent)) go2(null); else mic(go2); }
+    function run(rec){ if(!d.isConnected){ if(rec) rec.kill(); return; } var t0=Date.now(), end=false, i=bar.querySelector("i"), iv, tr=TR.mode==="local"; var ear=tr?listen(function(t){ sub.textContent=t.slice(-110); sub.className="subt on"; }):null;
+      st.style.display=""; if(rec) rec.go(); pose("lean"); bubble("I'M LISTENING"); f.say("hint",rec||ear?"**Recording. Speak!**":"**Speak!** No microphone here: say it to a friend or to the wall.");
+      fin=function(){ if(end) return; end=true; clearInterval(iv); i.style.width="0"; st.style.display="none"; pose("glad"); bubble("GOT IT."); if(rec) rec.stop(function(u){ if(u){ var a=el("audio"); a.controls=true; a.src=u; add(au,el("p","meta","Your recording. It stays on this page and disappears when you leave the round."),a); } });
+        var back=function(){ busy=false; g.style.display=""; g.textContent="🎤 Once more, better"; }; if(ear) ear.stop(function(t,err){ sub.className="subt"; back(); script(t,err); }); else { back(); f.say("ok","**Compare:** "+full); } };
+      iv=setInterval(function(){ if(!d.isConnected){ clearInterval(iv); if(rec) rec.kill(); if(ear) ear.kill(); return; } var z=T-(Date.now()-t0)/1000; i.style.width=Math.max(0,100*z/T)+"%"; if(z<=0) fin(); },200); }
+    /* the transcript against the student's own sentence: what the machine caught, never a mark */
+    function script(t,err){ if(!t){ f.say("hint",(err&&err!=="no-speech"&&err!=="aborted"?"The transcript did not work this time ("+err+"). Your recording is not affected.":"The machine heard nothing. Speak closer to the microphone.")+"<br>**Compare:** "+full); return; }
+      var key=function(x){ return bare(x).replace(/'/g," ").split(/[\s-]+/).filter(Boolean); }, heard=key(t), pool={}, got=0, all=0; heard.forEach(function(w){ pool[w]=(pool[w]||0)+1; });
+      var out=full.split(/(\s+)/).map(function(w){ var k=key(w); if(!k.length) return w; all++; var ok=k.every(function(z){ return pool[z]>0; }); if(ok){ got++; k.forEach(function(z){ pool[z]--; }); } return ok?w:"<mark>"+w+"</mark>"; }).join("");
+      var flat=" "+heard.join(" ")+" ", rich=(gs||[]).map(function(x){ return [x[0],flat.indexOf(" "+key(x[0]).join(" ")+" ")>=0]; });
+      S.said=S.said||{}; S.said[cur+(T>60?"p":"")]={t:t,full:full}; save(); put({me:1,h:"<small>Voice message · transcript</small><span class='read'>"+t.replace(/</g,"&lt;")+"</span>"}); if(got/all>.75) post([{w:900,h:"Heard you, loud and clear."}]); else post([{w:900,h:"I lost you in places. Slower, and finish your words."}]);
+      f.say("ok","**The machine wrote:** "+t.replace(/</g,"&lt;")+"<br>**Your sentence:** <span class='cmp'>"+out+"</span>"+(rich.length?"<br>**Rich words:** "+rich.map(function(x){ return x[0]+(x[1]?" ✓":" (not caught)"); }).join(" ; "):"")+"<br><span class='wh'>Highlighted words were not caught. Machines mishear too: listen to your recording before you worry. If you said it differently and well, even better. This is not counted in your score.</span>"); } }
+
+  row.appendChild(el("button","b p","Send to "+N,send)); row.appendChild(el("button","b","🔎 Search the internet, quickly",search)); paint(); pose("brow"); me.pose("wait"); bubble(tutor?(r.hello||"RIGHT THEN."):P===1?"CAN YOU HEAR ME?":r.listen?"HEADPHONES ON.":"SO…?");
+  if(P===1) put({h:"<span class='read'>"+md(r.q)+"</span>",fr:r.q}); post([{w:600,h:cur===0?(tutor?"Meter's on. Move the sliders, then send me what you've got.":P===3?(r.listen?"Listen first. Then build the answer.":"Read first. Then build the answer."):P>3?"One slider for each piece. Translate the meaning, not the words.":"Move the sliders, then send me one good "+(P?"answer":"sentence")+"."):"Next one. Send it when you're ready."}]); }};
+/* transcripts travel with the revision sheet */
+(function(){ var old=window.BBA_REVISION; window.BBA_REVISION=function(){ var o=old(), z=S.said||{}; Object.keys(z).forEach(function(k){ o.items.push({h:"Speaking", q:"What the machine wrote when you spoke (it can mishear)", a:z[k].t, open:true, model:z[k].full, missing:[], found:[]}); }); return o; }; })();
+
+/* ================================================================ TRANSLATION WITH GAPS
+   Typed answers, marked by the rules printed in the Edexcel mark scheme: endings, agreements and grammatical accents count;
+   other accents and one small slip inside a long word do not. Two attempts; then the answer and the reason. */
+ENG.gaps={items:function(r){ var o=[]; r.lines.forEach(function(l,a){ l.g.forEach(function(_,b){ o.push(a+"_"+b); }); }); return o; }, play:function(r,h){
+  var CL=G.clue, NM=G.issue, n=0, over=false, A=[], act=null;
+  function pl(s){ return norm(String(s).replace(/\s*'\s*/g,"'")); }
+  function st(s){ return pl(s).replace(/ñ/g,"n~").normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+  function strict(w){ return ES?/[áéíó]$/.test(w):/(é|ée|és|ées)$/.test(w)||/^(à|où|dû)$/.test(w); }
+  function same(v,a){ v=pl(v); a=pl(a); if(v===a) return "ok"; var x=v.split(/[ ']/), y=a.split(/[ ']/), slip=0, acc=false; if(x.length!==y.length) return "no";
+    for(var i=0;i<x.length;i++){ if(x[i]===y[i]) continue; if(st(x[i])===st(y[i])){ if(strict(y[i])||strict(x[i])) acc=true; continue; } if(y[i].length>6&&near(st(x[i]),st(y[i]))&&!slip){ slip=1; continue; } return "no"; } return acc?"acc":"ok"; }
+  function near(p,q){ if(p[0]!==q[0]||p.slice(-5)!==q.slice(-5)||Math.abs(p.length-q.length)>1) return false; var i=0; while(p[i]===q[i]&&i<p.length) i++; var j=0; while(j<p.length-i&&j<q.length-i&&p[p.length-1-j]===q[q.length-1-j]) j++; return Math.max(p.length,q.length)-i-j<=1; }
+  function rate(x){ var v=pl(x.i.value), z=x.g, c=[v]; x.pre.forEach(function(p){ if(p&&v.indexOf(p)===0) c.push(v.slice(p.length).trim()); });
+    for(var k=0;k<c.length;k++){ for(var w in z.n) if(z.n[w]&&pl(w)===c[k]) return {k:"no",m:z.n[w]}; }
+    var acc=false; for(k=0;k<c.length;k++) for(var a=0;a<z.a.length;a++){ var s=same(c[k],z.a[a]); if(s==="ok") return {k:"ok",a:z.a[a]}; if(s==="acc") acc=true; }
+    return acc?{k:"no",m:"The letters are right, but here an accent changes the word: it counts in the exam."}:{k:"no",m:"Not yet: "+CL[z.i]+"."}; }
+  h.appendChild(el("p","task",md(r.note)));
+  var box=el("div","gp"); h.appendChild(box); var num=0;
+  r.lines.forEach(function(l,a){ var en=el("p","gen",l.en), p=el("p","read gfr"), t=l.t.split("{}"); t.forEach(function(s,b){ p.appendChild(document.createTextNode(md(s))); if(b===t.length-1) return; var z=l.g[b], k=a+"_"+b, w=el("span","gw"), i=el("input","t gapt"); num++;
+      i.size=Math.max(5,z.a[0].length+1); i.autocomplete="off"; i.autocapitalize="off"; i.spellcheck=false; i.setAttribute("autocorrect","off"); i.setAttribute("aria-label","Gap "+num+": "+z.h);
+      add(w,add(el("span","gk"),el("sup",null,String(num)),i),el("span","gh","("+z.h+")")); p.appendChild(w); var last=s.replace(/\s+$/,"").split(/\s/).pop()||""; var x={i:i,g:z,k:k,n:num,s:l.en,pre:[/'$/.test(last)?pl(last):pl(last)+" "],w:w}; A.push(x);
+      var old=S.m[pre()+cur+"."+k]; if(old&&old.ok){ i.value=z.a[0]; i.disabled=true; i.classList.add("ok"); x.done=1; }
+      i.addEventListener("focus",function(){ act=x; }); i.addEventListener("input",function(){ i.classList.remove("no"); }); i.addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); var q=A.filter(function(y){ return !y.done&&y.n>x.n&&!norm(y.i.value); })[0]; if(q) q.i.focus(); else test(); } }); }); add(box,en,p); });
+  if(A.every(function(x){ return x.done; })){ A.forEach(function(x){ x.done=0; x.i.value=""; x.i.disabled=false; x.i.classList.remove("ok"); }); }
+  var bank=el("details","gb"); bank.appendChild(el("summary",null,"Word bank: the right words and as many wrong ones, mixed")); var bk=el("div","bank"), W=[];
+  A.filter(function(x){ return !x.done; }).forEach(function(x){ W.push(x.g.a[0]); var t=Object.keys(x.g.n).filter(function(k){ return x.g.n[k]; })[0]; if(t) W.push(t); });
+  shuffle(W.filter(function(w,i){ return W.indexOf(w)===i; })).forEach(function(w){ var b=el("button","b",w,function(){ var x=act&&!act.done?act:A.filter(function(y){ return !y.done&&!norm(y.i.value); })[0]; if(!x||over) return; x.i.value=w; x.i.classList.remove("no"); act=A.filter(function(y){ return !y.done&&y.n>x.n&&!norm(y.i.value); })[0]||null; if(act) act.i.classList.add("nxt"); A.forEach(function(y){ if(y!==act) y.i.classList.remove("nxt"); }); }); b.addEventListener("mousedown",function(e){ e.preventDefault(); }); bk.appendChild(b); }); bank.appendChild(bk); h.appendChild(bank);
+  var row=el("div","row"), ck=el("button","b p",L.check,test), f=fbox(), low=el("div"); row.appendChild(ck); add(h,row,f,low);
+  function show(x){ return x.g.a[0]; }
+  function test(){ if(over) return; var open=A.filter(function(x){ return !x.done; }), em=open.filter(function(x){ return !norm(x.i.value); }); if(em.length===open.length){ f.say("hint","Fill in at least one gap first. The word bank can help."); return; }
+    if(em.length&&!test.warned){ test.warned=1; f.say("hint",em.length+(em.length>1?" gaps are":" gap is")+" still empty. Try "+(em.length>1?"them":"it")+", or check again to go on."); em[0].i.focus(); return; } test.warned=0;
+    n++; var no=[]; open.forEach(function(x){ var v=x.i.value, z=norm(v)?rate(x):{k:"no",m:"Empty: "+CL[x.g.i]+"."}; x.v=x.v||[]; x.v.push(v); if(z.k==="ok"){ x.done=1; x.i.value=z.a; x.i.disabled=true; x.i.classList.remove("no"); x.i.classList.add("ok"); rec(x,true,v); } else { x.i.classList.add("no"); no.push([x,z.m]); if(n===1){ S.slip=S.slip||{}; S.slip[cur+"."+x.k]=x.g.i; } } }); save();
+    if(!no.length) return end([]);
+    if(n<2){ bad(); f.say("no","**"+(A.length-no.length)+" of "+A.length+" right.** One more try for the red ones:<ul>"+no.map(function(x){ return "<li><b>"+x[0].n+"</b> · "+x[1]+"</li>"; }).join("")+"</ul>"); no[0][0].i.focus({preventScroll:true}); return; }
+    no.forEach(function(x){ rec(x[0],false,x[0].i.value); }); end(no.map(function(x){ return x[0]; })); }
+  function rec(x,ok,v){ mark(x.k,ok,{q:x.s+" ("+x.g.h+")",a:v,want:show(x),why:x.g.w,tries:n}); }
+  function full(){ return r.lines.map(function(l,a){ var b=0; return l.t.replace(/\{\}/g,function(){ return l.g[b++].a[0]; }).replace(/^[a-zà-ÿ]/,function(c){ return c.toUpperCase(); }); }).join(" "); }
+  function end(miss){ over=true; ck.remove(); bank.remove(); miss.forEach(function(x){ x.i.disabled=true; x.i.classList.remove("no"); x.i.classList.add("shown"); x.i.value=show(x); });
+    f.say(miss.length?"hint":"ok",miss.length?"**"+(A.length-miss.length)+" of "+A.length+".** The missing answers are now in the text, in yellow. Play the passage again: only those gaps will be empty.":"**All "+A.length+" right.**");
+    var t=el("table","gt"), hd="<tr><th></th><th>Answer</th><th>Why</th><th>In Paper 2</th></tr>"; t.innerHTML=hd+A.map(function(x){ return "<tr"+(miss.indexOf(x)>=0?" class='m'":"")+"><td>"+x.n+"</td><td class='read'>"+x.g.a.slice(0,3).join(" ; ")+"</td><td>"+md(x.g.w)+"</td><td>"+x.g.y+"</td></tr>"; }).join(""); low.appendChild(t);
+    if(cur===ROUNDS.length-1){ var c={}; for(var k in S.slip||{}) c[S.slip[k]]=(c[S.slip[k]]||0)+1; var ks=Object.keys(c).sort(function(a,b){ return c[b]-c[a]; }).slice(0,3); if(ks.length) low.appendChild(el("p",null,md("**What to revise first**, from your first tries in all the passages: "+ks.map(function(k){ return NM[k]+" ("+c[k]+")"; }).join(" ; ")+"."))); }
+    var r2=el("div","row"); if(voice()) r2.appendChild(el("button","b","🔊 "+(ES?"Escuchar":"Écouter"),function(){ say(full()); })); if(miss.length) r2.appendChild(el("button","b ag","Do the missed gaps again",function(){ go(cur); stage.scrollIntoView({block:"start"}); })); else again(r2); nextBtn(r2); low.appendChild(r2); }
+}};
 /* the browser's own voice, in the right language if the device has one */
 function voice(){ try{ var q=G.lang==="es"?"es":"fr", v=speechSynthesis.getVoices().filter(function(x){ return x.lang.toLowerCase().indexOf(q)===0; }); return v.filter(function(x){return /-(fr|es)$/i.test(x.lang);})[0]||v[0]||null; }catch(e){ return null; } }
 try{ speechSynthesis.getVoices(); }catch(e){}
-function say(t,cb){ var v=voice(), done=false, end=function(){ if(done) return; done=true; if(cb) cb(); }; if(!v){ setTimeout(end,900); return; } try{ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(plain(t)); u.voice=v; u.lang=v.lang; u.rate=.95; u.onend=u.onerror=end; speechSynthesis.speak(u); setTimeout(end,1500+plain(t).length*110); }catch(e){ end(); } }
+function say(t,cb,rate){ var v=voice(), done=false, end=function(){ if(done) return; done=true; if(cb) cb(); }; if(!v){ setTimeout(end,900); return; } try{ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(plain(t)); u.voice=v; u.lang=v.lang; u.rate=rate||.95; u.onend=u.onerror=end; speechSynthesis.speak(u); setTimeout(end,1500+plain(t).length*(rate?150:110)); }catch(e){ end(); } }
 function canMic(){ return !!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder); }
 var lastUrl=null;
 function mic(cb){ if(!canMic()) return cb(null); var gone=false; navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){ var mr; try{ mr=new MediaRecorder(st); }catch(e){ st.getTracks().forEach(function(t){t.stop();}); return cb(null); } var bits=[]; mr.ondataavailable=function(e){ if(e.data&&e.data.size) bits.push(e.data); }; function off(){ st.getTracks().forEach(function(t){t.stop();}); }
@@ -363,7 +632,7 @@ function boot(){
   dots=el("div","dots"); stage=el("section","stage"); endBox=el("div","end"); add(m,dots,stage,endBox);
   if (G.defi){ var d=el("section","defi"), t=el("textarea","t"), f=fbox(), md2=el("div"); t.value=S.defi||""; t.setAttribute("aria-label",L.defi);
     add(d,el("h2",null,L.defi),el("p",null,md(G.defi.task)),el("p","meta",md("**To help you:** "+G.defi.start)),t);
-    var r=el("div","row"); add(r,el("button","b p",L.check,function(){ S.defi=t.value.trim(); if(wc(S.defi)<8){ f.say("hint","Write at least one full sentence, then check it."); return; } S.hits=[]; S.miss=[]; G.defi.ideas.forEach(function(i){ (new RegExp(i[1],"i").test(bare(S.defi))?S.hits:S.miss).push(i[0]); }); save(); f.say(S.miss.length?"hint":"ok",(S.hits.length?"**You have:** "+S.hits.join(" ; ")+".<br>":"")+(S.miss.length?"**Still to add:** "+S.miss.join(" ; ")+".":"All the ingredients are there.")+"<br>Not counted in your score. Now compare with the model."); md2.innerHTML="<p class='modele read' style='margin-top:12px'>"+md(G.defi.model)+"</p>"; })); add(d,r,f,md2); m.appendChild(d); }
+    var r=el("div","row"); add(r,el("button","b p",L.check,function(){ S.defi=t.value.trim(); if(wc(S.defi)<8){ f.say("hint","Write at least one full sentence, then check it."); return; } S.hits=[]; S.miss=[]; G.defi.ideas.forEach(function(i){ (new RegExp(i[1],"i").test(bare(S.defi))?S.hits:S.miss).push(i[0]); }); save(); f.say(S.miss.length?"hint":"ok",(S.hits.length?"**You have:** "+S.hits.join(" ; ")+".<br>":"")+(S.miss.length?"**Still to add:** "+S.miss.join(" ; ")+".":"All the ingredients are there.")+"<br>Not counted in your score. Now compare with the model."); md2.innerHTML="<p class='modele read' style='margin-top:12px'>"+md(G.defi.model)+"</p>"; })); add(d,r,f,md2); if(G.engine==="coach"||G.engine==="gaps"){ var fold=el("details","fold","<summary>"+L.defi+" · optional, for after the last round</summary>"); fold.appendChild(d); m.appendChild(fold); } else m.appendChild(d); }
   if (G.src){ m.appendChild(el("details","src","<summary>"+(G.srcTitle||"Where the facts come from")+"</summary><ul>"+G.src.map(function(s){ return "<li>"+(s[1]?'<a href="'+s[1]+'" target="_blank" rel="noopener">'+s[0]+"</a>":s[0])+"</li>"; }).join("")+"</ul>")); }
   var first = 0; for (var i=0;i<ROUNDS.length;i++){ if (!E.items(ROUNDS[i]).every(function(k){return S.m[pre()+i+"."+k];})){ first=i; break; } } go(first);
   var n=0, iv=setInterval(function(){ if (window.BBAMeter && document.getElementById("bba-kit")){ clearInterval(iv); report(); } else if(++n>50) clearInterval(iv); },100);

@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juego · En línea: el oral — A-Level Spanish</title>
+<meta name="description" content="A-Level Spanish, Paper 3 Task 1: build a spoken answer with sliders, then say it in a voice message.">
+<link rel="stylesheet" href="bba-games.css">
+<link rel="stylesheet" href="bba-mobile.css">
+</head>
+<body>
+<main class="g"></main>
+<!-- THE CONTENT OF THIS GAME. Edit sentences and explanations here; the engine is in bba-games.js.
+     q: 2 = strong, 1 = correct but plain, 0 = to change. "clash" lists parts that are good alone and bad together. -->
+<script>
+window.GAME = {
+ "lang": "es",
+ "engine": "coach",
+ "section": "S1",
+ "sectionName": "Speaking-exam skills",
+ "color": "#9A2F2A",
+ "tint": "#FBEDEB",
+ "title": "En línea: el oral",
+ "lead": "This time your coach talks. Build an answer with the sliders, send it, then say it in a voice message and read the transcript.",
+ "meta": "Paper 3, Task 1 · family, tourism, media, immigration · 4 answers · about 18 min",
+ "how": [
+  "Each part of the sentence has a slider. On the left it is plain ; on the right it is often too much. The end of the slider is not always the best place.",
+  "The **connector** matters most. It asks a question, and only a real answer to that question is analysis.",
+  "Send it. Your coach answers in the chat with the words of the mark scheme. The messages take a moment: tap the chat to get them all at once.",
+  "You have three messages to get it right, then you write the key words from memory.",
+  "You can search the internet during the call. It finds three answers and does not say which is right. Your coach notices, and the round has to be played again to count.",
+  "**The score:** each round counts twice, once for the sentence and once for the words from memory. The voice message and the Reto do not count."
+ ],
+ "rounds": [
+  {
+   "title": "La familia",
+   "q": "En España, la familia tradicional ha desaparecido.",
+   "parts": [
+    {
+     "k": "Reaction",
+     "opts": [
+      {
+       "t": "Sí, desde luego:",
+       "q": 0,
+       "k": "con",
+       "w": "You agree with everything, so there is nothing left to discuss."
+      },
+      {
+       "t": "No estoy de acuerdo:",
+       "q": 1,
+       "k": "str",
+       "w": "Clear, but the door is shut."
+      },
+      {
+       "t": "Es verdad solo en parte:",
+       "q": 2,
+       "en": "it is only partly true",
+       "g": [
+        "solo en parte",
+        "only partly"
+       ]
+      },
+      {
+       "t": "Me gustaría matizar esa idea:",
+       "q": 2,
+       "en": "I'd like to qualify that idea",
+       "g": [
+        "matizar",
+        "to qualify ; to refine"
+       ]
+      },
+      {
+       "t": "¡Qué tontería!",
+       "q": 0,
+       "k": "int",
+       "w": "That is «what nonsense!». Say why, without insulting anyone.",
+       "en": "what nonsense!"
+      }
+     ],
+     "ao": "1"
+    },
+    {
+     "k": "Insight into society",
+     "opts": [
+      {
+       "t": "a la gente ya no le importa la familia",
+       "q": 0,
+       "k": "over",
+       "w": "How would you measure that?"
+      },
+      {
+       "t": "la familia ha cambiado",
+       "q": 1,
+       "k": "str",
+       "w": "Correct, and it would fit any country. Which trend?"
+      },
+      {
+       "t": "solo una de cada seis bodas se celebra hoy por la Iglesia",
+       "q": 2,
+       "en": "one in six",
+       "g": [
+        "una de cada seis",
+        "one in six"
+       ]
+      },
+      {
+       "t": "casi la mitad de los niños nacen hoy de madres que no están casadas",
+       "q": 2,
+       "en": "almost half",
+       "g": [
+        "casi la mitad",
+        "almost half"
+       ]
+      },
+      {
+       "t": "las familias de antes eran más felices",
+       "q": 0,
+       "k": "over",
+       "w": "Nostalgia is not evidence."
+      }
+     ],
+     "ao": "4"
+    },
+    {
+     "k": "Connector",
+     "conn": [
+      {
+       "t": "y",
+       "asks": "nothing. «y» only adds one more thing. No analysis.",
+       "ends": [
+        {
+         "t": ", y es diferente",
+         "q": 0,
+         "k": "vag",
+         "w": "Different how?"
+        },
+        {
+         "t": ", y la familia es importante",
+         "q": 0,
+         "k": "vag",
+         "w": "For everybody, everywhere. What is new in Spain?"
+        },
+        {
+         "t": ", y hay varios tipos de familia",
+         "q": 0,
+         "k": "desc",
+         "w": "There are. What does the trend show?"
+        }
+       ],
+       "q": 1,
+       "w": "«y» asks for no analysis. Choose a connector that forces you to explain.",
+       "k": "str"
+      },
+      {
+       "t": "porque",
+       "asks": "for a reason. Not the same idea again.",
+       "ends": [
+        {
+         "t": " porque la sociedad se ha vuelto más laica",
+         "q": 2,
+         "en": "laico = secular"
+        },
+        {
+         "t": " porque la familia ha desaparecido",
+         "q": 0,
+         "k": "rep",
+         "w": "That is your coach's sentence again."
+        },
+        {
+         "t": " porque los jóvenes son egoístas",
+         "q": 0,
+         "k": "over",
+         "w": "A judgement on millions of people, with no evidence."
+        }
+       ],
+       "q": 1,
+       "w": "A good reason, but the plainest connector for it.",
+       "k": "str"
+      },
+      {
+       "t": "lo cual es",
+       "asks": "what do you make of this trend? Give a precise judgement, not «bueno» or «malo».",
+       "ends": [
+        {
+         "t": ", lo cual es revelador de un país que ya no confunde familia y religión",
+         "q": 2,
+         "en": "confundir = to mix up"
+        },
+        {
+         "t": ", lo cual es una pena",
+         "q": 0,
+         "k": "vag",
+         "w": "A feeling. What does the trend reveal?"
+        },
+        {
+         "t": ", lo cual es contrario a la tradición",
+         "q": 0,
+         "k": "vag",
+         "w": "Perhaps. And what does that tell us about Spain today?"
+        }
+       ],
+       "q": 2,
+       "g": [
+        "lo cual es revelador",
+        "which is revealing"
+       ]
+      },
+      {
+       "t": "lo que no significa que",
+       "asks": "which wrong conclusion must we avoid? (+ subjunctive)",
+       "ends": [
+        {
+         "t": ", lo que no significa que la familia haya perdido su importancia",
+         "q": 2
+        },
+        {
+         "t": ", lo que no significa que la familia ha perdido su importancia",
+         "q": 0,
+         "k": "gram",
+         "w": "The idea is right. After «no significa que»: haya."
+        },
+        {
+         "t": ", lo que no significa gran cosa",
+         "q": 0,
+         "k": "vag",
+         "w": "Then why mention it?"
+        }
+       ],
+       "q": 2,
+       "g": [
+        "lo que no significa que",
+        "which does not mean that"
+       ]
+      },
+      {
+       "t": "mientras que",
+       "asks": "compared with when? You need the other date.",
+       "ends": [
+        {
+         "t": ", mientras que hace cincuenta años eso era una excepción",
+         "q": 2
+        },
+        {
+         "t": ", mientras que hoy pasa lo mismo",
+         "q": 0,
+         "k": "con",
+         "w": "«mientras que» announces a contrast."
+        },
+        {
+         "t": ", mientras que la familia es importante",
+         "q": 0,
+         "k": "vag",
+         "w": "That compares nothing."
+        }
+       ],
+       "q": 2,
+       "g": [
+        "mientras que",
+        "whereas"
+       ]
+      }
+     ],
+     "ao": "3"
+    },
+    {
+     "k": "What follows",
+     "after": 1,
+     "ao": "4",
+     "post": "."
+    },
+    {
+     "k": "Back to the examiner",
+     "opts": [
+      {
+       "t": "Y ya está.",
+       "q": 0,
+       "k": "int",
+       "w": "Silence. Your coach has to do all the work.",
+       "en": "and that's it"
+      },
+      {
+       "t": "¿Y usted?",
+       "q": 1,
+       "k": "str",
+       "w": "It works once. It says nothing about your subject.",
+       "en": "and you?"
+      },
+      {
+       "t": "¿No cree que la familia se adapta más que desaparece?",
+       "q": 2,
+       "g": [
+        "¿No cree que",
+        "don't you think"
+       ]
+      },
+      {
+       "t": "¿Diría usted que es un cambio positivo?",
+       "q": 2,
+       "g": [
+        "¿Diría usted que",
+        "would you say that"
+       ]
+      },
+      {
+       "t": "¿Está usted casado?",
+       "q": 0,
+       "k": "int",
+       "w": "Never ask that. Ask about ideas.",
+       "en": "are you married?"
+      }
+     ],
+     "ao": "1"
+    }
+   ],
+   "clash": [
+    {
+     "w": [
+      [
+       1,
+       "solo una de cada seis bodas se celebra hoy por la Iglesia"
+      ],
+      [
+       3,
+       ", mientras que hace cincuenta años eso era una excepción"
+      ]
+     ],
+     "k": "con",
+     "why": "Fifty years ago, church weddings were the rule. This ending needs the insight about births."
+    }
+   ],
+   "why": "A trend, then what it reveals: family without religion, children without a wedding. The family has changed its form, not its importance.",
+   "reply": "La mía se adapta todos los domingos. Siga.",
+   "win": "PERCEPTIVE",
+   "paper": 1
+  },
+  {
+   "title": "El turismo",
+   "q": "El turismo solo trae beneficios.",
+   "parts": [
+    {
+     "k": "Reaction",
+     "opts": [
+      {
+       "t": "Sí, tiene toda la razón:",
+       "q": 0,
+       "k": "con",
+       "w": "You agree, then your insight says something else."
+      },
+      {
+       "t": "No estoy de acuerdo:",
+       "q": 1,
+       "k": "str",
+       "w": "Clear, but the door is shut."
+      },
+      {
+       "t": "Entiendo su punto de vista; ahora bien,",
+       "q": 2,
+       "en": "I understand your point of view ; that said",
+       "g": [
+        "ahora bien",
+        "that said"
+       ]
+      },
+      {
+       "t": "Es un tema más complejo:",
+       "q": 2,
+       "en": "it's a more complex issue",
+       "g": [
+        "más complejo",
+        "more complex"
+       ]
+      },
+      {
+       "t": "Eso lo dice porque no vive allí:",
+       "q": 0,
+       "k": "int",
+       "w": "That attacks your coach, not the idea.",
+       "en": "you say that because you don't live there"
+      }
+     ],
+     "ao": "1"
+    },
+    {
+     "k": "Insight into society",
+     "opts": [
+      {
+       "t": "los turistas siempre molestan",
+       "q": 0,
+       "k": "over",
+       "w": "«siempre» is a cliché, not an observation."
+      },
+      {
+       "t": "el turismo tiene ventajas e inconvenientes",
+       "q": 1,
+       "k": "str",
+       "w": "Everything does. Name one, with a place."
+      },
+      {
+       "t": "en el centro de Málaga, el alquiler se ha duplicado en ocho años",
+       "q": 2,
+       "en": "has doubled",
+       "g": [
+        "se ha duplicado",
+        "has doubled"
+       ]
+      },
+      {
+       "t": "los turistas extranjeros gastaron más de 134.000 millones de euros en 2025",
+       "q": 2,
+       "en": "spent",
+       "g": [
+        "gastaron",
+        "spent"
+       ]
+      },
+      {
+       "t": "todos los vecinos odian a los turistas",
+       "q": 0,
+       "k": "over",
+       "w": "All of them? Some of them rent out a flat."
+      }
+     ],
+     "ao": "4"
+    },
+    {
+     "k": "Connector",
+     "conn": [
+      {
+       "t": "y",
+       "asks": "nothing. «y» only adds one more thing. No analysis.",
+       "ends": [
+        {
+         "t": ", y hay muchos hoteles",
+         "q": 0,
+         "k": "desc",
+         "w": "There are. What does the trend mean?"
+        },
+        {
+         "t": ", y es así",
+         "q": 0,
+         "k": "vag",
+         "w": "It is. Why?"
+        },
+        {
+         "t": ", y hace buen tiempo",
+         "q": 0,
+         "k": "off",
+         "w": "It does. That is why they come, not what they change."
+        }
+       ],
+       "q": 1,
+       "w": "«y» asks for no analysis. Choose a connector that forces you to explain.",
+       "k": "str"
+      },
+      {
+       "t": "porque",
+       "asks": "for a reason. Not the same idea again.",
+       "ends": [
+        {
+         "t": " porque muchos pisos se destinan a los visitantes y no a los vecinos",
+         "q": 2,
+         "en": "destinarse a = to be meant for"
+        },
+        {
+         "t": " porque los precios han subido",
+         "q": 0,
+         "k": "rep",
+         "w": "It goes round in a circle."
+        },
+        {
+         "t": " porque los turistas son ricos",
+         "q": 0,
+         "k": "over",
+         "w": "A cliché, and it explains little."
+        }
+       ],
+       "q": 1,
+       "w": "A good reason, but the plainest connector for it.",
+       "k": "str"
+      },
+      {
+       "t": "lo cual es",
+       "asks": "what do you make of this trend? Give a precise judgement, not «bueno» or «malo».",
+       "ends": [
+        {
+         "t": ", lo cual es preocupante para quienes viven allí todo el año",
+         "q": 2,
+         "en": "quienes = those who"
+        },
+        {
+         "t": ", lo cual es malo",
+         "q": 0,
+         "k": "vag",
+         "w": "Bad for whom, and why?"
+        },
+        {
+         "t": ", lo cual es culpa de los turistas",
+         "q": 0,
+         "k": "over",
+         "w": "Blame is not analysis."
+        }
+       ],
+       "q": 2,
+       "g": [
+        "lo cual es preocupante",
+        "which is worrying"
+       ]
+      },
+      {
+       "t": "a costa de",
+       "asks": "who pays the price?",
+       "ends": [
+        {
+         "t": ", a veces a costa de los propios vecinos",
+         "q": 2,
+         "en": "propio = own"
+        },
+        {
+         "t": ", a costa de mucho dinero",
+         "q": 0,
+         "k": "con",
+         "w": "«a costa de» introduces a victim."
+        },
+        {
+         "t": ", a costa de los turistas",
+         "q": 0,
+         "k": "con",
+         "w": "They are the ones who come and go."
+        }
+       ],
+       "q": 2,
+       "g": [
+        "a costa de",
+        "at the expense of"
+       ]
+      },
+      {
+       "t": "de ahí que",
+       "asks": "what is the consequence? (+ subjunctive)",
+       "ends": [
+        {
+         "t": ", de ahí que muchos vecinos pidan límites",
+         "q": 2,
+         "en": "pedir = to ask for"
+        },
+        {
+         "t": ", de ahí que muchos vecinos piden límites",
+         "q": 0,
+         "k": "gram",
+         "w": "The idea is right. After «de ahí que»: pidan."
+        },
+        {
+         "t": ", de ahí que haya turistas",
+         "q": 0,
+         "k": "rep",
+         "w": "That is where you started."
+        }
+       ],
+       "q": 2,
+       "g": [
+        "de ahí que",
+        "hence"
+       ]
+      }
+     ],
+     "ao": "3"
+    },
+    {
+     "k": "What follows",
+     "after": 1,
+     "ao": "4",
+     "post": "."
+    },
+    {
+     "k": "Back to the examiner",
+     "opts": [
+      {
+       "t": "Y ya está.",
+       "q": 0,
+       "k": "int",
+       "w": "Silence. Your coach has to do all the work.",
+       "en": "and that's it"
+      },
+      {
+       "t": "¿Y usted?",
+       "q": 1,
+       "k": "str",
+       "w": "It works once. It says nothing about your subject.",
+       "en": "and you?"
+      },
+      {
+       "t": "¿No habría que poner límites a los pisos turísticos?",
+       "q": 2,
+       "g": [
+        "¿No habría que",
+        "shouldn't we"
+       ]
+      },
+      {
+       "t": "¿Hasta qué punto puede crecer el turismo?",
+       "q": 2,
+       "g": [
+        "¿Hasta qué punto",
+        "to what extent"
+       ]
+      },
+      {
+       "t": "¿Dónde pasa usted las vacaciones?",
+       "q": 0,
+       "k": "int",
+       "w": "That is about your examiner, not about Spanish society.",
+       "en": "where do you spend your holidays?"
+      }
+     ],
+     "ao": "1"
+    }
+   ],
+   "clash": [
+    {
+     "w": [
+      [
+       1,
+       "los turistas extranjeros gastaron más de 134.000 millones de euros en 2025"
+      ],
+      [
+       3,
+       " porque muchos pisos se destinan a los visitantes y no a los vecinos"
+      ]
+     ],
+     "k": "con",
+     "why": "Flats do not explain what tourists spend. This reason needs the insight about rent."
+    },
+    {
+     "w": [
+      [
+       1,
+       "los turistas extranjeros gastaron más de 134.000 millones de euros en 2025"
+      ],
+      [
+       3,
+       ", lo cual es preocupante para quienes viven allí todo el año"
+      ]
+     ],
+     "k": "con",
+     "why": "Money coming in is not a worry in itself. This judgement needs the insight about rent."
+    },
+    {
+     "w": [
+      [
+       1,
+       "los turistas extranjeros gastaron más de 134.000 millones de euros en 2025"
+      ],
+      [
+       3,
+       ", de ahí que muchos vecinos pidan límites"
+      ]
+     ],
+     "k": "con",
+     "why": "Nobody asks for limits because of the money. This consequence needs the insight about rent."
+    }
+   ],
+   "why": "The same tourism, seen from two sides: the income of a country and the rent of a street. «a costa de» puts both in one sentence.",
+   "reply": "Yo voy a Bridlington. No hay problema de turismo. Siga.",
+   "win": "PERCEPTIVE",
+   "paper": 1
+  },
+  {
+   "title": "Los medios",
+   "q": "A los jóvenes no les interesa la actualidad.",
+   "parts": [
+    {
+     "k": "Reaction",
+     "opts": [
+      {
+       "t": "Sí, es evidente:",
+       "q": 0,
+       "k": "con",
+       "w": "You agree with everything, so there is nothing left to discuss."
+      },
+      {
+       "t": "No estoy de acuerdo:",
+       "q": 1,
+       "k": "str",
+       "w": "Clear, but your insight partly agrees."
+      },
+      {
+       "t": "En parte tiene razón:",
+       "q": 2,
+       "en": "you are partly right",
+       "g": [
+        "En parte",
+        "partly"
+       ]
+      },
+      {
+       "t": "No le falta razón; sin embargo, hay que ver los datos:",
+       "q": 2,
+       "en": "you have a point ; however, we should look at the figures",
+       "g": [
+        "No le falta razón",
+        "you have a point"
+       ]
+      },
+      {
+       "t": "¡Eso lo dicen siempre los mayores!",
+       "q": 0,
+       "k": "int",
+       "w": "Perhaps. It is not an answer.",
+       "en": "older people always say that!"
+      }
+     ],
+     "ao": "1"
+    },
+    {
+     "k": "Insight into society",
+     "opts": [
+      {
+       "t": "los jóvenes están enganchados al móvil",
+       "q": 0,
+       "k": "over",
+       "w": "A cliché about your own generation."
+      },
+      {
+       "t": "los jóvenes usan mucho las redes sociales",
+       "q": 1,
+       "k": "str",
+       "w": "True. What has that changed for the news?"
+      },
+      {
+       "t": "hoy solo uno de cada tres dice tener mucho interés por la actualidad, frente a más de ocho de cada diez en 2015",
+       "q": 2,
+       "en": "one in three",
+       "g": [
+        "uno de cada tres",
+        "one in three"
+       ]
+      },
+      {
+       "t": "se ve menos televisión que nunca en España",
+       "q": 0,
+       "k": "off",
+       "w": "A real trend, but it is about everybody. Your coach said «los jóvenes»."
+      },
+      {
+       "t": "a los jóvenes no les importa nada",
+       "q": 0,
+       "k": "over",
+       "w": "That is what people say about every generation."
+      }
+     ],
+     "ao": "4"
+    },
+    {
+     "k": "Connector",
+     "conn": [
+      {
+       "t": "y",
+       "asks": "nothing. «y» only adds one more thing. No analysis.",
+       "ends": [
+        {
+         "t": ", y es moderno",
+         "q": 0,
+         "k": "vag",
+         "w": "What is? And what does it change?"
+        },
+        {
+         "t": ", y usan el móvil",
+         "q": 0,
+         "k": "desc",
+         "w": "A description. What does the trend mean?"
+        },
+        {
+         "t": ", y los periódicos todavía existen",
+         "q": 0,
+         "k": "off",
+         "w": "They do. What is the link?"
+        }
+       ],
+       "q": 1,
+       "w": "«y» asks for no analysis. Choose a connector that forces you to explain.",
+       "k": "str"
+      },
+      {
+       "t": "porque",
+       "asks": "for a reason. Not the same idea again.",
+       "ends": [
+        {
+         "t": ", quizá porque en las redes la información se mezcla con el entretenimiento",
+         "q": 2
+        },
+        {
+         "t": " porque no les interesa",
+         "q": 0,
+         "k": "rep",
+         "w": "It goes round in a circle."
+        },
+        {
+         "t": " porque no les gusta leer",
+         "q": 0,
+         "k": "over",
+         "w": "A cliché, and you cannot prove it."
+        }
+       ],
+       "q": 1,
+       "w": "A good reason, but the plainest connector for it.",
+       "k": "str"
+      },
+      {
+       "t": "lo cual es",
+       "asks": "what do you make of this trend? Give a precise judgement, not «bueno» or «malo».",
+       "ends": [
+        {
+         "t": ", lo cual es preocupante en una democracia",
+         "q": 2
+        },
+        {
+         "t": ", lo cual es malo",
+         "q": 0,
+         "k": "vag",
+         "w": "Bad for whom, and why?"
+        },
+        {
+         "t": ", lo cual es culpa de los padres",
+         "q": 0,
+         "k": "over",
+         "w": "Blame is not analysis."
+        }
+       ],
+       "q": 2,
+       "g": [
+        "lo cual es preocupante",
+        "which is worrying"
+       ]
+      },
+      {
+       "t": "lo que no significa que",
+       "asks": "which wrong conclusion must we avoid? (+ subjunctive)",
+       "ends": [
+        {
+         "t": ", lo que no significa que les dé igual lo que pasa en el mundo",
+         "q": 2,
+         "en": "darle igual a alguien = not to care"
+        },
+        {
+         "t": ", lo que no significa que les da igual lo que pasa en el mundo",
+         "q": 0,
+         "k": "gram",
+         "w": "The idea is right. After «no significa que»: dé."
+        },
+        {
+         "t": ", lo que no significa nada",
+         "q": 0,
+         "k": "vag",
+         "w": "Then why mention it?"
+        }
+       ],
+       "q": 2,
+       "g": [
+        "lo que no significa que",
+        "which does not mean that"
+       ]
+      },
+      {
+       "t": "de modo que",
+       "asks": "what is the consequence for society?",
+       "ends": [
+        {
+         "t": ", de modo que los medios tienen que buscar nuevas maneras de llegar a ellos",
+         "q": 2
+        },
+        {
+         "t": ", de modo que la prensa va a desaparecer",
+         "q": 0,
+         "k": "over",
+         "w": "A prophecy, not a consequence."
+        },
+        {
+         "t": ", de modo que no se interesan",
+         "q": 0,
+         "k": "rep",
+         "w": "That is where you started."
+        }
+       ],
+       "q": 2,
+       "g": [
+        "de modo que",
+        "so that"
+       ]
+      }
+     ],
+     "ao": "3"
+    },
+    {
+     "k": "What follows",
+     "after": 1,
+     "ao": "4",
+     "post": "."
+    },
+    {
+     "k": "Back to the examiner",
+     "opts": [
+      {
+       "t": "Y ya está.",
+       "q": 0,
+       "k": "int",
+       "w": "Silence. Your coach has to do all the work.",
+       "en": "and that's it"
+      },
+      {
+       "t": "¿Y usted?",
+       "q": 1,
+       "k": "str",
+       "w": "It works once. It says nothing about your subject.",
+       "en": "and you?"
+      },
+      {
+       "t": "¿No cree que los medios también tienen parte de culpa?",
+       "q": 2,
+       "g": [
+        "parte de culpa",
+        "their share of the blame"
+       ]
+      },
+      {
+       "t": "¿Qué opina usted de la confianza en los influencers?",
+       "q": 2,
+       "g": [
+        "¿Qué opina usted de",
+        "what do you think of"
+       ]
+      },
+      {
+       "t": "¿Usted está en las redes?",
+       "q": 0,
+       "k": "int",
+       "w": "That is about your examiner, not about Spanish society.",
+       "en": "are you on social media?"
+      }
+     ],
+     "ao": "1"
+    }
+   ],
+   "clash": [],
+   "why": "You gave the trend, then you refused the easy conclusion. «lo que no significa que» is a nuance and a subjunctive in one go.",
+   "reply": "Yo escucho la radio. En el coche. Siga.",
+   "win": "PERCEPTIVE",
+   "paper": 1
+  },
+  {
+   "title": "La inmigración",
+   "q": "Los inmigrantes quitan el trabajo a los españoles.",
+   "parts": [
+    {
+     "k": "Reaction",
+     "opts": [
+      {
+       "t": "Sí, es verdad:",
+       "q": 0,
+       "k": "con",
+       "w": "You agree, then your insight says the opposite."
+      },
+      {
+       "t": "No estoy de acuerdo:",
+       "q": 1,
+       "k": "str",
+       "w": "Clear, but the door is shut."
+      },
+      {
+       "t": "Es una idea muy extendida; no obstante,",
+       "q": 2,
+       "en": "it's a very widespread idea ; however",
+       "g": [
+        "muy extendida",
+        "very widespread"
+       ]
+      },
+      {
+       "t": "Los datos dicen otra cosa:",
+       "q": 2,
+       "en": "the figures say something else",
+       "g": [
+        "Los datos",
+        "the figures"
+       ]
+      },
+      {
+       "t": "Eso es racista:",
+       "q": 0,
+       "k": "int",
+       "w": "Answer the idea with a fact. An accusation ends the conversation.",
+       "en": "that's racist"
+      }
+     ],
+     "ao": "1"
+    },
+    {
+     "k": "Insight into society",
+     "opts": [
+      {
+       "t": "en España hay demasiados inmigrantes",
+       "q": 0,
+       "k": "over",
+       "w": "Too many for whom? That is an opinion dressed as a fact."
+      },
+      {
+       "t": "hay inmigrantes que trabajan mucho",
+       "q": 1,
+       "k": "str",
+       "w": "So do many Spaniards. What is the trend?"
+      },
+      {
+       "t": "desde 2019, dos de cada tres empleos nuevos los han ocupado personas nacidas fuera",
+       "q": 2,
+       "en": "two out of three",
+       "g": [
+        "dos de cada tres",
+        "two out of three"
+       ]
+      },
+      {
+       "t": "la gran mayoría de los asalariados extranjeros gana menos que la media",
+       "q": 2,
+       "en": "the average",
+       "g": [
+        "la media",
+        "the average"
+       ]
+      },
+      {
+       "t": "los inmigrantes tienen todos los empleos",
+       "q": 0,
+       "k": "over",
+       "w": "Two thirds of the **new** jobs is not all the jobs."
+      }
+     ],
+     "ao": "4"
+    },
+    {
+     "k": "Connector",
+     "conn": [
+      {
+       "t": "y",
+       "asks": "nothing. «y» only adds one more thing. No analysis.",
+       "ends": [
+        {
+         "t": ", y vienen de muchos países",
+         "q": 0,
+         "k": "desc",
+         "w": "They do. What does the trend show?"
+        },
+        {
+         "t": ", y es un tema difícil",
+         "q": 0,
+         "k": "vag",
+         "w": "Then explain it."
+        },
+        {
+         "t": ", y España es bonita",
+         "q": 0,
+         "k": "off",
+         "w": "It is. And the jobs?"
+        }
+       ],
+       "q": 1,
+       "w": "«y» asks for no analysis. Choose a connector that forces you to explain.",
+       "k": "str"
+      },
+      {
+       "t": "porque",
+       "asks": "for a reason. Not the same idea again.",
+       "ends": [
+        {
+         "t": " porque la economía necesita más trabajadores",
+         "q": 2
+        },
+        {
+         "t": " porque hay inmigrantes",
+         "q": 0,
+         "k": "rep",
+         "w": "It goes round in a circle."
+        },
+        {
+         "t": " porque los españoles no quieren trabajar",
+         "q": 0,
+         "k": "over",
+         "w": "One cliché does not cure another."
+        }
+       ],
+       "q": 1,
+       "w": "A good reason, but the plainest connector for it.",
+       "k": "str"
+      },
+      {
+       "t": "lo cual es",
+       "asks": "what do you make of this trend? Give a precise judgement, not «bueno» or «malo».",
+       "ends": [
+        {
+         "t": ", lo cual es revelador de un mercado laboral muy desigual",
+         "q": 2,
+         "en": "desigual = unequal"
+        },
+        {
+         "t": ", lo cual es injusto",
+         "q": 0,
+         "k": "vag",
+         "w": "Perhaps. What does it reveal about the labour market?"
+        },
+        {
+         "t": ", lo cual es normal",
+         "q": 0,
+         "k": "over",
+         "w": "«normal» closes the subject instead of opening it."
+        }
+       ],
+       "q": 2,
+       "g": [
+        "lo cual es revelador",
+        "which is revealing"
+       ]
+      },
+      {
+       "t": "lo que no significa que",
+       "asks": "which wrong conclusion must we avoid? (+ subjunctive)",
+       "ends": [
+        {
+         "t": ", lo que no significa que los españoles hayan perdido el suyo",
+         "q": 2,
+         "en": "el suyo = theirs"
+        },
+        {
+         "t": ", lo que no significa que los españoles han perdido el suyo",
+         "q": 0,
+         "k": "gram",
+         "w": "The idea is right. After «no significa que»: hayan."
+        },
+        {
+         "t": ", lo que no significa mucho",
+         "q": 0,
+         "k": "vag",
+         "w": "Then why mention it?"
+        }
+       ],
+       "q": 2,
+       "g": [
+        "lo que no significa que",
+        "which does not mean that"
+       ]
+      },
+      {
+       "t": "aunque",
+       "asks": "what makes it surprising?",
+       "ends": [
+        {
+         "t": ", aunque muchos tienen más estudios de los que exige su puesto",
+         "q": 2,
+         "en": "exigir = to require"
+        },
+        {
+         "t": ", aunque trabajan",
+         "q": 0,
+         "k": "con",
+         "w": "«aunque» needs something surprising."
+        },
+        {
+         "t": ", aunque España es un país europeo",
+         "q": 0,
+         "k": "off",
+         "w": "That is not a contrast."
+        }
+       ],
+       "q": 2,
+       "g": [
+        "aunque",
+        "although"
+       ]
+      }
+     ],
+     "ao": "3"
+    },
+    {
+     "k": "What follows",
+     "after": 1,
+     "ao": "4",
+     "post": "."
+    },
+    {
+     "k": "Back to the examiner",
+     "opts": [
+      {
+       "t": "Y ya está.",
+       "q": 0,
+       "k": "int",
+       "w": "Silence. Your coach has to do all the work.",
+       "en": "and that's it"
+      },
+      {
+       "t": "¿Y usted?",
+       "q": 1,
+       "k": "str",
+       "w": "It works once. It says nothing about your subject.",
+       "en": "and you?"
+      },
+      {
+       "t": "¿No sería más justo hablar de empleos nuevos?",
+       "q": 2,
+       "g": [
+        "¿No sería más justo",
+        "wouldn't it be fairer"
+       ]
+      },
+      {
+       "t": "¿Qué se podría hacer para reducir esa desigualdad?",
+       "q": 2,
+       "g": [
+        "esa desigualdad",
+        "that inequality"
+       ]
+      },
+      {
+       "t": "¿Y usted de dónde es?",
+       "q": 0,
+       "k": "int",
+       "w": "From Morecambe, Bolton or Grimsby. It leads nowhere.",
+       "en": "and where are you from?"
+      }
+     ],
+     "ao": "1"
+    }
+   ],
+   "clash": [
+    {
+     "w": [
+      [
+       1,
+       "la gran mayoría de los asalariados extranjeros gana menos que la media"
+      ],
+      [
+       3,
+       " porque la economía necesita más trabajadores"
+      ]
+     ],
+     "k": "con",
+     "why": "Needing workers does not explain paying them less. This reason needs the insight about new jobs."
+    },
+    {
+     "w": [
+      [
+       1,
+       "desde 2019, dos de cada tres empleos nuevos los han ocupado personas nacidas fuera"
+      ],
+      [
+       3,
+       ", lo cual es revelador de un mercado laboral muy desigual"
+      ]
+     ],
+     "k": "con",
+     "why": "Finding a job does not show inequality. This judgement needs the insight about wages."
+    },
+    {
+     "w": [
+      [
+       1,
+       "la gran mayoría de los asalariados extranjeros gana menos que la media"
+      ],
+      [
+       3,
+       ", lo que no significa que los españoles hayan perdido el suyo"
+      ]
+     ],
+     "k": "con",
+     "why": "«el suyo» = their job, but you were talking about wages. This ending needs the insight about new jobs."
+    }
+   ],
+   "why": "New jobs are not other people's jobs. One adjective, «nuevos», answers the whole statement.",
+   "reply": "Buena pregunta. Me la apunto. Siga.",
+   "win": "PERCEPTIVE",
+   "paper": 1
+  }
+ ],
+ "defi": {
+  "task": "Your coach says: «Las tradiciones ya no tienen sentido.» Write your answer: react, give an insight into Hispanic society (a trend, not a personal story), analyse it, ask something back.",
+  "start": "«Me gustaría matizar esa idea: …», «…, lo cual es revelador de…», «¿No cree que…?»",
+  "ideas": [
+   [
+    "a reaction",
+    "matizar|en parte|entiendo|de acuerdo|es verdad|es cierto|idea|sin embargo|ahora bien"
+   ],
+   [
+    "an insight into society (a trend, a group of people, a place, a figure)",
+    "\\d|cada vez|mayoria|muchos|jovenes|pueblo|ciudad|fiesta|semana santa|region|turis"
+   ],
+   [
+    "a connector that asks for analysis",
+    "hasta el punto|en la medida|de modo que|aunque|mientras que|a diferencia de|frente a|a pesar de|como si|sin que|de ahi que|lo que no significa|lo cual|a costa de|como demuestra|incluso cuando|sino|siempre que|ya que|puesto que|ahora que|lo que demuestra|para que"
+   ],
+   [
+    "a question back to the examiner",
+    "no cree|diria usted|que opina|no seria|no habria|piensa usted|le parece|acaso|hasta que punto|que haria"
+   ]
+  ],
+  "model": "Me gustaría matizar esa idea: en muchos pueblos, la fiesta sigue reuniendo a quienes se fueron a la ciudad, lo cual es revelador de su función social. ¿No cree que una tradición une más que divide?"
+ },
+ "srcTitle": "Where the words and facts come from",
+ "src": [
+  [
+   "Pearson Edexcel, A-Level Spanish 9SP0, mark schemes and marking principles",
+   ""
+  ],
+  [
+   "Weddings and births: La curva de la familia, with its sources, on this site",
+   "Juego_T1_Curva_Familia.html"
+  ],
+  [
+   "Rents in Málaga: La curva del turismo; spending by tourists and jobs: El duelo and El rumor, with their sources, on this site",
+   "Juego_Oral_El_duelo.html"
+  ],
+  [
+   "Young people and the news: La curva de los medios, with its sources, on this site",
+   "Juego_T2_Curva_Medios.html"
+  ]
+ ]
+};
+</script>
+<script>window.BBA_KIT = {check:false, save:false, enter:false, core:false, parts:false};</script>
+<script src="bba-kit-es.js" defer></script>
+<script src="bba-games.js" defer></script>
+<script src="bba-send-strip.js" defer></script>
+</body>
+</html>
