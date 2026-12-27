@@ -42,12 +42,18 @@ credited on the page where they appear. Spanish and UK government and
 parliamentary documents are quoted under their own terms of reuse.
 
 ## Audio
-Spoken audio was generated with text-to-speech software:
-- Piper TTS (Rhasspy) — voice « sharvard » (University of Edinburgh data,
-  CC BY 3.0) and other Spanish voices, each under the licence given on the
-  voice's model card.
-- Kyutai Pocket TTS — model © Kyutai, CC BY 4.0; voice « lola », under the
-  licence given for that voice in the Kyutai voice collection.
+All 131 recordings are computer-generated speech.
+- 99 recordings (Civil War ; labour contracts ; tango ; Ceuta ; generation gap):
+  Kyutai Pocket TTS, model © Kyutai, CC BY 4.0 ; voice « lola », from Mozilla
+  Common Voice, CC0.
+- 32 recordings (listening papers ; film and Catalonia dialogues): Piper TTS
+  (Rhasspy) with these voices:
+  « sharvard » (one man, one woman) — Sharvard Spanish speech corpus, University
+  of Edinburgh, CC BY 3.0 ;
+  « cori » (English announcer) — LibriVox recordings, public domain.
+Licences: creativecommons.org/licenses/by/4.0 ; creativecommons.org/licenses/by/3.0
+Changes: the generated speech was edited, levelled and saved as MP3. The voices
+are synthetic: no recording is a real person speaking the words you hear.
 Where a page has no recorded audio, the browser's own speech synthesis is used.
 
 ## Software
