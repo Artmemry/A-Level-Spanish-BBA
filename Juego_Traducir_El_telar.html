@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Juego · El telar — A-Level Spanish</title>
-<meta name="description" content="A-Level Spanish, Translation into Spanish: a game. A translation is a piece of weaving. Tie each English thread to its Spanish partner and see where they cross, where one is left hanging, and where a new one appears. Every sentence adds a row to your cloth.">
+<meta name="description" content="A-Level Spanish, Paper 2, translation into Spanish. One exam-style passage, woven sentence by sentence. Each row holds the knots that cost marks in Paper 2: choose the right threads, write the sentence, then use the same knots in a new one.">
 <link rel="stylesheet" href="bba-games.css">
 <link rel="stylesheet" href="bba-mobile.css">
 </head>
@@ -14,33 +14,654 @@
      **bold** makes bold, {{word|explanation}} adds a gloss on hover. -->
 <script>
 window.GAME = {
- lang:"es", engine:"loom", section:"P2TR", sectionName:"Translation into Spanish", color:"#A03060", tint:"#FBEDF2",
- title:"El telar",
- lead:"A translation is a piece of weaving. Tie each English thread to its Spanish partner and see where they cross, where one is left hanging, and where a new one appears. Every sentence adds a row to your cloth.",
- meta:"Paper 2, Section A · English into Spanish · 6 sentences · about 14 min",
- how:["Tap an English piece, then its Spanish partner. A wrong thread snaps: you may break two.","Some pieces have no partner. Tap them, then the knot.","When the row is woven, the Spanish disappears and you write it yourself."],
- /* [piece, thread, note]: the same letter ties two pieces; no letter = no partner */
- rounds:[
- {title:"El sujeto escondido", en:[["She",0,"The ending of the verb can carry the subject. Add **ella** only to insist."],["gives","b"],["them","c"],["advice","d"],["every week","e"]], tl:[["Les","c"],["da","b"],["consejos","d"],["todas las semanas","e"]],
-  ans:["Les da consejos todas las semanas","Ella les da consejos todas las semanas","Les da consejos cada semana","Ella les da consejos cada semana","Todas las semanas les da consejos","Cada semana les da consejos"],
-  why:"«them» jumps **in front of** the verb, «she» is left hanging, and «advice» becomes a plural: consejos."},
- {title:"A la gente le gusta", en:[["Young people","a"],["like","b"],["live","c"],["music.","d"]], tl:[["A los jóvenes","a"],["les",0,"«a los jóvenes» is echoed by **les**. English has nothing like it."],["gusta","b"],["la música","d"],["en directo.","c"]],
-  ans:["A los jóvenes les gusta la música en directo","A los jóvenes les gusta la música en vivo","A la gente joven le gusta la música en directo","A la gente joven le gusta la música en vivo"],
-  why:"The whole sentence turns over: the music is the subject (gust**a**), and the young people are those it pleases."},
- {title:"El hilo oculto", en:[["The policies","a"],["we","b"],["are talking","c"],["about","d"],["have failed.","e"]], tl:[["Las políticas","a"],["de las que","d"],["estamos","b"],["hablando","c"],["han fracasado.","e"]],
-  ans:["Las políticas de las que estamos hablando han fracasado","Las políticas de las que hablamos han fracasado","Las políticas de que hablamos han fracasado"],
-  why:"The long thread is the lesson: «about», at the end in English, comes to the front in Spanish: hablar **de** → **de las que**. And «we» hides in esta**mos**."},
- {title:"Llevan años aquí", en:[["Many","a"],["immigrants","b"],["have been",0,"Spanish has no need of it: they still live here, so the present will do."],["living","d"],["here","e"],["for","g"],["years.","f"]], tl:[["Muchos","a"],["inmigrantes","b"],["viven","d"],["aquí","e"],["desde hace","g"],["años.","f"]],
-  ans:["Muchos inmigrantes viven aquí desde hace años","Muchos inmigrantes llevan años viviendo aquí","Muchos inmigrantes llevan años aquí","Hace años que muchos inmigrantes viven aquí"],
-  why:"«have been» is left hanging: Spanish uses a simple **present**, because they still live here. You can also say: **llevan** años viv**iendo** aquí."},
- {title:"Quiero que me digas", en:[["I",0,"It is in the ending of the verb: quier**o**."],["want","b"],["you",0,"It hides in the ending of the next verb: dig**as**."],["to tell","d"],["me","e"],["the truth.","f"]], tl:[["Quiero","b"],["que",0,"Two different people, so Spanish opens a clause with **que**. English does not."],["me","e"],["digas","d"],["la verdad.","f"]],
-  ans:["Quiero que me digas la verdad","Quiero que me diga la verdad","Quiero que me digáis la verdad","Quiero que me digan la verdad","Yo quiero que me digas la verdad","Quiero que tú me digas la verdad"],
-  why:"«want someone to…» → **querer que** + subjunctive. «you» hides in dig**as**."},
- {title:"Yo en tu lugar", en:[["If I","a"],["were","c"],["you,","d"],["I would tell","e"],["him","f"],["the truth.","g"]], tl:[["Si yo","a"],["fuera","c"],["tú,","d"],["le","f"],["diría","e"],["la verdad.","g"]],
-  ans:["Si yo fuera tú, le diría la verdad","Si fuera tú, le diría la verdad","Si yo fuera usted, le diría la verdad","Yo en tu lugar le diría la verdad","En tu lugar, le diría la verdad","Yo que tú le diría la verdad","Si yo fuese tú, le diría la verdad"],
-  why:"**si** + imperfect subjunctive, then the conditional. «him» crosses in front: **le** diría."}],
- defi:{task:"Weave this one alone: «The film my teacher told us about has just come out.»", start:"Three crossings: «about» → **de la que**, «us» before the verb, «has just» → **acabar de**", ideas:[["de la que","de la (que|cual)"],["nos before the verb","nos hab"],["acaba de estrenarse / salir","acaba de (estren|salir)"]],
-  model:"La película de la que nos habló mi profesor acaba de estrenarse."}
+ "lang": "es",
+ "engine": "loom",
+ "section": "P2TR",
+ "sectionName": "Translation into Spanish",
+ "color": "#A03060",
+ "tint": "#FBEDF2",
+ "title": "El telar",
+ "lead": "One exam-style passage, woven sentence by sentence. Each row holds the knots that cost marks in Paper 2: choose the right threads, write the sentence, then use the same knots in a new one.",
+ "meta": "Paper 2, Section A · English into Spanish · one passage of 6 long sentences and 6 new ones · about 20 min",
+ "how": [
+  "**Weave.** Tap the Spanish threads in the right order. Some threads are false: each one is a mistake that students really make. You may break two.",
+  "**Write.** The cloth is covered. Write the whole sentence yourself. You have three tries: after each one you see which words do not fit and where something is missing.",
+  "**New sentence.** Same structures, other words, from the English only.",
+  "If your version is right but different from the one shown, say so: it counts."
+ ],
+ "rounds": [
+  {
+   "title": "Los pueblos",
+   "en": [
+    [
+     "Some villages,",
+     "a"
+    ],
+    [
+     "whose",
+     "b"
+    ],
+    [
+     "young people",
+     "c"
+    ],
+    [
+     "have left,",
+     "d"
+    ],
+    [
+     "now",
+     "f"
+    ],
+    [
+     "live",
+     "e"
+    ],
+    [
+     "only",
+     "g"
+    ],
+    [
+     "on",
+     "h"
+    ],
+    [
+     "tourism.",
+     "i"
+    ]
+   ],
+   "tl": [
+    [
+     "Algunos pueblos,",
+     "a"
+    ],
+    [
+     "cuyos",
+     "b",
+     "**cuyo** agrees with what follows: los jóvenes."
+    ],
+    [
+     "jóvenes",
+     "c"
+    ],
+    [
+     "se han marchado,",
+     "d"
+    ],
+    [
+     "viven",
+     "e"
+    ],
+    [
+     "ahora",
+     "f"
+    ],
+    [
+     "solo",
+     "g"
+    ],
+    [
+     "del",
+     "h",
+     "vivir **de** algo ; de + el = del."
+    ],
+    [
+     "turismo.",
+     "i"
+    ]
+   ],
+   "no": [
+    [
+     "cuyas",
+     "It agrees with the word after it, not with « pueblos » or with people in general."
+    ],
+    [
+     "los",
+     "No article after « cuyo »."
+    ],
+    [
+     "en el",
+     "You live **off** something: vivir **de**."
+    ]
+   ],
+   "ans": [
+    "{Algunos|Unos} pueblos cuyos jóvenes {se han marchado|se han ido|se marcharon} {viven ahora|ahora viven} {solo|sólo|solamente|únicamente} del turismo"
+   ],
+   "why": "«whose» = **cuyo**, with no article and in agreement with the thing owned. «live on» = vivir **de**.",
+   "twin": {
+    "en": "Some actors, whose films are seen everywhere, now live only on advertising.",
+    "help": "advertising: la publicidad ; everywhere: en todas partes",
+    "ans": [
+     "{Algunos|Unos} actores cuyas películas {se ven|son vistas} {en todas partes|por todas partes|en todos lados|en todos los sitios} {viven ahora|ahora viven} {solo|sólo|solamente|únicamente} de la publicidad"
+    ],
+    "why": "**cuyas** películas ; vivir **de** la publicidad."
+   }
+  },
+  {
+   "title": "Los alquileres",
+   "en": [
+    [
+     "What",
+     "a"
+    ],
+    [
+     "worries",
+     "b"
+    ],
+    [
+     "the residents",
+     "c"
+    ],
+    [
+     "is that",
+     "d"
+    ],
+    [
+     "rents",
+     "e"
+    ],
+    [
+     "keep",
+     "f"
+    ],
+    [
+     "rising.",
+     "g"
+    ]
+   ],
+   "tl": [
+    [
+     "Lo que",
+     "a"
+    ],
+    [
+     "preocupa",
+     "b"
+    ],
+    [
+     "a los vecinos",
+     "c",
+     "the residents are the ones affected: **a** los vecinos."
+    ],
+    [
+     "es que",
+     "d"
+    ],
+    [
+     "los alquileres",
+     "e"
+    ],
+    [
+     "siguen",
+     "f"
+    ],
+    [
+     "subiendo.",
+     "g",
+     "seguir + **gerund**."
+    ]
+   ],
+   "no": [
+    [
+     "Qué",
+     "This is not a question. «What» here means «the thing that»."
+    ],
+    [
+     "los vecinos",
+     "A person as object needs a small word first."
+    ],
+    [
+     "subir.",
+     "«keep» + -ing: not the infinitive after seguir."
+    ]
+   ],
+   "ans": [
+    "Lo que {|les |más les }preocupa a los {vecinos|residentes|habitantes} es que los alquileres {siguen subiendo|sigan subiendo|continúan subiendo|continúen subiendo|no dejan de subir|no dejen de subir}"
+   ],
+   "why": "«What» in a statement = **lo que**. «keep rising» = **seguir** + gerund.",
+   "twin": {
+    "en": "What annoys my parents is that the neighbours keep shouting.",
+    "help": "to annoy: molestar ; to shout: gritar",
+    "ans": [
+     "Lo que {|les }{molesta|irrita|fastidia} a mis padres es que los vecinos {siguen gritando|sigan gritando|continúan gritando|no dejan de gritar|no dejen de gritar}"
+    ],
+    "why": "**Lo que** molesta **a** mis padres ; siguen grit**ando**."
+   }
+  },
+  {
+   "title": "La pregunta",
+   "en": [
+    [
+     "They",
+     "c"
+    ],
+    [
+     "were never",
+     "a"
+    ],
+    [
+     "asked",
+     "d"
+    ],
+    [
+     "whether",
+     "e"
+    ],
+    [
+     "they wanted",
+     "f"
+    ],
+    [
+     "so many",
+     "g"
+    ],
+    [
+     "hotels.",
+     "h"
+    ]
+   ],
+   "tl": [
+    [
+     "Nunca",
+     "a"
+    ],
+    [
+     "se",
+     0,
+     "**se** turns the English passive round: nobody says who asked."
+    ],
+    [
+     "les",
+     "c",
+     "preguntar algo **a** alguien → **les**."
+    ],
+    [
+     "preguntó",
+     "d"
+    ],
+    [
+     "si",
+     "e"
+    ],
+    [
+     "querían",
+     "f"
+    ],
+    [
+     "tantos",
+     "g"
+    ],
+    [
+     "hoteles.",
+     "h"
+    ]
+   ],
+   "no": [
+    [
+     "fueron preguntados",
+     "The classic trap: you ask something **to** someone in Spanish, so this passive does not exist."
+    ],
+    [
+     "tan muchos",
+     "«tan» never goes with «mucho»."
+    ],
+    [
+     "quisieran",
+     "After «si» meaning **whether**, no subjunctive."
+    ]
+   ],
+   "ans": [
+    "{Nunca se les|Nunca jamás se les} {preguntó|ha preguntado} si querían {tantos hoteles|tener tantos hoteles}",
+    "No se les {preguntó|ha preguntado} nunca si querían tantos hoteles",
+    "Nunca les {preguntaron|han preguntado} si querían tantos hoteles"
+   ],
+   "why": "«They were asked» = **se les preguntó**. «so many» is one word that agrees: **tantos**.",
+   "twin": {
+    "en": "The pupils were never asked whether they needed so many exams.",
+    "ans": [
+     "{Nunca se les|Nunca se le} preguntó a los {alumnos|estudiantes} si necesitaban tantos exámenes",
+     "A los {alumnos|estudiantes} nunca se les {preguntó|ha preguntado} si necesitaban tantos exámenes",
+     "A los {alumnos|estudiantes} no se les preguntó nunca si necesitaban tantos exámenes",
+     "Nunca {les preguntaron|preguntaron} a los {alumnos|estudiantes} si necesitaban tantos exámenes"
+    ],
+    "why": "nunca **se les preguntó** a los alumnos ; **tantos** exámenes."
+   }
+  },
+  {
+   "title": "La medida",
+   "en": [
+    [
+     "The council",
+     "a"
+    ],
+    [
+     "has just",
+     "b"
+    ],
+    [
+     "banned",
+     "c"
+    ],
+    [
+     "new",
+     "e"
+    ],
+    [
+     "tourist flats",
+     "d"
+    ],
+    [
+     "so that",
+     "f"
+    ],
+    [
+     "families",
+     "g"
+    ],
+    [
+     "can",
+     "h"
+    ],
+    [
+     "stay.",
+     "i"
+    ]
+   ],
+   "tl": [
+    [
+     "El ayuntamiento",
+     "a"
+    ],
+    [
+     "acaba de",
+     "b"
+    ],
+    [
+     "prohibir",
+     "c"
+    ],
+    [
+     "los",
+     0,
+     "Spanish names the whole group: **los** nuevos pisos."
+    ],
+    [
+     "nuevos",
+     "e"
+    ],
+    [
+     "pisos turísticos",
+     "d"
+    ],
+    [
+     "para que",
+     "f"
+    ],
+    [
+     "las familias",
+     "g"
+    ],
+    [
+     "puedan",
+     "h",
+     "**para que** asks for the subjunctive."
+    ],
+    [
+     "quedarse.",
+     "i"
+    ]
+   ],
+   "no": [
+    [
+     "prohibido",
+     "After «acabar de» comes the infinitive."
+    ],
+    [
+     "pueden",
+     "After «para que», not the indicative."
+    ],
+    [
+     "para",
+     "Two different people act here, so «para» alone is not enough."
+    ]
+   ],
+   "ans": [
+    "El {ayuntamiento|municipio} acaba de prohibir {los |}{nuevos pisos turísticos|nuevos apartamentos turísticos|pisos turísticos nuevos} para que las familias {puedan quedarse|se puedan quedar}"
+   ],
+   "why": "«has just» = **acabar de** + infinitive. «so that» + a new subject = **para que** + subjunctive.",
+   "twin": {
+    "en": "My mother has just sold the car so that we can buy a house.",
+    "ans": [
+     "Mi madre acaba de vender {el|su} coche para que {podamos comprar|nos podamos comprar|podamos comprarnos} una casa"
+    ],
+    "why": "**acaba de** vender ; **para que podamos**."
+   }
+  },
+  {
+   "title": "El restaurante",
+   "en": [
+    [
+     "My grandparents",
+     "a"
+    ],
+    [
+     "have been",
+     "b"
+    ],
+    [
+     "running",
+     "d"
+    ],
+    [
+     "a small restaurant",
+     "e"
+    ],
+    [
+     "by",
+     "f"
+    ],
+    [
+     "the beach",
+     "g"
+    ],
+    [
+     "for",
+     0
+    ],
+    [
+     "forty years.",
+     "c"
+    ]
+   ],
+   "tl": [
+    [
+     "Mis abuelos",
+     "a"
+    ],
+    [
+     "llevan",
+     "b",
+     "**llevar** + time + gerund: «for» disappears."
+    ],
+    [
+     "cuarenta años",
+     "c"
+    ],
+    [
+     "dirigiendo",
+     "d"
+    ],
+    [
+     "un pequeño restaurante",
+     "e"
+    ],
+    [
+     "junto a",
+     "f"
+    ],
+    [
+     "la playa.",
+     "g"
+    ]
+   ],
+   "no": [
+    [
+     "han dirigido",
+     "They still run it: the action is not over."
+    ],
+    [
+     "dirigir",
+     "«llevar» + time is followed by the gerund."
+    ],
+    [
+     "por",
+     "No word for «for» with «llevar»."
+    ]
+   ],
+   "ans": [
+    "Mis abuelos llevan cuarenta años {dirigiendo|llevando|regentando|gestionando} {un pequeño restaurante|un restaurante pequeño} {junto a|cerca de|al lado de} la playa",
+    "Mis abuelos {dirigen|llevan|regentan} {un pequeño restaurante|un restaurante pequeño} {junto a|cerca de|al lado de} la playa desde hace cuarenta años",
+    "Hace cuarenta años que mis abuelos {dirigen|llevan|regentan} {un pequeño restaurante|un restaurante pequeño} {junto a|cerca de|al lado de} la playa"
+   ],
+   "why": "«have been running… for» = **llevar** + time + gerund. You can also say: dirigen… **desde hace** cuarenta años.",
+   "twin": {
+    "en": "My brother has been looking for a flat for six months.",
+    "ans": [
+     "Mi hermano lleva seis meses buscando {piso|un piso|apartamento|un apartamento}",
+     "Mi hermano {busca|está buscando} {piso|un piso|un apartamento} desde hace seis meses",
+     "Hace seis meses que mi hermano {busca|está buscando} {piso|un piso|un apartamento}"
+    ],
+    "why": "**lleva** seis meses busc**ando** ; buscar takes no preposition."
+   }
+  },
+  {
+   "title": "El invierno",
+   "en": [
+    [
+     "If",
+     "a"
+    ],
+    [
+     "visitors",
+     "b"
+    ],
+    [
+     "also",
+     "d"
+    ],
+    [
+     "came",
+     "c"
+    ],
+    [
+     "in winter,",
+     "e"
+    ],
+    [
+     "the beaches",
+     "f"
+    ],
+    [
+     "would not be",
+     "g"
+    ],
+    [
+     "so",
+     "h"
+    ],
+    [
+     "crowded.",
+     "i"
+    ]
+   ],
+   "tl": [
+    [
+     "Si",
+     "a"
+    ],
+    [
+     "los visitantes",
+     "b"
+    ],
+    [
+     "vinieran",
+     "c",
+     "si + **imperfect subjunctive**."
+    ],
+    [
+     "también",
+     "d"
+    ],
+    [
+     "en invierno,",
+     "e"
+    ],
+    [
+     "las playas",
+     "f"
+    ],
+    [
+     "no estarían",
+     "g"
+    ],
+    [
+     "tan",
+     "h"
+    ],
+    [
+     "llenas.",
+     "i"
+    ]
+   ],
+   "no": [
+    [
+     "vendrían",
+     "No conditional straight after «si»."
+    ],
+    [
+     "tanto",
+     "«tanto» goes with a noun or a verb. Here an adjective follows."
+    ],
+    [
+     "llenos.",
+     "What is crowded? Look at its gender."
+    ]
+   ],
+   "ans": [
+    "Si los {visitantes|turistas} {vinieran también|también vinieran|viniesen también|también viniesen} en invierno las playas no estarían tan {llenas|abarrotadas|masificadas|concurridas|llenas de gente}",
+    "Si los {visitantes|turistas} {vinieran|viniesen} en invierno también las playas no estarían tan {llenas|abarrotadas|masificadas|concurridas}"
+   ],
+   "why": "**si** + imperfect subjunctive, then the conditional. **tan** + adjective.",
+   "twin": {
+    "en": "If the tickets were cheaper, young people would go to the theatre more often.",
+    "ans": [
+     "Si las entradas {fueran|fuesen} más baratas {los jóvenes irían|la gente joven iría} {más al teatro|al teatro más a menudo|más a menudo al teatro|al teatro con más frecuencia|con más frecuencia al teatro|más veces al teatro}",
+     "Si las entradas {costaran|costasen} menos los jóvenes irían {más al teatro|al teatro más a menudo|más a menudo al teatro}"
+    ],
+    "why": "si… **fueran**, los jóvenes **irían** ; ir **a** + el = **al**."
+   }
+  }
+ ],
+ "defi": {
+  "task": "One more knot on your own: «The village my grandmother used to talk about has just lost its school.»",
+  "start": "Three knots: «about» → **del que**, «used to» → **imperfecto**, «has just» → **acabar de**",
+  "ideas": [
+   [
+    "del que",
+    "del que|del cual|de que"
+   ],
+   [
+    "the imperfect",
+    "hablaba"
+   ],
+   [
+    "acaba de perder",
+    "acaba de (perder|quedarse)"
+   ]
+  ],
+  "model": "El pueblo del que hablaba mi abuela acaba de perder su escuela."
+ },
+ "rev": 2
 };
 </script>
 <script>window.BBA_KIT = {check:false, save:false, enter:false, core:false, parts:false};</script>

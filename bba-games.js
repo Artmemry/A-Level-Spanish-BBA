@@ -437,28 +437,59 @@ ENG.desk = {items:function(r){ return G.works?r.u.map(function(u,i){ return "b"+
   }}); }};
 window.BBAJudge = judgeWhole;
 
-/* ================================================================ 8 · THE LOOM */
+/* ================================================================ 8 · THE LOOM
+   One exam-style passage, one long sentence per row. 1 weave: put the target-language threads in order, among false threads that each
+   carry a typical mistake. 2 write: the whole sentence from memory. 3 twin: a new sentence with the same knots, from the English only.
+   In "ans" and in the twin, {a|b} means « a or b »: all combinations are accepted. */
 var TH=["#C0342B","#2B4C9B","#B8860B","#1F7A4A","#7A3E9D","#D0662B","#0E7C86","#A03060","#5B6B1E","#4A5570"];
-ENG.loom = {items:function(){ return ["weave","type"]; }, play:function(r,h){
-  var act=null, snaps=0, done=0, f=fbox(), row=el("div","row"), box=el("div","loom"), top=el("div","lr"), bot=el("div","lr"), sv=document.createElementNS("http://www.w3.org/2000/svg","svg"), lines=[];
+function forms(l){ var o=[]; l.forEach(function x(t){ var m=t.match(/\{([^{}]*)\}/); if(!m){ o.push(t.replace(/\s+/g," ").trim()); return; } m[1].split("|").forEach(function(k){ x(t.replace(m[0],k)); }); }); return o; }
+function words(s){ return norm(s).replace(/'/g,"' ").split(/[\s-]+/).filter(Boolean); }
+/* the accepted version nearest to what was written, and which words do not match */
+function nearest(v,F){ var a=words(v), best=null; F.forEach(function(f){ var b=words(f), n=a.length, m=b.length, T=[], i, j; for(i=n;i>=0;i--){ T[i]=[]; for(j=m;j>=0;j--) T[i][j]=i===n||j===m?0:a[i]===b[j]?1+T[i+1][j+1]:Math.max(T[i+1][j],T[i][j+1]); }
+  var sc=2*T[0][0]/(n+m); if(!best||sc>best.sc){ var ka=[], out=[], miss=[]; i=j=0; while(i<n||j<m){ if(i<n&&j<m&&a[i]===b[j]){ out.push([a[i],1]); i++; j++; } else if(j<m&&(i>=n||T[i][j+1]>=T[i+1][j])){ if(!out.length||out[out.length-1][1]!==2) out.push(["",2]); miss.push(b[j]); j++; } else { out.push([a[i],0]); i++; } } best={sc:sc,out:out,miss:miss,f:f}; } }); return best; }
+ENG.loom = {items:function(){ return ["weave","type","twin"]; }, play:function(r,h){
+  var Q=ES?"Spanish":"French", act=null, snaps=0, run=0, at=0, f=fbox(), row=el("div","row"), box=el("div","loom"), top=el("div","lr"), bot=el("div","lr wv"), tray=el("div","lr tray"), sv=document.createElementNS("http://www.w3.org/2000/svg","svg"), lines=[], low=el("div");
   var cloth=el("div","cloth"); (S.cloth||[]).forEach(function(c){ cloth.appendChild(strip(c)); }); h.appendChild(cloth);
-  add(h,el("p","task","Tie each English piece to its "+(ES?"Spanish":"French")+" partner: tap one, then the other. A piece with no partner goes to the knot."));
-  var groups=[]; r.en.concat(r.tl).forEach(function(x){ if(x[1]&&groups.indexOf(x[1])<0) groups.push(x[1]); }); var total=groups.length+r.en.concat(r.tl).filter(function(x){return !x[1];}).length;
-  function mk(x,side){ var b=el("button","chip",x[0],function(){ if(b.dn) return; if(act&&act.side!==side) return tie(act,b); if(act) act.classList.remove("act"); act=act===b?null:b; if(act) b.classList.add("act"); }); b.g=x[1]; b.side=side; b.why=x[2]; return b; }
-  r.en.forEach(function(x){ top.appendChild(mk(x,0)); }); r.tl.forEach(function(x){ bot.appendChild(mk(x,1)); });
-  var kn=el("button","b","🪢 "+L.alone,function(){ if(!act){ f.say("hint","Tap a piece first, then the knot."); return; } if(!act.g){ var a=act; a.dn=true; a.classList.remove("act"); a.classList.add("done"); a.style.borderStyle="dashed"; act=null; done++; tone(440,.15); f.say("ok","**"+a.textContent+"**: "+(a.why||"no partner on the other side.")); end(); } else snap(act); });
-  function snap(a){ snaps++; a.classList.remove("act"); a.classList.add("shake"); setTimeout(function(){a.classList.remove("shake");},400); act=null; bad(); f.say("no","The thread snaps. Those two do not carry the same meaning."); }
-  function tie(a,b){ if(a.g&&a.g===b.g){ var c=TH[groups.indexOf(a.g)%TH.length]; [a,b].forEach(function(x){ x.dn=true; x.classList.remove("act"); x.classList.add("done"); x.style.borderColor=c; }); var ln=document.createElementNS("http://www.w3.org/2000/svg","path"); ln.setAttribute("fill","none"); ln.setAttribute("stroke",c); ln.setAttribute("stroke-width","5"); ln.setAttribute("stroke-linecap","round"); sv.appendChild(ln); lines.push([ln,a.side?b:a,a.side?a:b]); draw(); act=null; done++; tone(300+done*50,.18); end(); } else snap(a); }
+  var gs=[]; r.en.concat(r.tl).forEach(function(x){ if(x[1]&&gs.indexOf(x[1])<0) gs.push(x[1]); });
+  function hue(g){ return TH[gs.indexOf(g)%TH.length]; }
+  function chip(t,on){ var b=el(on?"button":"span","chip",t,on); return b; }
+  var t1; add(h,t1=el("p","task","1 · Weave the sentence in "+Q+". Tap the threads in the right order. "+(r.no.length===1?"One thread is false.":r.no.length+" threads are false.")));
+  var EN=r.en.map(function(x){ var b=chip(x[0]); b.g=x[1]; top.appendChild(b); return b; });
+  shuffle(r.tl.map(function(x,i){ return {t:x[0],i:i}; }).concat(r.no.map(function(x){ return {t:x[0],bad:x[1]}; }))).forEach(function(k){ var b=chip(k.t.replace(/[.,?]+$/,""),function(){ tap(b,k); }); b.k=k; tray.appendChild(b); });
+  var start=el("span","meta","…"); bot.appendChild(start);
+  add(box,top,el("div","gap"),bot,sv); add(h,box,tray,f,row,low);
+  function tap(b,k){ if(b.dn) return; var w=r.tl[at];
+    if(k.i===at||(k.i!=null&&r.tl[k.i][0]===w[0])){ if(start){ start.remove(); start=null; } b.dn=true; b.classList.add("used"); var c=chip(w[0]); c.g=w[1]; c.style.borderColor=w[1]?hue(w[1]):"#8A93A6"; c.classList.add("done"); if(!w[1]) c.style.borderStyle="dashed"; bot.appendChild(c);
+      if(w[1]) EN.forEach(function(e){ if(e.g===w[1]){ e.classList.add("done"); e.style.borderColor=hue(w[1]); e.classList.remove("act"); var ln=document.createElementNS("http://www.w3.org/2000/svg","path"); ln.setAttribute("fill","none"); ln.setAttribute("stroke",hue(w[1])); ln.setAttribute("stroke-width","4"); ln.setAttribute("stroke-linecap","round"); sv.appendChild(ln); lines.push([ln,e,c]); } });
+      draw(); at++; run=0; tone(280+at*38,.16); if(w[2]) f.say("ok","**"+w[0].replace(/[.,?]+$/,"")+"**: "+w[2]); else { f.className="fb"; f.innerHTML=""; } if(at===r.tl.length) woven(); return; }
+    snaps++; run++; b.classList.add("shake"); setTimeout(function(){ b.classList.remove("shake"); },400); bad();
+    var tip=run>1&&w[1]?" The next thread carries « **"+EN.filter(function(e){return e.g===w[1];}).map(function(e){return e.textContent.replace(/[.,?]+$/,"");}).join(" … ")+"** ».":run>1?" The next thread has no partner in English.":"";
+    if(k.bad){ b.dn=true; b.classList.add("cut"); f.say("no","**A false thread.** "+k.bad+tip); } else f.say("no","That thread belongs in the cloth, but not here."+tip); }
   function draw(){ var o=box.getBoundingClientRect(); lines.forEach(function(q){ var a=q[1].getBoundingClientRect(), b=q[2].getBoundingClientRect(), x1=a.left+a.width/2-o.left, y1=a.bottom-o.top, x2=b.left+b.width/2-o.left, y2=b.top-o.top, my=(y1+y2)/2; q[0].setAttribute("d","M"+x1+" "+y1+"C"+x1+" "+my+" "+x2+" "+my+" "+x2+" "+y2); }); }
-  addEventListener("resize",draw); add(box,top,el("div","gap"),bot,sv); add(row,kn); add(h,box,row,f);
+  addEventListener("resize",draw);
   function strip(c){ var d=el("div"); for (var k=0;k<3;k++) c.forEach(function(x){ var i=el("i"); i.style.background=TH[x%TH.length]; d.appendChild(i); }); return d; }
-  function end(){ if(done<total) return; kn.style.display="none"; var ok=snaps<=2, pat=r.tl.map(function(x){ return x[1]?groups.indexOf(x[1]):9; }); S.cloth=S.cloth||[]; if((S.woven||[]).indexOf(cur)<0){ S.woven=(S.woven||[]).concat(cur); S.cloth.push(pat); cloth.appendChild(strip(pat)); save(); }
-    f.say("ok","**Woven.** "+r.why); mark("weave",ok,{q:"Match the pieces: "+r.en.map(function(x){return x[0];}).join(" "),a:ok?"woven":snaps+" broken threads",want:r.tl.map(function(x){return x[0];}).join(" "),why:r.why,tries:1}); if(!ok) again(row);
-    var d=el("div"), p=el("p","task","Now cover the "+(ES?"Spanish":"French")+" and write the sentence yourself."), t=el("input","t"), f2=fbox(), rw=el("div","row"), n=0, over=false; d.style.marginTop="14px"; t.style.width="100%"; t.setAttribute("autocomplete","off"); t.spellcheck=false; t.setAttribute("aria-label","your translation");
-    var c=el("button","b p",L.check,chk), sh=el("button","b","Hide the pieces",function(){ var hid=bot.style.visibility==="hidden"; bot.style.visibility=hid?"":"hidden"; sv.style.visibility=hid?"":"hidden"; sh.textContent=hid?"Hide the pieces":"Show the pieces again"; }); bot.style.visibility="hidden"; sv.style.visibility="hidden"; sh.textContent="Show the pieces again"; t.addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); chk(); } });
-    function chk(){ if(over) return; var j=judge(t.value,r.ans); if(j==="empty") return; if(j==="accent"){ f2.say("hint","Every word is right. One accent is missing or wrong."); return; } n++; if(j==="ok"||n>=3){ over=true; c.disabled=true; f2.say(j==="ok"?"ok":"hint",(j==="ok"?"**Right.** ":"**Answer:** ")+r.ans[0]); mark("type",j==="ok",{q:r.en.map(function(x){return x[0];}).join(" "),a:t.value,want:r.ans[0],why:r.why,tries:n}); bot.style.visibility=""; sv.style.visibility=""; sh.style.display="none"; if(j!=="ok") again(rw); nextBtn(rw); }
-      else { bad(); var w=norm(t.value).split(" "), best=r.ans[0], bs=-1; r.ans.forEach(function(a){ var k=norm(a).split(" ").filter(function(x){return w.indexOf(x)>=0;}).length; if(k>bs){bs=k;best=a;} }); var ex=w.filter(function(x){ return norm(best).split(" ").indexOf(x)<0; })[0], ms=norm(best).split(" ").filter(function(x){return w.indexOf(x)<0;}); f2.say("no",ex?"Look again at « **"+ex+"** »."+(n>1&&ms[0]?" Think of « "+ms[0].charAt(0)+"… ».":""):ms.length?"A word is missing, before the end or in the middle: « "+ms[0].charAt(0)+"… ».":"The words are right, the order is not."); } }
-    add(rw,c,sh); add(d,p,t,rw,f2); h.appendChild(d); t.focus({preventScroll:true}); }
+  function text(){ return r.tl.map(function(x){ return x[0]; }).join(" ").replace(/' /g,"'"); }
+  function woven(){ var ok=snaps<=2, pat=r.tl.map(function(x){ return x[1]?gs.indexOf(x[1]):9; }); tray.remove(); S.cloth=S.cloth||[]; if((S.woven||[]).indexOf(cur)<0){ S.woven=(S.woven||[]).concat(cur); S.cloth.push(pat); cloth.appendChild(strip(pat)); save(); }
+    EN.forEach(function(e){ if(!e.g){ e.classList.add("done"); e.style.borderStyle="dashed"; } }); requestAnimationFrame(draw);
+    f.say("ok","**Woven"+(snaps?", with "+snaps+" broken thread"+(snaps>1?"s":"")+(ok?"":" (two are allowed)"):"")+".** "+r.why);
+    mark("weave",ok,{q:"Weave: "+r.en.map(function(x){return x[0];}).join(" "),a:ok?"woven":snaps+" broken threads",want:text(),why:r.why,tries:1}); if(!ok) again(row);
+    row.appendChild(el("button","b p","Cover it and write it yourself",function(){ this.remove(); write("type"); })); }
+  function write(k){ var tw=k==="twin", X=tw?r.twin:{en:r.en.map(function(x){return x[0];}).join(" "),ans:r.ans,why:r.why}, F=forms(X.ans), d=el("div"), t=el("textarea","t"), f2=fbox(), rw=el("div","row"), n=0, over=false; d.style.marginTop="16px"; t.rows=2; t.style.minHeight="68px"; t.setAttribute("aria-label","your translation"); t.spellcheck=false; t.setAttribute("autocorrect","off");
+    if(!tw){ box.style.display=t1.style.display="none"; f.className="fb"; } 
+    add(d,el("p","task",tw?"3 · Same knots, new sentence. Translate it into "+Q+".":"2 · The cloth is covered. Write the whole sentence in "+Q+"."),el("p","read",X.en));
+    if(tw&&X.help) add(d,el("details",null,"<summary>Word bank</summary><p class='meta'>"+md(X.help)+"</p>"));
+    var c=el("button","b p",L.check,chk); add(rw,c); add(d,t,rw,f2); low.appendChild(d); t.focus({preventScroll:true}); d.scrollIntoView({behavior:"smooth",block:"nearest"});
+    if(!tw){ var pk=el("button","b","Look at the cloth again",function(){ var hid=box.style.display==="none"; box.style.display=hid?"":"none"; pk.textContent=hid?"Cover it":"Look at the cloth again"; if(hid) draw(); }); rw.appendChild(pk); }
+    function done(ok,v,own){ over=true; c.remove(); if(pk) pk.remove(); t.readOnly=true; mark(k,ok,{q:X.en,a:v,want:F[0],why:X.why,tries:n}); if(!tw){ box.style.display=""; draw(); rw.appendChild(el("button","b p","Now a new sentence",function(){ this.remove(); write("twin"); })); } else { if(!ok) again(rw); if(cur===ROUNDS.length-1) whole(d); nextBtn(rw); } }
+    function chk(){ if(over) return; var v=t.value.trim(), j=judge(v,F); if(j==="empty") return; n++;
+      if(j==="ok"){ f2.say("ok","**Right.** "+(tw?X.why:"")); return done(true,v); }
+      var z=nearest(v,F);
+      if(j==="accent"&&n<3){ var ac=z.out.filter(function(x){return x[1]===0;}).map(function(x){return x[0];}); f2.say("hint","Every word is right. Look at the accent"+(ac.length>1?"s":"")+" in « **"+ac.join("** », « **")+"** »."); return; }
+      if(n<3){ bad(); var shown=z.out.map(function(x){ return x[1]===1?x[0]:x[1]===2?"<u class='gapm'>?</u>":"<mark>"+x[0].replace(/</g,"&lt;")+"</mark>"; }).join(" ").replace(/' /g,"'");
+        f2.say("no","<span class='read'>"+shown+"</span><br>"+(z.sc<.45?"This is still far from the sentence. Start with the first three words.":"Highlighted: not what the loom expects. A question mark: something is missing there.")+(n>1&&z.miss.length?" First letters: « "+z.miss.slice(0,5).map(function(x){return x.charAt(0)+"…";}).join(" ")+" ».":"")); return; }
+      f2.say("hint","**One good version:** <span class='read'>"+F[0]+"</span><br>"+X.why+"<br>Compare it with yours: « "+v.replace(/</g,"&lt;")+" »."); over=true; c.disabled=true;
+      var no=el("button","b p","Mine had a mistake",function(){ no.remove(); yes.remove(); done(false,v); }), yes=el("button","b","Mine is right too, only different words",function(){ no.remove(); yes.remove(); done(true,v); }); add(rw,no,yes); } }
+  function whole(d){ var b=el("div","modele"); b.style.marginTop="14px"; b.innerHTML="<b>The whole cloth</b><p class='read'>"+ROUNDS.map(function(q){ return q.tl.map(function(x){return x[0];}).join(" ").replace(/' /g,"'"); }).join(" ")+"</p><p class='meta'>This is the length of a Paper 2 translation. Cover it and try to say it from the English: "+ROUNDS.map(function(q){ return q.en.map(function(x){return x[0];}).join(" "); }).join(" ")+"</p>"; if(voice()) b.appendChild(el("button","b","🔊 "+(ES?"Escuchar":"Écouter"),function(){ say(ROUNDS.map(function(q){ return q.tl.map(function(x){return x[0];}).join(" ").replace(/' /g,"'"); }).join(" ")); })); d.appendChild(b); }
 }};
 
 /* ================================================================ 9 · THE MOBILE */
