@@ -508,7 +508,7 @@ ENG.mobile = {items:function(){ return ["bal"]; }, play:function(r,h){
 /* ================================================================ 14 · THE SCREENING ROOM
    One sentence per frame. The student writes the whole sentence; it is marked box by box, one box for each piece of meaning, as in the exam.
    Each box has its own list of accepted versions: {a|b} means « a or b ». "@word@…" is accepted only if the student's sentence contains that word.
-   "n" holds the usual mistakes with their explanation. The frame lights up as the boxes come right. */
+   "n" holds the usual mistakes with their explanation. The frame is a film negative until every box is right. */
 /* all the versions of {a|b}, groups inside groups included */
 function spread(t){ var a=t.indexOf("{"); if(a<0) return [t.replace(/\s+/g," ").trim()]; var d=0, i, from=a+1, alt=[]; for(i=a;i<t.length;i++){ var c=t.charAt(i); if(c==="{") d++; else if(c==="}"){ d--; if(!d) break; } else if(c==="|"&&d===1){ alt.push(t.slice(from,i)); from=i+1; } } alt.push(t.slice(from,i)); var o=[]; alt.forEach(function(x){ o=o.concat(spread(t.slice(0,a)+x+t.slice(i+1))); }); return o; }
 function toks(s){ return norm(String(s).replace(/\([^)]*\)/g," ").replace(/\bi\.\s?a\.?/gi,"ia").replace(/[-‐–—]/g," ")).replace(/'/g,"' ").split(" ").filter(Boolean); }
@@ -541,7 +541,7 @@ rev:function(r,i){ var v=(S.sa||{})[i]; if(!v) return null; var no=r.u.filter(fu
 play:function(r,h){ var Q=ES?"Spanish":"French", f=fbox(), row=el("div","row"), t=el("textarea","t"), out=el("div","boxes"), n=0, now=cur, seen=false, scr=el("figure","screen"), im=el("img"), cap=el("figcaption",null,md(r.cap)), last=null;
   function face(z){ var o=z&&r.lit||r; if(im.getAttribute("src")===o.img) return; im.src=o.img; im.alt=o.alt; cap.innerHTML=md(o.cap); im.style.objectPosition=o.pos||"50% 50%"; } if(r.lit) new Image().src=r.lit.img; /* r.lit: the picture that replaces the first one when every box is right */ if(r.fit) im.style.objectFit=r.fit; add(scr,im,cap); t.rows=3; t.spellcheck=false; t.setAttribute("autocorrect","off"); t.setAttribute("aria-label","your translation"); t.value=(S.sa||{})[now]||"";
   function got(){ return r.u.filter(function(u,i){ return (S.m[now+".b"+i]||{}).ok; }).length; }
-  function light(){ var k=got()/r.u.length; im.style.filter=k>=1?"none":"brightness("+(.6+.32*k).toFixed(2)+") saturate("+(.45+.5*k).toFixed(2)+")"; scr.classList.toggle("lit",k>=1); face(k>=1); }
+  function light(){ var k=got()/r.u.length; im.style.setProperty("--f",k>=1?"brightness(1)":"invert(1) brightness("+(.7+.3*k).toFixed(2)+")"); scr.classList.toggle("lit",k>=1); face(k>=1); }
   add(h,scr,el("p","task","Translate into "+Q+"."),el("p","read src",md(r.src)));
   var hp=el("details","help"), hb=null; hp.innerHTML="<summary>Help: build it with a word bank first</summary>"; hp.addEventListener("toggle",function(){ if(hb||!hp.open) return; hb=el("div"); hp.appendChild(hb); slots(hb,r.gap.t,r.gap.a.concat(r.gap.x),r.gap.a,function(ok,vals,tr,f2){ f2.say(ok?"ok":"hint",(ok?"**Right.** ":"The gaps are filled for you. ")+"Read it twice, close this help, then write the whole sentence yourself."); }); });
   var c=el("button","b p",L.check,check); add(row,c); add(h,hp,t,row,f,out); light(); if(got()===r.u.length) nextBtn(row);
@@ -549,13 +549,13 @@ play:function(r,h){ var Q=ES?"Spanish":"French", f=fbox(), row=el("div","row"), 
   function set(i,ok,a){ var id=now+".b"+i, p=S.m[id], u=r.u[i]; if(p&&p.ok&&!ok) return; S.m[id]={ok:ok,q:plain(u.en),a:a||"",want:boxForms(u)[0].t,why:plain(u.w||""),tries:n}; }
   function check(){ if(!t.value.trim()){ f.say("hint","Write the sentence first. The help above gives you a word bank."); return; } n++; var z=screenMark(r.u,t.value); last=z; S.sa=S.sa||{}; S.sa[now]=t.value.trim(); z.forEach(function(x,i){ set(i,x.st==="ok",x.t); }); save(); report(); paintDots(); light(); paint(z);
     var k=z.filter(function(x){return x.st==="ok";}).length, N=z.length;
-    if(done()){ good(); f.say("ok",(k===N?"**All "+N+" boxes right. Lights on.** ":"**Every box has been right once. Lights on.** ")+r.why); nextBtn(row); }
+    if(done()){ good(); f.say("ok",(k===N?"**All "+N+" boxes right. Picture developed.** ":"**Every box has been right once. Picture developed.** ")+r.why); nextBtn(row); }
     else { bad(); f.say(k?"hint":"no","**"+k+" of "+N+" boxes right.** "+(n<2?"Read the notes below, change your sentence and check it again.":"Change it again, or look at a good version.")); if(n>1&&!seen&&!row.querySelector(".gv")){ var g=el("button","b gv","Show a good version",function(){ seen=true; g.remove(); f.say("hint","**One good version:** <span class='read'>"+r.ok+"</span><br>"+r.why); paint(last); nextBtn(row); }); row.appendChild(g); } } }
   function paint(z){ out.innerHTML=""; z.forEach(function(x,i){ var u=r.u[i], k={ok:"ok",acc:"am",doubt:"am",bad:"no",miss:"no"}[x.st], b=el("div","bx "+k), s="<b>"+md(u.en)+"</b><span class='read'>"+(x.t?x.t.replace(/</g,"&lt;"):"—")+"</span>";
       if(x.st==="ok"&&x.sp) s+="<small>Right. Spelling: "+x.sp+"</small>"; if(x.st==="miss") s+="<small>Nothing found for this box.</small>"; if(x.msg) s+="<small>"+md(x.msg)+"</small>";
       if(x.st==="doubt") s+="<small>"+(x.near>=.5?(x.odd.length?"Only this is not on my list: « <b>"+x.odd.join(" ").replace(/' /g,"'").replace(/</g,"&lt;")+"</b> ». The other words fit.":"Your words fit, but something is missing."):"This wording is not on my list. "+(n>1&&u.w?md(u.w):"Check the verb, the endings and the small words."))+"</small>";
       if(x.st!=="ok"&&(n>=2&&!seen)) s+="<small>First letters: "+boxForms(u)[0].w.map(function(q){ return q.charAt(0)+"…"; }).join(" ")+"</small>"; if(x.st!=="ok"&&seen) s+="<small>For example: <b class='read'>"+boxForms(u)[0].t+"</b></small>";
-      b.innerHTML=s; if(x.st==="doubt"&&seen){ b.appendChild(el("button","b","Mine is right too",function(){ x.st="ok"; set(i,true,x.t); save(); report(); paintDots(); light(); paint(z); if(done()) f.say("ok","**Lights on.** "+r.why); })); } out.appendChild(b); }); }
+      b.innerHTML=s; if(x.st==="doubt"&&seen){ b.appendChild(el("button","b","Mine is right too",function(){ x.st="ok"; set(i,true,x.t); save(); report(); paintDots(); light(); paint(z); if(done()) f.say("ok","**Picture developed.** "+r.why); })); } out.appendChild(b); }); }
 }};
 
 
