@@ -1673,6 +1673,8 @@ function meterProgress(done, total){
     var d = Math.min(total, Math.max(p.n === total ? (p.d || 0) : 0, done));
     if (p.n === total && p.d === d) return;
     all[f] = {d: d, n: total, t: Date.now()};
+    /* the day every question had an answer for the first time */
+    var fin = p.f || (d >= total ? Math.floor(Date.now()/86400000) : 0); if (fin) all[f].f = fin;
     localStorage.setItem("bba-done", JSON.stringify(all));
   }catch(e){}
 }
@@ -1704,10 +1706,18 @@ function meterRecord(done, correct, total){
     var all = JSON.parse(localStorage.getItem("bba-scores") || "{}");
     var f = decodeURIComponent(location.pathname.split("/").pop() || "index");
     var prev = all[f] || {}, open = (correct === null || correct === undefined);
+    /* Answers not marked yet are answered, not right: they never count towards
+       the best result. mk = the best result comes from marked answers. A best
+       kept before this rule, on a page that reports unmarked answers, may be
+       too high: only its last mark is trusted. */
+    var old = (prev.best > 1 && prev.total) ? prev.best / prev.total : (prev.best || 0);
+    var sure = prev.mk || !MREC.nul ? old : (prev.total && !prev.open ? Math.min(old, (prev.score || 0) / prev.total) : null);
+    if (prev.open && !prev.mk) sure = null;
     var rec = {title:(document.title||"").slice(0,120), score: open ? done : correct, total: total,
-      best: Math.max((open ? done : correct) / total, (prev.best > 1 && prev.total) ? prev.best / prev.total : (prev.best || 0)),
+      best: Math.max(open ? 0 : correct / total, sure || 0),
       attempts: (prev.attempts || 0) + (MREC.started ? 0 : 1), t: Date.now()};
     if (open) rec.open = true;
+    if (!open || (sure !== null && prev.total)) rec.mk = 1;
     rec.ans = (prev.ans || 0) + n; rec.lg = {};
     for (var k in (prev.lg || {})) rec.lg[k] = prev.lg[k];
     var day = String(Math.floor(Date.now()/86400000)); if (n) rec.lg[day] = (rec.lg[day] || 0) + n;
@@ -2295,7 +2305,7 @@ window.BBA = {
 window.BBAMeter = {
   /* correct may be null for open tasks with no fixed answers; record:false
      shows the counter without writing to the score store */
-  set: function(answered, correct, total, opts){ METER.ext = true; meterShow(answered, correct, total);
+  set: function(answered, correct, total, opts){ METER.ext = true; if (correct === null || correct === undefined) MREC.nul = true; meterShow(answered, correct, total);
          if (!(opts && opts.record === false) && (+answered || 0) > 0) meterRecord(Math.min(+answered||0, +total||0), correct, +total||0); },
   section: function(h, answered, total){ meterBadge(h, +answered || 0, +total || 0); },
   hide: function(){ METER.ext = true; if (METER.el) METER.el.style.display = "none"; },
