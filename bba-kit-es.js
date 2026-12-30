@@ -637,7 +637,8 @@ function build(){
 
   var nm=document.createElement("input");
   nm.className="nm"; nm.type="text"; nm.placeholder=T.name; nm.setAttribute("aria-label",T.name); nm.title=T.nameTitle;
-  try{ nm.value = S.name || localStorage.getItem("bba-name") || ""; }catch(e){}
+  /* the name typed last, anywhere on the site, before the one this page remembers */
+  try{ nm.value = S.name = localStorage.getItem("bba-name") || S.name || ""; }catch(e){ nm.value = S.name || ""; }
   nm.addEventListener("input",function(){
     S.name = nm.value.trim();
     try{ localStorage.setItem("bba-name", S.name); }catch(e){}

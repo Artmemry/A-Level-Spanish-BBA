@@ -933,14 +933,36 @@ function packCode(p){
   var s=""; for(i=0;i<b.length;i++) s+=String.fromCharCode(b[i]);
   return CFG.prefix.replace("2.","3.")+btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 }
+/* One name for the whole site: the strip at the foot of every activity keeps it
+   as "bba-name", and this page uses the same one, whichever was typed last. */
+function shareName(){ try{ localStorage.setItem("bba-name", S.name||""); }catch(e){} }
+function syncName(){
+  if(document.activeElement===$("#nom")) return false;          /* being typed here */
+  var n=""; try{ n=(localStorage.getItem("bba-name")||"").trim(); }catch(e){}
+  if(!n){ if(S.name) shareName(); return false; }
+  if(n===S.name) return false;
+  S.name=n; save(); $("#nom").value=n; return true;
+}
+syncName();
 $("#nom").value=S.name||"";
-$("#nom").addEventListener("input",function(e){S.name=e.target.value.trim();save();refresh();});
+$("#nom").addEventListener("input",function(e){S.name=e.target.value.trim();save();shareName();refresh();});
 $("#sid").value=S.sid||"";
 $("#clsLabel").textContent=CFG.clsLabel; $("#clsHint").textContent=CFG.clsHint; paintClass();
 $("#sid").addEventListener("input",function(e){S.sid=e.target.value.trim();save();refresh();});
+/* The form's address with name, code and candidate number in it, or "" when
+   that is more than an address can safely carry. */
+function formAddress(code){
+  if(!(CFG.formsUrl&&CFG.formsName&&CFG.formsCode)) return "";
+  var url = CFG.formsUrl
+    + "&" + CFG.formsName + "=" + encodeURIComponent((S.name||"").trim())
+    + "&" + CFG.formsCode + "=" + encodeURIComponent(code);
+  if(CFG.formsSid && (S.sid||"").trim()) url += "&" + CFG.formsSid + "=" + encodeURIComponent((S.sid||"").trim());
+  return url.length > 1900 ? "" : url;
+}
 /* One route out, used by the strip and the Progress button, so both record
    the send. Nothing is ever withheld: the code is always there. */
 function sendNow(){
+    syncName();
     var code=buildCode();
     var ta=$("#code");
     function copyThenOpen(){                   /* clipboard + blank form: always works */
@@ -961,23 +983,22 @@ function sendNow(){
        it there. An empty box is better than the literal "(no name)", which is
        what would otherwise be typed for them. The candidate number prefills too
        if the form has a question for it and CFG.formsSid names that field. */
-    var url = CFG.formsUrl
-      + "&" + CFG.formsName + "=" + encodeURIComponent((S.name||"").trim())
-      + "&" + CFG.formsCode + "=" + encodeURIComponent(code);
-    if(CFG.formsSid && (S.sid||"").trim())
-      url += "&" + CFG.formsSid + "=" + encodeURIComponent((S.sid||"").trim());
     /* A long code can outrun what a browser will carry in a URL, and a silently
        truncated code is worse than no code: past that point, fall back. */
-    if(url.length > 1900){ copyThenOpen(); return; }
+    var url = formAddress(code);
+    if(!url){ copyThenOpen(); return; }
     window.open(url,"_blank","noopener");
     markSent();
 }
-/* An activity's send strip arrives here with ?send=1. Sending is a pop-up and
-   a pop-up needs a gesture, so we do not fire it blind: the Progress panel is
-   opened with its Send button highlighted and one tap away. */
+/* An activity's "Finish and send progress" arrives here, in a tab of its own,
+   with ?send=1, and goes straight on to the filled-in form: no second click.
+   Only when the code is too long for an address does it stop here, with the
+   Send button highlighted, because copying the code needs a click. */
 (function(){
   if(!/[?&]send=1\b/.test(location.search)) return;
   try{ history.replaceState(null,"",location.pathname+location.hash); }catch(e){}
+  var go=formAddress(buildCode());
+  if(go){ markSent(); location.replace(go); return; }
   document.addEventListener("DOMContentLoaded", arrive);
   if(document.readyState!=="loading") arrive();
   function arrive(){
@@ -1045,7 +1066,7 @@ $("#btnLoad").addEventListener("click",function(){
         /* ticks and "opened" marks: keep both browsers' */
         var a=S.a||{}; for(var id in keep.a){ a[id]=Object.assign({}, keep.a[id], a[id]||{}); }
         keep.a=a; if(!keep.name && S.name) keep.name=S.name;
-        S=keep; save(); location.reload(); }
+        S=keep; save(); if(S.name) shareName(); location.reload(); }
       catch(e){ alert(CFG.badFile); } };
     rd.readAsText(f);
   });
@@ -1068,11 +1089,11 @@ $("#btnLinks").addEventListener("click",function(){
   });
 });
 $("#btnReset").addEventListener("click",function(){
-  if(confirm(CFG.resetConfirm)){ localStorage.removeItem(LS); location.reload(); }
+  if(confirm(CFG.resetConfirm)){ localStorage.removeItem(LS); localStorage.removeItem("bba-name"); location.reload(); }
 });
 /* An activity finishes in another tab. Repaint when this one comes back. */
-window.addEventListener("storage", function(e){ if(!e.key || e.key===BBAProgress.KEY) repaintAll(); });
-document.addEventListener("visibilitychange", function(){ if(document.visibilityState==="visible") repaintAll(); });
+window.addEventListener("storage", function(e){ if(!e.key || e.key===BBAProgress.KEY || e.key==="bba-name"){ syncName(); repaintAll(); } });
+document.addEventListener("visibilitychange", function(){ if(document.visibilityState==="visible"){ syncName(); repaintAll(); } });
 window.addEventListener("focus", repaintAll);
 function repaintAll(){
   loadScores();

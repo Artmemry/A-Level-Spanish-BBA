@@ -7,14 +7,15 @@
    there is no kit does it draw a bar of its own.
 
    The code is still built in the hub, not here — one place, no drift. The
-   button opens the hub with ?send=1 and the hub does what its Send does.
+   button opens the hub in a new tab with ?send=1; the hub goes straight on to
+   the form, with name and code filled in. Only "Submit" is left to press.
    ===================================================================== */
 (function () {
 "use strict";
 if (window.BBAStrip) return;
 window.BBAStrip = true;
 
-var T = {recorded:"Recorded:", notYet:"Finish the activity and your score is saved here automatically.", thisTerm:function(n){return n+" activities recorded on this device";}, back:"\u2190 All activities", send:"Send to your teacher \u2192"};
+var T = {recorded:"Recorded:", notYet:"Finish the activity and your score is saved here automatically.", thisTerm:function(n){return n+" activities recorded on this device";}, back:"\u2190 All activities", send:"Finish and send progress \u2192"};
 var HUB = "index.html";
 var KEY = "bba-scores";
 
@@ -78,8 +79,9 @@ function joinKit(act) {
   sendEl = document.createElement("a");
   sendEl.className = "bba-send";
   sendEl.href = HUB + "?send=1";
-  sendEl.innerHTML = 'Send<span class="lg">\u00a0to your teacher</span>\u00a0\u2192';
-  sendEl.title = "Send to your teacher";
+  sendEl.target = "_blank";
+  sendEl.innerHTML = 'Finish and send<span class="lg">\u00a0progress</span>\u00a0\u2192';
+  sendEl.title = "Opens the form with your name and code filled in. Press Submit there.";
 
   /* before the minimise button, so the order reads left to right and the
      send survives the bar being collapsed */
@@ -139,7 +141,8 @@ function ownStrip() {
   hub.className = "bba-hub"; hub.href = HUB; hub.textContent = T.back;
   ownBar.appendChild(hub);
   sendEl = document.createElement("a");
-  sendEl.className = "bba-send"; sendEl.href = HUB + "?send=1"; sendEl.textContent = T.send;
+  sendEl.className = "bba-send"; sendEl.href = HUB + "?send=1"; sendEl.target = "_blank"; sendEl.textContent = T.send;
+  sendEl.title = "Opens the form with your name and code filled in. Press Submit there.";
   ownBar.appendChild(sendEl);
   document.body.appendChild(ownBar);
   lift();
@@ -208,7 +211,28 @@ function start() {
     ownStrip(); after();
   })();
 }
+/* Some activities have a name box of their own. It starts with the name already
+   given elsewhere on the site, and a name typed there is known everywhere:
+   as first name and initial, which is what the form asks for. */
+function shareNames() {
+  var box = document.querySelector("input#nombre,input#student,input#studentName,input#houseName,input#cand");
+  if (!box) return;
+  try {
+    var known = (localStorage.getItem("bba-name") || "").trim();
+    if (known && !box.value.trim()) { box.value = known; box.dispatchEvent(new Event("input", {bubbles: true})); }
+    else if (!known) keep();
+  } catch (e) {}
+  box.addEventListener("change", keep);
+  function keep() {
+    var v = box.value.trim().replace(/\s+/g, " ");
+    if (!v) return;
+    if (v.indexOf(",") > 0) v = v.split(",").slice(1).join(" ").trim() + " " + v.split(",")[0].trim();
+    var w = v.split(" ");
+    try { localStorage.setItem("bba-name", w.length > 1 ? w[0] + " " + w[w.length - 1].charAt(0).toUpperCase() : v); } catch (e) {}
+  }
+}
 function after() {
+  shareNames();
   paint();
   watchScore();
   window.addEventListener("pageshow", paint);
