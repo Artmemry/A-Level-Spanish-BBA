@@ -59,6 +59,8 @@
   'html[data-theme=dark][data-theme-mode=filter] [style*="background-image"],' +
   'html[data-theme=dark][data-theme-mode=filter] #bba-theme-btn,html[data-theme=dark][data-theme-mode=filter] #bba-kit,' +
   'html[data-theme=dark][data-theme-mode=filter] #bba-resume{filter:invert(1) hue-rotate(180deg)}' +
+  /* filled buttons are light in the dark palette: always dark text on them, whatever the check below decides */
+  'html[data-theme=dark][data-theme-mode=vars] .btn.primary,html[data-theme=dark][data-theme-mode=vars] .btn.primary:hover{color:#12151C!important}html[data-theme=dark][data-theme-mode=vars] .btn.primary:hover{background:#A9C3FA!important;border-color:#A9C3FA!important}html[data-theme=dark][data-theme-mode=vars] .btn.primary:disabled{opacity:.6}' +
   /* the button */
   '#bba-theme-btn{position:fixed;left:12px;bottom:78px;z-index:2147483002;display:inline-flex;align-items:center;gap:6px;' +
     'font:600 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;' +
@@ -139,11 +141,11 @@
       var back = behind(e);
       if (ratio(fg, back) >= 3.6) continue;
       if (rl(back) > .3){                  /* light ground (a button filled with link blue): dark text */
-        e.classList.add("bba-dk-fix");
+        e.classList.remove("bba-dk-ink"); e.classList.add("bba-dk-fix");
       } else {                             /* dark ground: a light version of the text's own colour */
         var hf = hsl(fg);
         e.style.setProperty("--bba-fg", hf.s < .15 ? "#E7E9EF" : hslStr(hf.h, Math.min(Math.max(hf.s, .45), .75), .76));
-        e.classList.add("bba-dk-ink");
+        e.classList.remove("bba-dk-fix"); e.classList.add("bba-dk-ink");
       }
     }
   }
